@@ -24,12 +24,24 @@
 - **Разное время.** Скальный, Половинка, Всесвятская и Центральный в годы расцвета и сейчас, парк в конце 1980-х, 1990-х и сегодня, зима и лето на Такмане.
 - **Автобусы ЛиАЗ-677** на 13 городских маршрутах: можно сесть и доехать.
 
-| | |
-|:-:|:-:|
-| ![Площадь перед Дворцом металлургов](docs/images/ploshchad.jpg)<br>Площадь у Дворца металлургов | ![Металлургический завод](docs/images/chmz.jpg)<br>Металлургический завод |
-| ![Вокзал Чусовская](docs/images/vokzal.jpg)<br>Вокзал Чусовская | ![Горнолыжный курорт Такман](docs/images/takman.jpg)<br>Такман зимой |
-| ![Покровский храм](docs/images/pokrovsky-hram.jpg)<br>Покровский храм | ![Подвесной мост](docs/images/podvesnoy-most.jpg)<br>Подвесной мост |
-| ![Новый город](docs/images/novy-gorod.jpg)<br>Новый город | ![Карьер «Белый камень»](docs/images/karier.jpg)<br>Карьер «Белый камень» |
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/ploshchad.jpg" alt="Площадь перед Дворцом металлургов"><br>Площадь у Дворца металлургов</td>
+    <td width="50%" align="center"><img src="docs/images/chmz.jpg" alt="Металлургический завод"><br>Металлургический завод</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/vokzal.jpg" alt="Вокзал Чусовская"><br>Вокзал Чусовская</td>
+    <td width="50%" align="center"><img src="docs/images/takman.jpg" alt="Горнолыжный курорт Такман"><br>Такман зимой</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/pokrovsky-hram.jpg" alt="Покровский храм"><br>Покровский храм</td>
+    <td width="50%" align="center"><img src="docs/images/podvesnoy-most.jpg" alt="Подвесной мост"><br>Подвесной мост</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/novy-gorod.jpg" alt="Новый город"><br>Новый город</td>
+    <td width="50%" align="center"><img src="docs/images/karier.jpg" alt="Карьер «Белый камень»"><br>Карьер «Белый камень»</td>
+  </tr>
+</table>
 
 ## Установка
 
@@ -70,11 +82,9 @@ npm run build    # собрать Чусовой.html
 
 ```mermaid
 flowchart LR
-  A["OpenStreetMap, рельеф,<br>снимки, панорамы"] -->|tools| B[Данные города]
-  B --> C["src<br>Three.js"]
+  A["OpenStreetMap, рельеф,<br>снимки, панорамы"] -->|tools| B[Данные города] --> C["src<br>Three.js"]
   C -->|npm run build| D[Чусовой.html]
-  C -->|desktop| E["Чусовой.exe<br>C++20, Direct3D 11"]
-  E --> F[Установщик]
+  C -->|desktop| E["Чусовой.exe<br>и установщик"]
 ```
 
 | Папка | Что в ней |
