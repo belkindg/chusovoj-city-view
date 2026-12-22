@@ -12,12 +12,12 @@
 </p>
 
 <p align="center">
-  <a href="docs/video/chusovoj.mp4"><img src="docs/images/oblyot.webp" width="100%" alt="Облёт: доменный цех, Новый город, скалы на Чусовой, парк, Такман зимой, шахта и долина реки"></a>
+  <img src="docs/images/oblyot.webp" width="100%" alt="Облёт: доменный цех, Новый город, скалы на Чусовой, парк, Такман зимой, шахта и долина реки">
 </p>
 
 <h3 align="center">
   <a href="https://github.com/belkindg/chusovoj-city-view/releases/download/v1.0.0/Chusovoy-Setup-1.0.0.exe">Скачать для Windows</a> · 1,1 ГБ &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="docs/video/chusovoj.mp4">Смотреть ролик</a> · 1 минута
+  <a href="https://github.com/belkindg/chusovoj-city-view/raw/main/docs/video/chusovoj.mp4">Скачать ролик</a> · 1 минута, 9 МБ
 </h3>
 
 <table>
