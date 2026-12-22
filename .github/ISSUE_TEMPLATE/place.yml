@@ -1,0 +1,18 @@
+name: Неточность на карте
+description: Дом, улица или место выглядит не так, как в жизни
+labels: [место]
+body:
+  - type: input
+    id: address
+    attributes:
+      label: Где это
+      placeholder: Ленина, 45
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Что не так и как должно быть
+      description: Фотографии можно перетащить прямо сюда. Если известен год съёмки, укажите его.
+    validations:
+      required: true

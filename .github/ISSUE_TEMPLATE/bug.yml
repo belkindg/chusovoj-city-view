@@ -1,0 +1,26 @@
+name: Ошибка в программе
+description: Не устанавливается, не запускается, тормозит или работает неправильно
+labels: [ошибка]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло
+      description: Что вы сделали и что увидели. Поможет снимок экрана с текстом ошибки.
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Где это случилось
+      options:
+        - Программа для Windows
+        - Карта в браузере
+        - Установщик
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: Видеокарта и версия Windows
+      placeholder: GeForce RTX 3060, Windows 11

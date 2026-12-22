@@ -1,4 +1,20 @@
 {
+  "name": "chusovoj-city-view",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Чусовой в 3D: прогулка по городу в браузере и программа для Windows",
+  "homepage": "https://github.com/belkindg/chusovoj-city-view",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/belkindg/chusovoj-city-view.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "data": "node tools/fetch_data.mjs",
+    "build": "node tools/build.mjs"
+  },
   "dependencies": {
     "three": "0.183.2"
   },

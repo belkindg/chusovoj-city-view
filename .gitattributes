@@ -1,0 +1,4 @@
+# Большие файлы данных не показывать в сравнениях и статистике языков
+src/**/*.json linguist-generated
+tools/*.json linguist-generated
+package-lock.json linguist-generated
