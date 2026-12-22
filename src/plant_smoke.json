@@ -1,0 +1,24 @@
+{
+  "sources": [
+    { "chimney": "chem_stack", "type": "flue", "intensity": 0.56 },
+    { "chimney": "energy_steel_1", "type": "steam", "intensity": 0.85 },
+    { "chimney": "energy_steel_2", "type": "steam", "intensity": 0.50 },
+    { "chimney": "chimney_1936", "type": "flue", "intensity": 0.43 },
+    { "chimney": "duplex_chimney_w", "type": "flue", "intensity": 0.46 },
+    { "chimney": "bf2_stack", "type": "flue", "intensity": 0.62 },
+    { "chimney": "duplex_stack1", "type": "smoke", "intensity": 0.79 },
+    { "chimney": "duplex_stack2", "type": "smoke", "intensity": 0.43 },
+    { "position": [-386.096, -78.656, 41.8], "width": 3.1, "type": "converter", "intensity": 0.73, "pulse": [24, 15, 9] },
+    {"id": "roll800-middle-west-vent", "position": [-60.8, 15.72, 11.36], "type": "millVent", "intensity": 0.63, "width": 2.12},
+    {"id": "roll800-middle-east-vent", "position": [-26.25, -3.83, 11.6], "type": "millVent", "intensity": 0.55, "width": 2.12},
+    { "id": "bf1_casthouse", "position": [90.952, -268.709, 18.35], "type": "cast", "intensity": 0.47, "width": 3.2, "pulse": [29, 12, 11] },
+    { "id": "bf2_casthouse", "position": [-120, -155, 14.1], "type": "cast", "intensity": 0.50, "width": 3.9, "pulse": [37, 12, 25] },
+    { "id": "bf2_slag_quench", "position": [-124, -145, 2.2], "type": "basin", "intensity": 0.52, "width": 5.0, "pulse": [33, 11, 6] },
+    { "id": "f5_thickener1", "position": [-161.5, -62.5, 1.0], "type": "basin", "intensity": 0.26, "width": 11 },
+    { "id": "f5_thickener2", "position": [-140.5, -54.5, 1.0], "type": "basin", "intensity": 0.22, "width": 11 },
+    { "id": "f5_thickener3", "position": [-185.5, -48.0, 1.0], "type": "basin", "intensity": 0.16, "width": 10 },
+    { "id": "bf2_bleeder", "position": [-113.107, -152.969, 62.08], "type": "bleeder", "intensity": 0.76, "width": 1.9, "pulse": [78, 4, 59] },
+    { "id": "bf1_bleeder", "position": [72.009, -262.16, 54.0], "type": "bleeder", "intensity": 0.70, "width": 1.6, "pulse": [89, 3.6, 88.2] },
+    { "chimney": "rts_1_brick", "type": "boilerSteam", "intensity": 0.67, "width": 2.6 }
+  ]
+}

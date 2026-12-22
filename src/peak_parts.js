@@ -1,0 +1,12 @@
+import * as homes from './peak_homes.js';
+import * as center from './peak_center.js';
+import * as pol from './peak_pol.js';
+import * as vse from './peak_vse.js';
+import * as central from './peak_central.js';
+import * as rail from './peak_rail.js';
+import * as activity from './peak_life.js';
+import * as pit from './peak_pit.js';
+import * as colony from './peak_colony.js';
+import * as earth from './peak_factory.js';
+import * as street from './peak_street.js';
+export const peakAreas={homes, center, pol, vse, central, rail, activity, pit, colony, earth, street};

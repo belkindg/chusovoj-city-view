@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "three": "0.183.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

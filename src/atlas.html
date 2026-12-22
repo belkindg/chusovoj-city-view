@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Старый Чусовой · фотоархив</title>
+<style>
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#26362d;background:#f5f1e6;--ink:#26362d;--leaf:#244c3d;--line:#dcd6c9;--muted:#5e695d}
+*{box-sizing:border-box}body{margin:0}a{color:var(--leaf)}button,input,select{font:inherit}button{cursor:pointer}img{max-width:100%}[hidden]{display:none!important}
+.masthead{padding:17px max(22px,calc((100vw - 1280px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;background:#24483b;color:#faf7ed}
+.masthead a{color:#faf7ed;text-decoration:none;font-weight:650;font-size:14px}.masthead a:hover{text-decoration:underline}
+.page{max-width:1328px;margin:0 auto;padding:27px 24px 45px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.04em;font-weight:500;margin:0}
+h1{font-size:clamp(36px,5vw,66px);line-height:.98}h2{font-size:26px}
+.intro{color:var(--muted);font-size:15px;margin:11px 0 21px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 25px;max-width:780px}
+.stats>div{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fcf9f1;font-size:13px;color:var(--muted)}
+.stats strong{display:block;color:var(--ink);font-size:24px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,28%);gap:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 11px}
+.tabs button,.more,select{border:1px solid var(--line);border-radius:8px;background:#fcf9f1;color:var(--ink);padding:8px 11px}
+.tabs button[aria-pressed="true"],.more{background:var(--leaf);color:white;border-color:var(--leaf)}
+.filters{display:flex;gap:8px;margin-bottom:9px}
+input,select{border:1px solid #cfcabb;border-radius:8px;padding:9px 10px;background:#fcf9f1;color:var(--ink);min-width:0}
+input{flex:1}.summary{color:var(--muted);font-size:13px;margin:0 0 13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.shot,.building,.right{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fcf9f1}
+.shot button{display:block;padding:0;width:100%;border:0;background:#e3e1d6}
+.shot img{display:block;width:100%;height:152px;object-fit:contain}
+.shot .foot,.building,.right{padding:10px 12px}.foot strong{display:block;overflow-wrap:anywhere;font-size:13px;line-height:1.24}
+.foot small,.building small{color:var(--muted);font-size:11px;display:block;margin-top:5px}
+.more{display:block;margin:17px auto 0}.right{align-self:start;position:sticky;top:12px}
+#map{display:block;background:#e9e9db;border-radius:8px;width:100%;height:auto;margin-top:9px;border:1px solid #dedbce;cursor:crosshair}
+.legend{display:grid;gap:5px;font-size:12px;color:var(--muted);padding:10px 0 3px}
+.legend .swatch{width:10px;height:10px;display:inline-block;border-radius:3px;margin-right:6px}
+.hint{font-size:12px;color:var(--muted);line-height:1.35;margin:8px 0}
+.building-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.building button{display:block;margin:8px 0 0;padding:0;border:0;background:none;color:var(--leaf);text-decoration:underline}
+.source-list{display:grid;gap:8px;margin:5px 0}.source-list p{margin:0;padding:10px 12px;border:1px solid var(--line);background:#fcf9f1;border-radius:8px;font-size:14px}
+.source-list small{display:block;color:var(--muted);margin-top:5px}
+dialog{width:min(1000px,calc(100vw - 24px));max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:13px;color:var(--ink);background:#fcf9f1}
+dialog::backdrop{background:#152720ad}.big-image{display:block;width:100%;max-height:67vh;object-fit:contain;background:#e0ded4}
+.dialog-content{padding:13px 17px 17px}.dialog-content header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dialog-content button{border:1px solid var(--line);background:#f3efe4;border-radius:7px;color:var(--ink);padding:4px 9px;font-size:19px}
+.dialog-content p{font-size:13px;color:var(--muted);margin:6px 0}.dialog-content ul{padding-left:20px;margin:5px 0 0;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:670px){.page{padding:20px 14px 35px}.work{grid-template-columns:1fr}.right{position:static;grid-row:1}.right canvas{max-height:265px;object-fit:contain}.stats{gap:5px}.stats>div{padding:8px}.filters{flex-wrap:wrap}.shot img{height:135px}}
+</style>
+</head>
+<body>
+<header class="masthead"><strong>Чусовой</strong><a href="../Чусовой.html">Открыть 3D-прогулку ↗</a></header>
+<main class="page">
+  <h1>Фотоархив Старого города</h1>
+  <p class="intro">Правый берег Чусовой. Улицы, дома, завод и станция Чусовская.</p>
+  <section class="stats" aria-label="Состав архива">
+    <div><strong id="stat-photos"></strong>кадров в атласе</div>
+    <div><strong id="stat-addresses"></strong>зданий с привязанными снимками</div>
+    <div><strong id="stat-buildings"></strong>контуров в реестре</div>
+  </section>
+  <div class="work">
+    <section aria-label="Поиск по фотоархиву">
+      <nav class="tabs" aria-label="Раздел">
+        <button type="button" data-mode="photos" aria-pressed="true">Снимки</button>
+        <button type="button" data-mode="buildings" aria-pressed="false">Здания</button>
+        <button type="button" data-mode="sources" aria-pressed="false">Источники</button>
+      </nav>
+      <div id="filters" class="filters">
+        <input id="query" type="search" aria-label="Поиск по адресу, описанию или источнику" placeholder="Адрес, описания или автор">
+        <select id="kind" aria-label="Тип материалов"></select>
+      </div>
+      <p id="summary" class="summary" aria-live="polite"></p>
+      <div class="grid" id="photos"></div>
+      <div class="building-list" id="buildings" hidden></div>
+      <div class="source-list" id="sources" hidden></div>
+      <button type="button" class="more" id="more" hidden>Показать ещё</button>
+    </section>
+    <aside class="right">
+      <h2>Карта покрытия</h2>
+      <canvas id="map" width="450" height="384" aria-label="Контуры домов и рабочая граница Старого города"></canvas>
+      <div class="legend">
+        <span><i class="swatch" style="background:#995b44"></i>Есть снимки с адресной привязкой</span>
+        <span><i class="swatch" style="background:#b7aa72"></i>Есть сведения о здании</span>
+        <span><i class="swatch" style="background:#aaa89b"></i>Контур по OpenStreetMap</span>
+      </div>
+      <p class="hint">Выберите здание на карте, чтобы посмотреть его карточку. Пунктир отмечает рабочую границу фотоархива.</p>
+      <p class="hint"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Данные карты © OpenStreetMap contributors</a></p>
+    </aside>
+  </div>
+</main>
+<dialog id="viewer">
+  <img id="large" class="big-image" alt="">
+  <div class="dialog-content">
+    <header><h2 id="shot-title"></h2><button id="close" type="button" aria-label="Закрыть фотографию">×</button></header>
+    <p id="shot-meta"></p><p id="shot-address"></p>
+    <ul id="origins"></ul>
+  </div>
+</dialog>
+<script type="application/json" id="atlas-data">ATLAS_DATA</script>
+<script>
+const $ = id => document.getElementById(id);
+const atlas = JSON.parse($('atlas-data').textContent);
+const number = new Intl.NumberFormat('ru-RU');
+const norm = text => String(text).toLowerCase().replaceAll('ё', 'е').replace(/[^a-zа-я0-9]+/g, ' ').trim();
+const address = b => b.number ? [b.street, b.number].filter(Boolean).join(', ') : b.name || ('Контур OSM ' + b.id);
+const items = Object.values(atlas.buildings);
+const byPhoto = Object.fromEntries(atlas.photos.map(photo => [photo.id, photo]));
+const byBuilding = new Map(items.filter(b => b.photoIds?.length).map(b => [b.id, b.photoIds]));
+const category = {facade:'Фасад', street:'Вид улицы', historical:'Архивный снимок',
+  related:'Снимок из карточки здания', area:'Местность', candidate:'Место требует уточнения', detail:'Деталь здания'};
+const compass = {n:'север',ne:'северо-восток',e:'восток',se:'юго-восток',s:'юг',sw:'юго-запад',w:'запад',nw:'северо-запад'};
+const make = (tag,text,className) => {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+};
+const photoPath = photo => 'Кадры/' + photo.file;
+let mode = 'photos';
+let take = 36;
+let buildingFilter = null;
+let selected = null;
+$('stat-photos').textContent = number.format(atlas.photos.length);
+$('stat-addresses').textContent = number.format(byBuilding.size);
+$('stat-buildings').textContent = number.format(items.length);
+
+function photoTags(p) {
+  const look = typeof p.direction === 'number' ? Math.round(p.direction) + '°' : compass[p.direction];
+  return [p.date || (p.lastYear ? String(p.lastYear) : null), p.author, category[p.view], p.angle,
+    look ? 'направление ' + look : null].filter(Boolean).join(' · ');
+}
+
+function openPhoto(p) {
+  $('large').src = photoPath(p);
+  $('large').alt = p.title;
+  $('shot-title').textContent = p.title;
+  $('shot-meta').textContent = photoTags(p);
+  $('shot-address').textContent = p.buildingIds.map(x => address(atlas.buildings[x])).join(' · ');
+  $('origins').replaceChildren(...p.sources.map(s => {
+    const li = make('li');
+    const a = make('a', [s.source, s.author, s.license].filter(Boolean).join(' · '));
+    a.href = s.url;
+    a.target = '_blank';
+    a.rel = 'noreferrer';
+    li.append(a);
+    return li;
+  }));
+  $('viewer').showModal();
+}
+
+function shotCard(p) {
+  const card = make('article', '', 'shot');
+  const button = make('button');
+  button.type = 'button';
+  const img = make('img');
+  img.src = photoPath(p);
+  img.alt = p.title;
+  img.loading = 'lazy';
+  button.append(img);
+  button.addEventListener('click', () => openPhoto(p));
+  const caption = make('div', '', 'foot');
+  caption.append(make('strong', p.title), make('small', [p.source, p.date || p.lastYear, category[p.view]].filter(Boolean).join(' · ')));
+  card.append(button, caption);
+  return card;
+}
+
+function buildingCard(b) {
+  const card = make('article', '', 'building');
+  const specs = b.specs || {};
+  card.append(make('strong', address(b)), make('small', [specs.use || b.name, specs.floors, specs.style].filter(Boolean).join(' · ')));
+  const photographs = b.photoIds || [];
+  if (photographs.length) {
+    const button = make('button', 'Снимки (' + photographs.length + ')');
+    button.type = 'button';
+    button.addEventListener('click', () => photoBuilding(b));
+    card.append(button);
+  } else {
+    card.append(make('small', 'Снимок с подтверждённым адресом не найден'));
+  }
+  if (specs.source) {
+    const link = make('a','Источник сведений');
+    link.href = specs.source;
+    link.rel = 'noreferrer';
+    link.target = '_blank';
+    link.style.fontSize = '12px';
+    card.append(link);
+  }
+  return card;
+}
+
+function photoBuilding(b) {
+  buildingFilter = b.id;
+  selected = b.id;
+  $('query').value = '';
+  setMode('photos');
+  drawMap();
+}
+
+function sourceList() {
+  const list = Object.entries(atlas.sourceStats).map(([name, count]) => {
+    const p = make('p');
+    const url = atlas.links[name];
+    if (url) {
+      const link = make('a', name);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      p.append(link);
+    } else p.append(make('strong', name));
+    p.append(make('small', number.format(count) + ' кадров после отбора'));
+    return p;
+  });
+  const note = make('p');
+  note.append(make('strong', 'Обработка'), make('small', atlas.method));
+  return [...list, note];
+}
+
+function setMode(next) {
+  mode = next;
+  take = 36;
+  for (const button of document.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  $('photos').hidden = mode !== 'photos';
+  $('buildings').hidden = mode !== 'buildings';
+  $('sources').hidden = mode !== 'sources';
+  $('filters').hidden = mode === 'sources';
+  const choices = mode === 'buildings'
+    ? [['all','Все здания'],['photo','Со снимками'],['gap','Без снимков']]
+    : [['all','Все кадры'],['facade','Фасады'],['related','Из карточек зданий'],['street','Улицы'],['historical','Архивные']];
+  $('kind').replaceChildren(...choices.map(([key,label]) => new Option(label,key)));
+  render();
+}
+
+function render() {
+  const terms = norm($('query').value).split(' ').filter(Boolean);
+  const matches = text => terms.every(word => norm(text).includes(word));
+  const kind = $('kind').value;
+  if (mode === 'sources') {
+    $('sources').replaceChildren(...sourceList());
+    $('summary').textContent = '';
+    $('more').hidden = true;
+    return;
+  }
+  const found = mode === 'photos' ? atlas.photos.filter(p => {
+    if (buildingFilter && !p.buildingIds.includes(buildingFilter)) return false;
+    if (kind !== 'all' && p.view !== kind) return false;
+    const names = p.buildingIds.map(id => address(atlas.buildings[id]));
+    return matches([p.title, p.source, p.author, ...names].join(' '));
+  }) : items.filter(b => {
+    if (selected && !terms.length && b.id !== selected) return false;
+    if (kind === 'photo' && !byBuilding.has(b.id)) return false;
+    if (kind === 'gap' && byBuilding.has(b.id)) return false;
+    return matches([address(b), b.name, b.specs?.use].filter(Boolean).join(' '));
+  });
+  $(mode).replaceChildren(...found.slice(0,take).map(mode === 'photos' ? shotCard : buildingCard));
+  const scoped = buildingFilter && mode === 'photos' ? address(atlas.buildings[buildingFilter]) + ' · ' : '';
+  $('summary').textContent = scoped + (found.length ? 'Показано ' + number.format(Math.min(take,found.length)) + ' из ' + number.format(found.length) : 'По этим условиям снимков или зданий нет');
+  $('more').hidden = take >= found.length;
+}
+
+const map=$('map'), ctx=map.getContext('2d');
+const [west,south,east,north] = atlas.bounds;
+const dx=(east-west)*58666, dy=(north-south)*111387;
+const scale=Math.min((map.width-28)/dx,(map.height-28)/dy);
+const mx=x=>(x-west)*58666*scale + (map.width-dx*scale)/2;
+const my=y=>(north-y)*111387*scale + (map.height-dy*scale)/2;
+function path(coords) {
+  ctx.beginPath();
+  coords.forEach(([x,y],i) => i ? ctx.lineTo(mx(x),my(y)) : ctx.moveTo(mx(x),my(y)));
+  ctx.closePath();
+}
+function drawMap() {
+  ctx.fillStyle='#e9e9db';
+  ctx.fillRect(0,0,map.width,map.height);
+  path(atlas.extent);
+  ctx.fillStyle='#f2efe0';
+  ctx.fill();
+  ctx.setLineDash([5,4]);
+  ctx.strokeStyle='#718273';
+  ctx.stroke();
+  ctx.setLineDash([]);
+  for (const building of items) {
+    path(building.outline);
+    ctx.fillStyle=byBuilding.has(building.id) ? '#995b44' : building.specs ? '#b7aa72' : '#aaa89b';
+    ctx.fill();
+    if (building.id===selected) {
+      ctx.lineWidth=2.5;
+      ctx.strokeStyle='#25483b';
+      ctx.stroke();
+      ctx.lineWidth=1;
+    }
+  }
+  ctx.fillStyle='#25483b';
+  ctx.font='700 14px Segoe UI';
+  ctx.fillText('С ↑',map.width-33,22);
+}
+map.addEventListener('click', event => {
+  const r=map.getBoundingClientRect();
+  const x=(event.clientX-r.left)*map.width/r.width;
+  const y=(event.clientY-r.top)*map.height/r.height;
+  let nearest=null;
+  let range=11;
+  for(const b of items){
+    const d=Math.hypot(x-mx(b.coord[0]),y-my(b.coord[1]));
+    if(d<range){nearest=b;range=d;}
+  }
+  if(!nearest)return;
+  selected=nearest.id;
+  buildingFilter=null;
+  $('query').value='';
+  setMode('buildings');
+  drawMap();
+});
+for(const button of document.querySelectorAll('[data-mode]')) button.addEventListener('click',() => {
+  selected=null;
+  buildingFilter=null;
+  drawMap();
+  setMode(button.dataset.mode);
+});
+$('query').addEventListener('input',() => {selected=null;buildingFilter=null;take=36;render();drawMap();});
+$('kind').addEventListener('change',() => {take=36;render();});
+$('more').addEventListener('click',() => {take+=36;render();});
+$('close').addEventListener('click',() => $('viewer').close());
+const linked = new URLSearchParams(location.search).get('building');
+if (linked && byBuilding.has(linked)) photoBuilding(atlas.buildings[linked]);
+else setMode('photos');
+drawMap();
+</script>
+</body>
+</html>

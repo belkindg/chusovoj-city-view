@@ -1,0 +1,4467 @@
+{
+  "sites": [
+    {
+      "name": "РМЗ",
+      "buildings": [
+        {
+          "id": "R01",
+          "osm": "230581156",
+          "at": [
+            -641.8,
+            -906.6
+          ],
+          "angle": 177.2,
+          "height": 11.2,
+          "material": "brick",
+          "wall": "#95654f",
+          "columns": "#a47860",
+          "plinth": "#7e7870",
+          "frame": "#a19b85",
+          "trim": "#716053",
+          "bay": 6,
+          "roof": "gable",
+          "roofColor": "#5c5e59",
+          "rise": 1.45,
+          "damage": 0.015,
+          "infill": 0.06,
+          "ribbons": [
+            [
+              2.65,
+              3.4
+            ],
+            [
+              7.62,
+              1.4
+            ]
+          ],
+          "sections": [
+            {
+              "offset": [
+                -2.75,
+                -7.65
+              ],
+              "size": [
+                77.5,
+                84.3
+              ],
+              "spans": [
+                22,
+                21,
+                21.3,
+                20
+              ],
+              "spanSteps": [
+                0,
+                -0.42,
+                0.06,
+                -1.1
+              ],
+              "spanRoofColors": [
+                "#62615a",
+                "#5d615c",
+                "#65635b",
+                "#555952"
+              ],
+              "lanternWidths": [
+                0,
+                2.7,
+                3.1,
+                1.8
+              ],
+              "monitor": {
+                "height": 1.2,
+                "inset": 7.2,
+                "roofColor": "#77776a"
+              },
+              "gates": [
+                {
+                  "side": "s+",
+                  "anchor": [
+                    -666,
+                    -869
+                  ],
+                  "width": 5.1,
+                  "height": 4.5,
+                  "canopy": 1.3,
+                  "open": 0.5
+                },
+                {
+                  "side": "q+",
+                  "anchor": [
+                    -676,
+                    -915
+                  ],
+                  "width": 4.7,
+                  "height": 4.16,
+                  "open": 0.35
+                },
+                {
+                  "side": "s-",
+                  "anchor": [
+                    -618,
+                    -949
+                  ],
+                  "width": 4.1,
+                  "height": 3.9,
+                  "open": 0.12
+                }
+              ],
+              "endGlazing": [
+                {
+                  "side": "s+",
+                  "anchor": [
+                    -661,
+                    -870
+                  ],
+                  "width": 3.7,
+                  "bottom": 5.3,
+                  "height": 3.65
+                },
+                {
+                  "side": "s+",
+                  "anchor": [
+                    -646,
+                    -870
+                  ],
+                  "width": 4.05,
+                  "bottom": 5.15,
+                  "height": 3.65
+                },
+                {
+                  "side": "s+",
+                  "anchor": [
+                    -628,
+                    -870
+                  ],
+                  "width": 4.2,
+                  "bottom": 5.15,
+                  "height": 3.65
+                },
+                {
+                  "side": "s+",
+                  "anchor": [
+                    -609,
+                    -870
+                  ],
+                  "width": 4.2,
+                  "bottom": 5.15,
+                  "height": 3.65
+                },
+                {
+                  "side": "s+",
+                  "anchor": [
+                    -595,
+                    -870
+                  ],
+                  "width": 3.05,
+                  "bottom": 5.15,
+                  "height": 3.65
+                }
+              ]
+            },
+            {
+              "offset": [
+                -31.45,
+                42.2
+              ],
+              "size": [
+                7.05,
+                16.2
+              ],
+              "height": 5.8,
+              "roof": "shed",
+              "rise": 0.51,
+              "wall": "#a48c70",
+              "ribbons": [
+                [
+                  2.15,
+                  1.8
+                ]
+              ],
+              "gates": [],
+              "ladders": []
+            },
+            {
+              "offset": [
+                39.05,
+                -17.8
+              ],
+              "size": [
+                6.1,
+                63.9
+              ],
+              "height": 4.65,
+              "roof": "shed",
+              "rise": 0.48,
+              "material": "silicate",
+              "wall": "#b5a994",
+              "columns": "#ada18e",
+              "roofColor": "#7d7c6a",
+              "windows": [
+                [
+                  1.55,
+                  1.9,
+                  2.0,
+                  3.92
+                ]
+              ],
+              "ladders": [],
+              "gates": [
+                {
+                  "side": "s+",
+                  "anchor": [
+                    -636,
+                    -867
+                  ],
+                  "width": 3.95,
+                  "height": 3.55,
+                  "open": 0.2
+                },
+                {
+                  "side": "s+",
+                  "anchor": [
+                    -602,
+                    -867
+                  ],
+                  "width": 3.15,
+                  "height": 3.13,
+                  "open": 0.1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R02",
+          "osm": "230581242",
+          "at": [
+            -704.3,
+            -916
+          ],
+          "angle": 177,
+          "height": 6.75,
+          "roof": "gable",
+          "rise": 1.3,
+          "material": "silicate",
+          "wall": "#a89879",
+          "columns": "#9a8c70",
+          "roofColor": "#545750",
+          "bay": 6,
+          "ribbons": [
+            [
+              3.05,
+              2.2
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q-",
+              "at": 0.56,
+              "width": 4.5,
+              "height": 3.65,
+              "open": 0.35
+            }
+          ],
+          "sections": [
+            {
+              "offset": [
+                -0.05,
+                3.12
+              ],
+              "size": [
+                81.1,
+                16.25
+              ]
+            },
+            {
+              "offset": [
+                -35.95,
+                -8.3
+              ],
+              "size": [
+                9.5,
+                6.8
+              ],
+              "height": 4.55,
+              "roof": "shed",
+              "rise": 0.5,
+              "ribbons": [
+                [
+                  1.7,
+                  1.5
+                ]
+              ],
+              "gates": []
+            },
+            {
+              "offset": [
+                33.6,
+                -8
+              ],
+              "size": [
+                13.8,
+                6.2
+              ],
+              "height": 5.25,
+              "roof": "shed",
+              "rise": 0.65,
+              "ribbons": [
+                [
+                  1.7,
+                  1.5
+                ]
+              ],
+              "gates": [
+                {
+                  "side": "s+",
+                  "width": 3.4,
+                  "height": 3.4,
+                  "open": 0.25
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "R03",
+          "osm": "230581236",
+          "at": [
+            -778.45,
+            -930.64
+          ],
+          "angle": 67,
+          "size": [
+            46.5,
+            30.1
+          ],
+          "height": 8.0,
+          "material": "concrete",
+          "wall": "#a39b85",
+          "columns": "#b6b09a",
+          "roof": "shed",
+          "rise": 1.1,
+          "roofColor": "#62625a",
+          "bay": 6,
+          "ribbons": [
+            [
+              3.25,
+              2.85
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q+",
+              "anchor": [
+                -777,
+                -917
+              ],
+              "width": 5.25,
+              "height": 4.4,
+              "canopy": 1.3,
+              "open": 0.45
+            }
+          ]
+        },
+        {
+          "id": "R04",
+          "osm": "230581212",
+          "at": [
+            -796.8,
+            -961.5
+          ],
+          "angle": 83,
+          "size": [
+            39.2,
+            14.0
+          ],
+          "height": 5.85,
+          "material": "brick",
+          "wall": "#9c7158",
+          "roof": "gable",
+          "rise": 1.25,
+          "roofColor": "#575951",
+          "windows": [
+            [
+              1.65,
+              2.12,
+              1.46,
+              3.9
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q+",
+              "at": 0.35,
+              "width": 3.8,
+              "height": 3.45,
+              "canopy": 0.85
+            }
+          ]
+        },
+        {
+          "id": "R05",
+          "osm": "230581202",
+          "at": [
+            -749.5,
+            -966.5
+          ],
+          "angle": 83,
+          "size": [
+            24.2,
+            8.1
+          ],
+          "height": 3.8,
+          "material": "concrete",
+          "wall": "#b1a993",
+          "plinth": "#7f7c6c",
+          "roof": "gable",
+          "rise": 0.77,
+          "roofColor": "#686862",
+          "windows": [
+            [
+              1.07,
+              1.53,
+              1.12,
+              3.9
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q+",
+              "at": 0.27,
+              "width": 1.22,
+              "height": 2.45,
+              "canopy": 0.75
+            }
+          ]
+        },
+        {
+          "id": "R06",
+          "osm": "230581196",
+          "at": [
+            -854.5,
+            -878.2
+          ],
+          "angle": 0,
+          "size": [
+            41.3,
+            18.8
+          ],
+          "height": 7.2,
+          "material": "brick",
+          "wall": "#a38a6a",
+          "columns": "#a7a18f",
+          "roof": "gable",
+          "rise": 0.9,
+          "roofColor": "#777b73",
+          "ribbons": [
+            [
+              2.8,
+              2.8
+            ]
+          ],
+          "spans": 1,
+          "lanternWidths": [
+            4.0
+          ],
+          "monitor": {
+            "height": 1.38,
+            "inset": 3.4,
+            "roofColor": "#918b7b"
+          },
+          "gates": [
+            {
+              "side": "q+",
+              "at": 0.43,
+              "width": 4.2,
+              "height": 3.9,
+              "open": 0.32
+            }
+          ]
+        },
+        {
+          "id": "R07",
+          "osm": "230581194",
+          "at": [
+            -822.5,
+            -864.8
+          ],
+          "angle": 86,
+          "size": [
+            26.0,
+            15.4
+          ],
+          "height": 3.62,
+          "material": "brick",
+          "wall": "#a67e66",
+          "roof": "gable",
+          "rise": 1.1,
+          "roofColor": "#85877e",
+          "windows": [
+            [
+              1.25,
+              1.15,
+              1.18,
+              4.6
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q-",
+              "at": 0.65,
+              "width": 3.5,
+              "height": 2.8,
+              "canopy": 0.65
+            }
+          ]
+        },
+        {
+          "id": "R08",
+          "osm": "230581170",
+          "at": [
+            -784.2,
+            -865
+          ],
+          "angle": 87,
+          "size": [
+            20.95,
+            13.05
+          ],
+          "height": 3.98,
+          "material": "concrete",
+          "wall": "#b9aa89",
+          "roof": "gable",
+          "rise": 0.96,
+          "roofColor": "#81867c",
+          "windows": [
+            [
+              1.1,
+              1.28,
+              1.0,
+              3.32
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q-",
+              "at": 0.5,
+              "width": 1.55,
+              "height": 2.3,
+              "canopy": 0.86
+            }
+          ]
+        },
+        {
+          "id": "R09",
+          "osm": "230581248",
+          "at": [
+            -744.2,
+            -863.9
+          ],
+          "angle": 86,
+          "height": 4.9,
+          "material": "brick",
+          "wall": "#9d755f",
+          "roof": "gable",
+          "rise": 1.06,
+          "roofColor": "#585b51",
+          "windows": [
+            [
+              1.65,
+              1.7,
+              1.45,
+              3.6
+            ]
+          ],
+          "sections": [
+            {
+              "offset": [
+                0,
+                -4.5
+              ],
+              "size": [
+                32.0,
+                15.0
+              ],
+              "gates": [
+                {
+                  "side": "q-",
+                  "at": 0.65,
+                  "width": 3.45,
+                  "height": 3.35,
+                  "open": 0.2
+                }
+              ]
+            },
+            {
+              "offset": [
+                8.1,
+                7.48
+              ],
+              "size": [
+                7.0,
+                8.96
+              ],
+              "height": 3.35,
+              "roof": "shed",
+              "rise": 0.55,
+              "material": "sheet",
+              "wall": "#a3a097",
+              "roofColor": "#8c8a7d",
+              "windows": [],
+              "gates": []
+            }
+          ]
+        },
+        {
+          "id": "R10",
+          "osm": "230567840",
+          "at": [
+            -711,
+            -834.5
+          ],
+          "angle": 84,
+          "size": [
+            20.4,
+            6.9
+          ],
+          "height": 3.85,
+          "material": "brick",
+          "wall": "#8f6e5a",
+          "roof": "shed",
+          "rise": 0.41,
+          "roofColor": "#686561",
+          "windows": [
+            [
+              1.25,
+              1.55,
+              1.2,
+              3.85
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q-",
+              "at": 0.66,
+              "width": 1.24,
+              "height": 2.45
+            }
+          ]
+        },
+        {
+          "id": "R11",
+          "osm": "230581185",
+          "at": [
+            -682.9,
+            -895
+          ],
+          "angle": 99,
+          "size": [
+            13.8,
+            5.8
+          ],
+          "height": 3.55,
+          "material": "concrete",
+          "wall": "#b2a791",
+          "roof": "shed",
+          "rise": 0.5,
+          "roofColor": "#6d6b64",
+          "windows": [
+            [
+              1.06,
+              1.46,
+              1.1,
+              3.85
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q+",
+              "at": 0.43,
+              "width": 1.32,
+              "height": 2.3,
+              "canopy": 0.64
+            }
+          ]
+        },
+        {
+          "id": "R12",
+          "at": [
+            -730,
+            -934
+          ],
+          "angle": 177,
+          "size": [
+            55,
+            15.5
+          ],
+          "height": 4.8,
+          "material": "brick",
+          "wall": "#a28168",
+          "roof": "gable",
+          "roofColor": "#69695c",
+          "rise": 1.15,
+          "windows": [
+            [
+              1.5,
+              1.82,
+              1.5,
+              4.3
+            ]
+          ],
+          "gates": [
+            {
+              "side": "s+",
+              "width": 3.18,
+              "height": 3.3,
+              "open": 0.2
+            }
+          ]
+        },
+        {
+          "id": "R13",
+          "at": [
+            -660.8,
+            -956.7
+          ],
+          "angle": 86,
+          "size": [
+            22.7,
+            10.4
+          ],
+          "height": 6.7,
+          "material": "concrete",
+          "wall": "#c5b695",
+          "frame": "#bfb6a2",
+          "columns": "#c9bca2",
+          "roof": "gable",
+          "rise": 1.55,
+          "roofColor": "#5e5a4f",
+          "gable": "#b1a589",
+          "plinthHeight": 0.65,
+          "plinth": "#7e7769",
+          "bay": 12,
+          "windows": [
+            [
+              1.3,
+              1.95,
+              1.23,
+              3.62
+            ],
+            [
+              4.07,
+              1.93,
+              1.18,
+              3.62
+            ]
+          ],
+          "bands": [
+            [
+              3.27,
+              0.14,
+              "#998e74"
+            ],
+            [
+              6.35,
+              0.19,
+              "#cbbd9f"
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q-",
+              "anchor": [
+                -667,
+                -962
+              ],
+              "width": 1.55,
+              "height": 2.47,
+              "canopy": 1.95,
+              "color": "#5a6659"
+            }
+          ],
+          "signs": [
+            {
+              "side": "q-",
+              "anchor": [
+                -660,
+                -962
+              ],
+              "width": 1.85,
+              "bottom": 3.55,
+              "height": 0.32,
+              "text": "РМЗ"
+            }
+          ],
+          "annexes": [
+            {
+              "side": "s+",
+              "at": 0.55,
+              "length": 6.6,
+              "depth": 3.8,
+              "floors": 1,
+              "roof": "shed",
+              "rise": 0.68,
+              "wall": "#b1a484"
+            }
+          ]
+        }
+      ],
+      "pads": [
+        {
+          "at": [
+            -650,
+            -846
+          ],
+          "angle": 87,
+          "size": [
+            85,
+            31
+          ],
+          "surface": "concrete"
+        },
+        {
+          "at": [
+            -782,
+            -893
+          ],
+          "angle": 84,
+          "size": [
+            73,
+            29
+          ],
+          "surface": "gravel"
+        },
+        {
+          "at": [
+            -678,
+            -958
+          ],
+          "angle": 87,
+          "size": [
+            23,
+            16
+          ],
+          "surface": "concrete"
+        }
+      ],
+      "drives": [
+        {
+          "points": [
+            [
+              -686,
+              -994
+            ],
+            [
+              -681,
+              -976
+            ],
+            [
+              -679,
+              -963
+            ],
+            [
+              -689,
+              -939
+            ],
+            [
+              -694,
+              -910
+            ],
+            [
+              -693,
+              -859
+            ],
+            [
+              -676,
+              -851
+            ]
+          ],
+          "width": 5.6
+        },
+        {
+          "points": [
+            [
+              -723,
+              -986
+            ],
+            [
+              -699,
+              -980
+            ],
+            [
+              -679,
+              -976
+            ],
+            [
+              -654,
+              -978
+            ],
+            [
+              -627,
+              -982
+            ]
+          ],
+          "width": 4.8
+        },
+        {
+          "points": [
+            [
+              -870,
+              -863
+            ],
+            [
+              -845,
+              -846
+            ],
+            [
+              -809,
+              -845
+            ],
+            [
+              -752,
+              -847
+            ],
+            [
+              -730,
+              -848
+            ],
+            [
+              -689,
+              -852
+            ],
+            [
+              -650,
+              -849
+            ],
+            [
+              -594,
+              -854
+            ]
+          ],
+          "width": 6.0
+        },
+        {
+          "points": [
+            [
+              -604,
+              -971
+            ],
+            [
+              -578,
+              -950
+            ],
+            [
+              -546,
+              -907
+            ],
+            [
+              -508,
+              -830
+            ]
+          ],
+          "width": 5.2
+        },
+        {
+          "points": [
+            [
+              -810,
+              -917
+            ],
+            [
+              -802,
+              -900
+            ],
+            [
+              -776,
+              -895
+            ],
+            [
+              -740,
+              -895
+            ],
+            [
+              -724,
+              -879
+            ],
+            [
+              -726,
+              -848
+            ]
+          ],
+          "width": 4.9
+        }
+      ],
+      "fences": [
+        {
+          "points": [
+            [
+              -581.31,
+              -973.77
+            ],
+            [
+              -574,
+              -947
+            ],
+            [
+              -543,
+              -905
+            ],
+            [
+              -505,
+              -828
+            ],
+            [
+              -541,
+              -820
+            ],
+            [
+              -571,
+              -770
+            ],
+            [
+              -590,
+              -746
+            ]
+          ],
+          "type": "concrete"
+        },
+        {
+          "points": [
+            [
+              -682.8,
+              -964.8
+            ],
+            [
+              -730,
+              -978
+            ],
+            [
+              -778,
+              -972
+            ],
+            [
+              -816,
+              -967
+            ],
+            [
+              -849,
+              -925
+            ],
+            [
+              -872,
+              -887
+            ],
+            [
+              -872,
+              -863
+            ],
+            [
+              -850,
+              -840
+            ],
+            [
+              -581.31,
+              -973.77
+            ]
+          ],
+          "type": "concrete"
+        },
+        {
+          "points": [
+            [
+              -665.2,
+              -964.8
+            ],
+            [
+              -641,
+              -966
+            ],
+            [
+              -618,
+              -966
+            ],
+            [
+              -582,
+              -972
+            ]
+          ],
+          "type": "rail"
+        }
+      ],
+      "entrance": {
+        "at": [
+          -678.4,
+          -964.8
+        ],
+        "angle": 90,
+        "width": 8.8,
+        "text": "РМЗ",
+        "wall": "#b6a48a",
+        "steel": "#526457"
+      },
+      "chimneys": [
+        {
+          "x": -570,
+          "z": -884,
+          "height": 30,
+          "base": 3.15,
+          "top": 1.52,
+          "material": "brick",
+          "color": "#864d3e",
+          "hoops": 7
+        }
+      ],
+      "cranes": [
+        {
+          "at": [
+            -644,
+            -846
+          ],
+          "angle": 1,
+          "span": 28.4,
+          "height": 9.15,
+          "runway": 27.3,
+          "travel": 1.2,
+          "trolley": -8.2,
+          "color": "#746c4e"
+        }
+      ],
+      "tractors": [
+        {
+          "at": [
+            -657.8,
+            -837.7
+          ],
+          "angle": 233,
+          "type": "TDT-55",
+          "color": "#6f7050"
+        },
+        {
+          "at": [
+            -651.5,
+            -836.9
+          ],
+          "angle": 234,
+          "type": "TDT-55",
+          "color": "#807846"
+        },
+        {
+          "at": [
+            -645.2,
+            -836.1
+          ],
+          "angle": 235,
+          "type": "TDT-55",
+          "color": "#696f54"
+        },
+        {
+          "at": [
+            -638.6,
+            -835.5
+          ],
+          "angle": 233,
+          "type": "TDT-55",
+          "color": "#877654"
+        },
+        {
+          "at": [
+            -631.9,
+            -834.4
+          ],
+          "angle": 234,
+          "type": "T-100",
+          "color": "#9b773e"
+        },
+        {
+          "at": [
+            -625.1,
+            -833.7
+          ],
+          "angle": 235,
+          "type": "T-100",
+          "color": "#857450"
+        }
+      ],
+      "partsYards": [
+        {
+          "at": [
+            -615,
+            -849
+          ],
+          "angle": 87
+        },
+        {
+          "at": [
+            -663,
+            -859
+          ],
+          "angle": 87
+        }
+      ]
+    },
+    {
+      "name": "ЖБК-5",
+      "buildings": [
+        {
+          "id": "Z01",
+          "osm": "230574594",
+          "at": [
+            11.4,
+            -921.1
+          ],
+          "angle": 152,
+          "height": 11.7,
+          "material": "concrete",
+          "wall": "#bc8c7a",
+          "columns": "#ac8a7b",
+          "plinth": "#83726a",
+          "frame": "#8a8980",
+          "roof": "gable",
+          "roofColor": "#5c5e59",
+          "rise": 1.24,
+          "bay": 6,
+          "ribbons": [
+            [
+              2.48,
+              1.75
+            ],
+            [
+              6.8,
+              2.75
+            ]
+          ],
+          "damage": 0.011,
+          "infill": 0.16,
+          "sections": [
+            {
+              "offset": [
+                7.25,
+                0
+              ],
+              "size": [
+                89.95,
+                67.8
+              ],
+              "spans": [
+                28.4,
+                14.5,
+                24.9
+              ],
+              "spanSteps": [
+                0,
+                -1.35,
+                -0.65
+              ],
+              "spanRoofColors": [
+                "#585b55",
+                "#64625a",
+                "#5b605a"
+              ],
+              "lanternWidths": [
+                3.0,
+                0,
+                2.4
+              ],
+              "monitor": {
+                "height": 1.24,
+                "inset": 9.5,
+                "roofColor": "#797870"
+              },
+              "gates": [
+                {
+                  "side": "s+",
+                  "anchor": [
+                    16,
+                    -864
+                  ],
+                  "width": 5.1,
+                  "height": 4.55,
+                  "open": 0.58,
+                  "canopy": 1.8
+                },
+                {
+                  "side": "s+",
+                  "anchor": [
+                    48,
+                    -881
+                  ],
+                  "width": 4.85,
+                  "height": 4.6,
+                  "open": 0.28
+                },
+                {
+                  "side": "q+",
+                  "anchor": [
+                    -24,
+                    -916
+                  ],
+                  "width": 5.05,
+                  "height": 4.45,
+                  "open": 0.54,
+                  "canopy": 1.25
+                },
+                {
+                  "side": "q+",
+                  "anchor": [
+                    -9,
+                    -889
+                  ],
+                  "width": 5.05,
+                  "height": 4.45,
+                  "open": 0.34,
+                  "canopy": 1.25
+                }
+              ],
+              "vents": [
+                {
+                  "along": 0.18,
+                  "across": 0.33
+                },
+                {
+                  "along": 0.36,
+                  "across": 0.33
+                },
+                {
+                  "along": 0.54,
+                  "across": 0.33
+                },
+                {
+                  "along": 0.72,
+                  "across": 0.33
+                },
+                {
+                  "along": 0.88,
+                  "across": 0.33
+                },
+                {
+                  "along": 0.18,
+                  "across": 0.61
+                },
+                {
+                  "along": 0.36,
+                  "across": 0.61
+                },
+                {
+                  "along": 0.54,
+                  "across": 0.61
+                },
+                {
+                  "along": 0.72,
+                  "across": 0.61
+                },
+                {
+                  "along": 0.88,
+                  "across": 0.61
+                }
+              ]
+            },
+            {
+              "offset": [
+                -44.81,
+                -19.7
+              ],
+              "size": [
+                14.18,
+                28.4
+              ],
+              "height": 13.5,
+              "roof": "flat",
+              "roofColor": "#5e605a",
+              "material": "brick",
+              "wall": "#a76653",
+              "columns": "#9b6251",
+              "masonry": true,
+              "ribbons": [],
+              "windows": [
+                [
+                  1.3,
+                  1.65,
+                  1.8,
+                  3.6
+                ],
+                [
+                  5.1,
+                  1.7,
+                  1.8,
+                  3.6
+                ],
+                [
+                  9.0,
+                  1.85,
+                  1.8,
+                  3.6
+                ]
+              ]
+            },
+            {
+              "offset": [
+                -44.81,
+                21.45
+              ],
+              "size": [
+                14.18,
+                24.9
+              ],
+              "height": 13.5,
+              "roof": "flat",
+              "roofColor": "#63635a",
+              "material": "brick",
+              "wall": "#a46a56",
+              "columns": "#9b6651",
+              "masonry": true,
+              "ribbons": [],
+              "windows": [
+                [
+                  1.3,
+                  1.65,
+                  1.8,
+                  3.6
+                ],
+                [
+                  5.1,
+                  1.7,
+                  1.8,
+                  3.6
+                ],
+                [
+                  9.0,
+                  1.85,
+                  1.8,
+                  3.6
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Z02",
+          "at": [
+            7,
+            -985
+          ],
+          "angle": 62,
+          "size": [
+            30,
+            12
+          ],
+          "height": 15,
+          "material": "plaster",
+          "wall": "#d7d4c8",
+          "columns": "#c9c7bd",
+          "frame": "#efeee3",
+          "plinth": "#b3aca2",
+          "roof": "flat",
+          "roofColor": "#924e45",
+          "trim": "#895248",
+          "parapet": 0.26,
+          "bay": 9,
+          "damage": 0,
+          "windows": [
+            [
+              1.24,
+              1.45,
+              1.64,
+              3.3
+            ],
+            [
+              4.79,
+              1.52,
+              1.64,
+              3.3
+            ],
+            [
+              8.27,
+              1.55,
+              1.74,
+              3.3
+            ],
+            [
+              11.78,
+              1.9,
+              1.91,
+              3.3
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q-",
+              "at": 0.26,
+              "width": 1.9,
+              "height": 2.5,
+              "canopy": 1.3,
+              "color": "#87615a"
+            },
+            {
+              "side": "q-",
+              "at": 0.77,
+              "width": 1.65,
+              "height": 2.43,
+              "canopy": 1.1,
+              "color": "#85635b"
+            }
+          ]
+        },
+        {
+          "id": "ZX03",
+          "at": [
+            -10,
+            -961
+          ],
+          "angle": 152,
+          "size": [
+            14,
+            14
+          ],
+          "height": 20,
+          "material": "brick",
+          "wall": "#a16a55",
+          "columns": "#a16b58",
+          "masonry": true,
+          "roof": "flat",
+          "roofColor": "#68635c",
+          "parapet": 0.44,
+          "bay": 7,
+          "windows": [
+            [
+              9.4,
+              1.75,
+              1.36,
+              4.5
+            ],
+            [
+              13.1,
+              1.68,
+              1.3,
+              4.5
+            ],
+            [
+              16.8,
+              1.5,
+              1.22,
+              4.5
+            ]
+          ]
+        },
+        {
+          "id": "ZX08",
+          "at": [
+            36,
+            -1046
+          ],
+          "angle": 62,
+          "size": [
+            10,
+            6
+          ],
+          "height": 3,
+          "material": "concrete",
+          "wall": "#999992",
+          "columns": "#9d9c93",
+          "roof": "flat",
+          "roofColor": "#68685f",
+          "ribbons": [],
+          "bay": 5,
+          "blockwork": true,
+          "gates": [
+            {
+              "side": "q-",
+              "at": 0.53,
+              "width": 2.55,
+              "height": 2.25,
+              "color": "#766a5a"
+            }
+          ]
+        },
+        {
+          "id": "Z04",
+          "osm": "230574593",
+          "at": [
+            -216.3,
+            -949.2
+          ],
+          "angle": 37,
+          "height": 6.42,
+          "material": "brick",
+          "wall": "#a18066",
+          "roof": "gable",
+          "rise": 1.32,
+          "roofColor": "#5b5b53",
+          "bay": 6,
+          "ribbons": [
+            [
+              2.62,
+              2.04
+            ]
+          ],
+          "sections": [
+            {
+              "offset": [
+                -0.12,
+                2.75
+              ],
+              "size": [
+                43.8,
+                22.4
+              ],
+              "gates": [
+                {
+                  "side": "q+",
+                  "at": 0.64,
+                  "width": 4.15,
+                  "height": 3.82,
+                  "canopy": 0.9,
+                  "open": 0.32
+                }
+              ]
+            },
+            {
+              "offset": [
+                -3.2,
+                -11.25
+              ],
+              "size": [
+                38.0,
+                5.6
+              ],
+              "height": 4.45,
+              "roof": "shed",
+              "rise": 0.7,
+              "roofColor": "#6e6b60",
+              "ribbons": [
+                [
+                  1.3,
+                  1.65
+                ]
+              ],
+              "gates": []
+            }
+          ]
+        },
+        {
+          "id": "Z05",
+          "osm": "230569713",
+          "at": [
+            -48.5,
+            -1043.0
+          ],
+          "angle": 95,
+          "size": [
+            43.3,
+            18.0
+          ],
+          "height": 8.42,
+          "material": "concrete",
+          "wall": "#dddace",
+          "plinth": "#345785",
+          "roof": "hip",
+          "rise": 1.51,
+          "roofColor": "#315789",
+          "windows": [
+            [
+              1.16,
+              1.34,
+              1.27,
+              3.64
+            ],
+            [
+              3.61,
+              1.47,
+              1.34,
+              3.64
+            ],
+            [
+              6.12,
+              1.56,
+              1.34,
+              3.64
+            ]
+          ],
+          "bands": [
+            [
+              0.02,
+              0.95,
+              "#345383"
+            ],
+            [
+              2.68,
+              0.095,
+              "#b8b5af"
+            ],
+            [
+              5.33,
+              0.088,
+              "#b7b8bb"
+            ],
+            [
+              8.2,
+              0.21,
+              "#385b88"
+            ]
+          ],
+          "bay": 12,
+          "gates": [
+            {
+              "side": "q-",
+              "at": 0.2262,
+              "width": 1.52,
+              "height": 2.25,
+              "color": "#444849"
+            },
+            {
+              "side": "q-",
+              "at": 0.7738,
+              "width": 1.52,
+              "height": 2.25,
+              "color": "#444849"
+            }
+          ],
+          "signs": [],
+          "columns": "#dad7cd",
+          "frame": "#315486",
+          "windowDatum": true,
+          "windowsBySide": {
+            "q-": [
+              [
+                3.12,
+                1.65,
+                1.78,
+                23.71
+              ],
+              [
+                5.88,
+                1.76,
+                1.78,
+                23.71
+              ]
+            ]
+          }
+        },
+        {
+          "id": "Z06",
+          "osm": "230569729",
+          "at": [
+            -3.5,
+            -1037.0
+          ],
+          "angle": 95,
+          "height": 6.48,
+          "material": "silicate",
+          "wall": "#d5ccba",
+          "columns": "#c8bfac",
+          "roof": "hip",
+          "rise": 1.25,
+          "roofColor": "#587454",
+          "windows": [
+            [
+              1.17,
+              1.58,
+              1.2,
+              4.77
+            ],
+            [
+              3.94,
+              1.62,
+              1.2,
+              4.77
+            ]
+          ],
+          "sections": [
+            {
+              "offset": [
+                -0.4,
+                -3.23
+              ],
+              "size": [
+                34.35,
+                12.45
+              ],
+              "gates": [
+                {
+                  "side": "s+",
+                  "at": 0.5,
+                  "width": 1.55,
+                  "height": 2.43,
+                  "canopy": 1.21
+                }
+              ]
+            },
+            {
+              "offset": [
+                -13.05,
+                6.03
+              ],
+              "size": [
+                9.15,
+                6.07
+              ],
+              "height": 3.96,
+              "roof": "shed",
+              "rise": 0.35,
+              "windows": [
+                [
+                  1.1,
+                  1.44,
+                  1.2,
+                  3.3
+                ]
+              ],
+              "gates": []
+            }
+          ],
+          "frame": "#aa9f91",
+          "bands": [
+            [
+              3.22,
+              0.09,
+              "#b2a697"
+            ]
+          ],
+          "windowDatum": true
+        },
+        {
+          "id": "Z07",
+          "osm": "230569794",
+          "at": [
+            58.5,
+            -933.5
+          ],
+          "angle": 159,
+          "size": [
+            19.35,
+            13
+          ],
+          "height": 5.45,
+          "material": "brick",
+          "wall": "#9d6b50",
+          "roof": "gable",
+          "rise": 1.0,
+          "roofColor": "#595852",
+          "windows": [
+            [
+              1.98,
+              1.9,
+              1.65,
+              4.3
+            ]
+          ],
+          "gates": [
+            {
+              "side": "s+",
+              "width": 3.46,
+              "height": 3.42,
+              "open": 0.22
+            }
+          ]
+        },
+        {
+          "id": "Z08",
+          "osm": "230574588",
+          "at": [
+            49.2,
+            -792.7
+          ],
+          "angle": 63,
+          "height": 7.68,
+          "material": "concrete",
+          "wall": "#a8a193",
+          "columns": "#b2ad9e",
+          "roof": "gable",
+          "roofColor": "#585b57",
+          "rise": 1.6,
+          "bay": 6,
+          "ribbons": [
+            [
+              3.05,
+              2.65
+            ]
+          ],
+          "sections": [
+            {
+              "offset": [
+                -8.45,
+                -5.55
+              ],
+              "size": [
+                88.3,
+                41.65
+              ],
+              "spans": 2,
+              "spanSteps": [
+                0,
+                -0.7
+              ],
+              "lanternWidths": [
+                2.8,
+                0
+              ],
+              "monitor": {
+                "height": 0.98,
+                "inset": 8
+              },
+              "gates": [
+                {
+                  "side": "q-",
+                  "at": 0.28,
+                  "width": 4.51,
+                  "height": 4.1,
+                  "open": 0.45
+                },
+                {
+                  "side": "q-",
+                  "at": 0.7,
+                  "width": 4.4,
+                  "height": 3.97
+                }
+              ]
+            },
+            {
+              "offset": [
+                44.25,
+                -0.4
+              ],
+              "size": [
+                17.1,
+                30.3
+              ],
+              "height": 6.4,
+              "roofColor": "#686762",
+              "gates": [
+                {
+                  "side": "s+",
+                  "width": 4.05,
+                  "height": 3.86,
+                  "open": 0.23
+                }
+              ]
+            },
+            {
+              "offset": [
+                19.5,
+                20.85
+              ],
+              "size": [
+                12.7,
+                11.12
+              ],
+              "height": 4.0,
+              "roof": "shed",
+              "rise": 0.45,
+              "material": "brick",
+              "wall": "#ad8e73",
+              "ribbons": [
+                [
+                  1.8,
+                  1.0
+                ]
+              ],
+              "gates": []
+            }
+          ]
+        },
+        {
+          "id": "Z09",
+          "at": [
+            -124.5,
+            -1034
+          ],
+          "angle": 145,
+          "size": [
+            55.0,
+            17.5
+          ],
+          "height": 5.25,
+          "material": "brick",
+          "wall": "#9f7e66",
+          "roof": "gable",
+          "rise": 1.12,
+          "roofColor": "#626258",
+          "windows": [
+            [
+              1.7,
+              1.77,
+              1.52,
+              4.4
+            ]
+          ],
+          "gates": [
+            {
+              "side": "s+",
+              "width": 3.43,
+              "height": 3.37,
+              "open": 0.22
+            }
+          ]
+        }
+      ],
+      "pads": [
+        {
+          "at": [
+            -55,
+            -895
+          ],
+          "angle": 152,
+          "size": [
+            87,
+            23
+          ],
+          "surface": "concrete"
+        },
+        {
+          "at": [
+            15.75,
+            -850.16
+          ],
+          "angle": 66,
+          "size": [
+            92,
+            22
+          ],
+          "surface": "concrete"
+        },
+        {
+          "at": [
+            -67,
+            -991
+          ],
+          "angle": 145,
+          "size": [
+            41,
+            32
+          ],
+          "surface": "gravel"
+        },
+        {
+          "at": [
+            21,
+            -1010
+          ],
+          "angle": 152,
+          "size": [
+            28,
+            28
+          ],
+          "surface": "concrete"
+        }
+      ],
+      "drives": [
+        {
+          "points": [
+            [
+              29,
+              -1054.9
+            ],
+            [
+              29,
+              -1039
+            ],
+            [
+              43,
+              -1011
+            ],
+            [
+              28.5,
+              -981
+            ],
+            [
+              52.0,
+              -922
+            ],
+            [
+              65.8,
+              -910
+            ],
+            [
+              82,
+              -882
+            ],
+            [
+              94,
+              -842
+            ]
+          ],
+          "width": 5.3
+        },
+        {
+          "points": [
+            [
+              37,
+              -1001
+            ],
+            [
+              21.7,
+              -1001
+            ],
+            [
+              -45.2,
+              -954.5
+            ],
+            [
+              -49.6,
+              -931.2
+            ],
+            [
+              -17.4,
+              -873.6
+            ]
+          ],
+          "width": 4.7
+        },
+        {
+          "points": [
+            [
+              -212,
+              -950
+            ],
+            [
+              -190,
+              -939
+            ],
+            [
+              -161,
+              -934
+            ],
+            [
+              -120,
+              -923
+            ],
+            [
+              -95,
+              -912
+            ],
+            [
+              -66,
+              -868
+            ]
+          ],
+          "width": 4.2
+        }
+      ],
+      "fences": [
+        {
+          "points": [
+            [
+              -222.8,
+              -1070.5
+            ],
+            [
+              -185,
+              -1080
+            ],
+            [
+              -171,
+              -1082
+            ],
+            [
+              -118,
+              -1068
+            ],
+            [
+              -75,
+              -1063
+            ],
+            [
+              -70,
+              -1055
+            ]
+          ],
+          "type": "concrete"
+        },
+        {
+          "points": [
+            [
+              12,
+              -1040
+            ],
+            [
+              21.9,
+              -1037.2
+            ]
+          ],
+          "type": "rail"
+        },
+        {
+          "points": [
+            [
+              34.7,
+              -1042.6
+            ],
+            [
+              52,
+              -1040
+            ],
+            [
+              67,
+              -1033
+            ],
+            [
+              87,
+              -1021
+            ]
+          ],
+          "type": "rail"
+        },
+        {
+          "points": [
+            [
+              103,
+              -897
+            ],
+            [
+              110,
+              -857
+            ],
+            [
+              119,
+              -824
+            ],
+            [
+              106,
+              -793
+            ],
+            [
+              73,
+              -771
+            ]
+          ],
+          "type": "concrete"
+        }
+      ],
+      "replaceFences": [
+        [
+          5.6,
+          -859,
+          3.1,
+          -854.8
+        ],
+        [
+          15.2,
+          -1045.2,
+          27.4,
+          -1043.8
+        ],
+        [
+          31.6,
+          -1043.4,
+          91.7,
+          -1036.7
+        ]
+      ],
+      "entrance": {
+        "style": "steelPortal",
+        "at": [
+          29.4,
+          -1039.8
+        ],
+        "angle": 62,
+        "width": 12,
+        "height": 6.5,
+        "text": "УРАЛЭНЕРГОСЕРВИС",
+        "steel": "#465945"
+      },
+      "chimneys": [
+        {
+          "x": 73.5,
+          "z": -934.3,
+          "height": 23,
+          "base": 2.4,
+          "top": 1.13,
+          "material": "brick",
+          "color": "#8a5945",
+          "hoops": 6
+        }
+      ],
+      "cranes": [
+        {
+          "id": "ZX05",
+          "at": [
+            15.75,
+            -850.16
+          ],
+          "angle": 66,
+          "span": 22,
+          "height": 9.71,
+          "runway": 92,
+          "columnBay": 6,
+          "travel": 7.5,
+          "trolley": 1.1,
+          "color": "#786c58",
+          "bridge": true
+        }
+      ],
+      "gantry": {
+        "at": [
+          -80.4,
+          -956.3
+        ],
+        "angle": 70.6,
+        "span": 30,
+        "cantilevers": [
+          7,
+          8
+        ],
+        "underside": 10,
+        "top": 12,
+        "rails": [
+          [
+            [
+              -94.8,
+              -951.2
+            ],
+            [
+              -66.7,
+              -898.2
+            ]
+          ],
+          [
+            [
+              -66.5,
+              -961.2
+            ],
+            [
+              -38.4,
+              -908.2
+            ]
+          ]
+        ],
+        "trolley": 3.0,
+        "color": "#51534c"
+      },
+      "panelTruck": {
+        "at": [
+          20,
+          -849
+        ],
+        "angle": 66
+      },
+      "lowPipe": {
+        "points": [
+          [
+            -52,
+            -968
+          ],
+          [
+            -36,
+            -982
+          ],
+          [
+            -20,
+            -992
+          ]
+        ],
+        "height": 0.92,
+        "radius": 0.17
+      },
+      "mixing": {
+        "silos": [
+          [
+            12,
+            -1004
+          ],
+          [
+            20.7,
+            -998.2
+          ],
+          [
+            26.4,
+            -970.2
+          ]
+        ],
+        "piles": [
+          {
+            "at": [
+              -82.2,
+              -985.0
+            ],
+            "angle": 145,
+            "size": [
+              17.3,
+              10.6,
+              3.6
+            ],
+            "color": "#aeaa9a"
+          },
+          {
+            "at": [
+              -66.4,
+              -1002.8
+            ],
+            "angle": 123,
+            "size": [
+              14.4,
+              10.3,
+              3.1
+            ],
+            "color": "#b2b0a2"
+          },
+          {
+            "at": [
+              -84.2,
+              -999.4
+            ],
+            "angle": 148,
+            "size": [
+              14.8,
+              9.4,
+              3.4
+            ],
+            "color": "#a8a69b"
+          }
+        ]
+      },
+      "stockyard": {
+        "at": [
+          -55,
+          -895
+        ],
+        "angle": 152,
+        "rows": [
+          [
+            -36,
+            -4,
+            "panels",
+            5
+          ],
+          [
+            -28,
+            -4,
+            "panels",
+            6
+          ],
+          [
+            -19,
+            -4,
+            "panels",
+            5
+          ],
+          [
+            -9,
+            -4,
+            "panels",
+            6
+          ],
+          [
+            -1,
+            -4,
+            "panels",
+            5
+          ],
+          [
+            8,
+            -4,
+            "panels",
+            6
+          ],
+          [
+            16,
+            -4,
+            "panels",
+            5
+          ],
+          [
+            25,
+            -4,
+            "panels",
+            5
+          ],
+          [
+            34,
+            -4,
+            "panels",
+            6
+          ],
+          [
+            -35,
+            4.0,
+            "slabs",
+            5
+          ],
+          [
+            -28,
+            4.2,
+            "slabs",
+            6
+          ],
+          [
+            -20,
+            5.6,
+            "blocks",
+            6
+          ],
+          [
+            -10,
+            5.1,
+            "slabs",
+            5
+          ],
+          [
+            -3,
+            4.8,
+            "slabs",
+            4
+          ],
+          [
+            4,
+            4.6,
+            "slabs",
+            6
+          ],
+          [
+            11,
+            5.1,
+            "blocks",
+            7
+          ],
+          [
+            19,
+            5.5,
+            "slabs",
+            5
+          ],
+          [
+            26,
+            4.3,
+            "slabs",
+            5
+          ],
+          [
+            34,
+            4.1,
+            "blocks",
+            6
+          ]
+        ]
+      },
+      "rail": {
+        "points": [
+          [
+            89,
+            -605
+          ],
+          [
+            -37,
+            -832
+          ],
+          [
+            -42,
+            -840
+          ],
+          [
+            -47,
+            -849
+          ],
+          [
+            -51,
+            -855
+          ],
+          [
+            -55,
+            -861
+          ],
+          [
+            -60,
+            -867
+          ],
+          [
+            -66,
+            -874
+          ],
+          [
+            -72,
+            -881
+          ],
+          [
+            -78,
+            -888
+          ],
+          [
+            -85,
+            -895
+          ],
+          [
+            -92,
+            -900
+          ],
+          [
+            -98,
+            -906
+          ],
+          [
+            -107,
+            -913
+          ],
+          [
+            -116,
+            -921
+          ],
+          [
+            -124,
+            -928
+          ],
+          [
+            -132,
+            -934
+          ],
+          [
+            -141,
+            -941
+          ],
+          [
+            -149,
+            -947
+          ],
+          [
+            -159,
+            -953
+          ],
+          [
+            -169,
+            -960
+          ],
+          [
+            -264,
+            -1020
+          ]
+        ],
+        "gondolas": [
+          -116,
+          -921
+        ],
+        "flats": [
+          [
+            -49,
+            -852
+          ],
+          [
+            -57,
+            -864
+          ]
+        ]
+      },
+      "coveredRamp": {
+        "at": [
+          111,
+          -942
+        ],
+        "angle": 163,
+        "size": [
+          27,
+          4.5
+        ],
+        "height": 1.5,
+        "clearance": 4.1
+      }
+    },
+    {
+      "name": "УралевроТЭК · бывший Металлургсервис · КамГЭС, 16",
+      "buildings": [
+        {
+          "id": "atc-garage",
+          "osm": "231491357",
+          "at": [
+            2370.3,
+            1799.1
+          ],
+          "angle": 153.2,
+          "height": 7.4,
+          "size": [
+            91.5,
+            23.0
+          ],
+          "material": "plaster",
+          "wall": "#f0f0ec",
+          "columns": "#e8e9e5",
+          "frame": "#1f5fae",
+          "plinth": "#9a9d9f",
+          "roof": "vault",
+          "roofColor": "#8f9196",
+          "rise": 2.4,
+          "bay": 7,
+          "facades": {
+            "s-": {
+              "ribbons": [],
+              "windows": [[1.64, 1.22, 1.36, 5.95]]
+            }
+          },
+          "ribbons": [
+            [
+              5.42,
+              1.08
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q+",
+              "at": 0.1,
+              "width": 4.55,
+              "height": 4.65,
+              "open": 0.12,
+              "frame": "#1f5fae",
+              "color": "#e4e6e4"
+            },
+            {
+              "side": "q+",
+              "at": 0.22,
+              "width": 4.55,
+              "height": 4.65,
+              "open": 0.12,
+              "frame": "#1f5fae",
+              "color": "#2f63ad"
+            },
+            {
+              "side": "q+",
+              "at": 0.34,
+              "width": 4.55,
+              "height": 4.65,
+              "open": 0.7,
+              "frame": "#1f5fae",
+              "color": "#e4e6e4"
+            },
+            {
+              "side": "q+",
+              "at": 0.46,
+              "width": 4.55,
+              "height": 4.65,
+              "open": 0.12,
+              "frame": "#1f5fae",
+              "color": "#e4e6e4"
+            },
+            {
+              "side": "q+",
+              "at": 0.58,
+              "width": 4.55,
+              "height": 4.65,
+              "open": 0.12,
+              "frame": "#1f5fae",
+              "color": "#2f63ad"
+            },
+            {
+              "side": "q+",
+              "at": 0.7,
+              "width": 4.55,
+              "height": 4.65,
+              "open": 0.7,
+              "frame": "#1f5fae",
+              "color": "#e4e6e4"
+            },
+            {
+              "side": "q+",
+              "at": 0.82,
+              "width": 4.55,
+              "height": 4.65,
+              "open": 0.12,
+              "frame": "#1f5fae",
+              "color": "#e4e6e4"
+            },
+            {
+              "side": "q+",
+              "at": 0.91,
+              "width": 4.55,
+              "height": 4.65,
+              "open": 0.12,
+              "frame": "#1f5fae",
+              "color": "#2f63ad"
+            },
+            {
+              "side": "s-",
+              "at": 0.38,
+              "width": 4.55,
+              "height": 4.86,
+              "frame": "#194d8a",
+              "color": "#29568d",
+              "open": 0.54,
+              "canopy": 1.21,
+              "canopyColor": "#235d99"
+            },
+            {
+              "side": "s-",
+              "at": 0.62,
+              "width": 4.55,
+              "height": 4.86,
+              "frame": "#194d8a",
+              "color": "#b5b4b1",
+              "open": 0.58,
+              "canopy": 1.21,
+              "canopyColor": "#235d99"
+            }
+          ],
+          "trim": "#1f5fae",
+          "pilasters": false,
+          "stains": false,
+          "drain": "#e8e9e6"
+        },
+        {
+          "id": "atc-office",
+          "osm": "231491354",
+          "at": [
+            2313.3,
+            1722.3
+          ],
+          "angle": 120.5,
+          "height": 6.35,
+          "windowDatum": true,
+          "size": [
+            25,
+            13.3
+          ],
+          "material": "plaster",
+          "wall": "#f0efe9",
+          "columns": "#f0efe9",
+          "frame": "#ffffff",
+          "roof": "gable",
+          "roofColor": "#1f5fae",
+          "rise": 1.34,
+          "bay": 3.6,
+          "plinth": "#9a9d9f",
+          "trim": "#1f5fae",
+          "pilasters": false,
+          "windows": [
+            [
+              1.25,
+              1.35,
+              1.45,
+              3.4
+            ],
+            [
+              4.3,
+              1.35,
+              1.45,
+              3.4
+            ]
+          ],
+          "windowFormat": "office",
+          "stains": false,
+          "drain": "#e8e9e6",
+          "windowsBySide": {
+            "q-": [
+              [
+                4.04,
+                1.46,
+                1.59,
+                3.68
+              ]
+            ]
+          }
+        }
+      ],
+      "pads": [
+        {
+          "at": [
+            2346,
+            1808.1
+          ],
+          "angle": 153.2,
+          "size": [
+            77,
+            20
+          ],
+          "surface": "concrete"
+        }
+      ],
+      "drives": [
+        {
+          "points": [
+            [
+              2321.3,
+              1755.1
+            ],
+            [
+              2328,
+              1771
+            ],
+            [
+              2345.7,
+              1803
+            ],
+            [
+              2363,
+              1838
+            ],
+            [
+              2370,
+              1848
+            ]
+          ],
+          "width": 6.1
+        }
+      ],
+      "fences": [],
+      "chimneys": [],
+      "cranes": [],
+      "trucks": [
+        {
+          "at": [
+            2339,
+            1799
+          ],
+          "heading": 144,
+          "color": "#9c7040"
+        },
+        {
+          "at": [
+            2346.5,
+            1812.5
+          ],
+          "heading": 154,
+          "color": "#647c6b"
+        },
+        {
+          "at": [
+            2354.1,
+            1824.8
+          ],
+          "heading": 163,
+          "color": "#b26a32"
+        }
+      ],
+      "fenceFinishes": [
+        {
+          "start": [
+            2294.0,
+            1804.8,
+            2342.3,
+            1860.6
+          ],
+          "style": 1,
+          "tone": 1
+        }
+      ]
+    },
+    {
+      "name": "Автотранспортный цех ЧМЗ · Заводская, 13",
+      "buildings": [
+        {
+          "id": "atc-hall",
+          "osm": "230167073",
+          "at": [
+            318.4,
+            -517.1
+          ],
+          "angle": 150,
+          "height": 8.0,
+          "size": [
+            132.6,
+            37.4
+          ],
+          "material": "concrete",
+          "wall": "#d9dbd8",
+          "columns": "#cfd2d0",
+          "plinth": "#8f9392",
+          "frame": "#9aa3a8",
+          "trim": "#2d62a8",
+          "roof": "gable",
+          "spans": 2,
+          "rise": 2.0,
+          "lanternWidths": [
+            0,
+            0
+          ],
+          "roofColor": "#76604f",
+          "spanRoofColors": [
+            "#76604f",
+            "#6d5a4b"
+          ],
+          "roofJoints": [
+            0.45
+          ],
+          "bay": 6,
+          "pilasters": false,
+          "windowDatum": true,
+          "damage": 0.012,
+          "gutters": false,
+          "ribbons": [
+            [
+              5.0,
+              1.25
+            ]
+          ],
+          "bands": [
+            [
+              6.85,
+              0.95,
+              "#2d62a8"
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q+",
+              "at": 0.1,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0
+            },
+            {
+              "side": "q+",
+              "at": 0.19,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0
+            },
+            {
+              "side": "q+",
+              "at": 0.28,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0.75
+            },
+            {
+              "side": "q+",
+              "at": 0.37,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0
+            },
+            {
+              "side": "q+",
+              "at": 0.46,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0
+            },
+            {
+              "side": "q+",
+              "at": 0.55,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0.75
+            },
+            {
+              "side": "q+",
+              "at": 0.64,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0
+            },
+            {
+              "side": "q+",
+              "at": 0.73,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0
+            },
+            {
+              "side": "q+",
+              "at": 0.82,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0.75
+            },
+            {
+              "side": "q+",
+              "at": 0.91,
+              "width": 4.0,
+              "height": 4.5,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0
+            },
+            {
+              "side": "s-",
+              "at": 0.27,
+              "width": 4.2,
+              "height": 4.6,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0.75
+            },
+            {
+              "side": "s-",
+              "at": 0.73,
+              "width": 4.2,
+              "height": 4.6,
+              "frame": "#2d62a8",
+              "color": "#4b5966",
+              "open": 0
+            },
+            {
+              "side": "s+",
+              "at": 0.5,
+              "width": 4.2,
+              "height": 4.6,
+              "frame": "#2d62a8",
+              "color": "#4b5966"
+            },
+            {
+              "side": "q-",
+              "at": 0.18,
+              "width": 1.2,
+              "height": 2.25,
+              "canopy": 0.9,
+              "color": "#5d6a73"
+            },
+            {
+              "side": "q-",
+              "at": 0.52,
+              "width": 1.2,
+              "height": 2.25,
+              "canopy": 0.9,
+              "color": "#5d6a73"
+            },
+            {
+              "side": "q-",
+              "at": 0.83,
+              "width": 1.2,
+              "height": 2.25,
+              "canopy": 0.9,
+              "color": "#5d6a73"
+            }
+          ]
+        },
+        {
+          "id": "atc-boxes",
+          "osm": "230167139",
+          "at": [
+            253.4,
+            -602.9
+          ],
+          "angle": 154.2,
+          "height": 4.5,
+          "size": [
+            60.4,
+            9.4
+          ],
+          "contour": [
+            [
+              235.8,
+              -628.1
+            ],
+            [
+              262.1,
+              -573.7
+            ],
+            [
+              270.6,
+              -577.7
+            ],
+            [
+              252.1,
+              -616.0
+            ],
+            [
+              250.8,
+              -615.4
+            ],
+            [
+              243.0,
+              -631.6
+            ]
+          ],
+          "material": "sheet",
+          "wall": "#dfe2e3",
+          "columns": "#d0d4d5",
+          "plinth": "#8d9192",
+          "trim": "#2d62a8",
+          "roof": "gable",
+          "rise": 1.0,
+          "roofColor": "#3a6fb5",
+          "pilasters": false,
+          "windowDatum": true,
+          "bay": 6,
+          "ribbons": [],
+          "windows": [],
+          "bands": [
+            [
+              3.55,
+              0.55,
+              "#2d62a8"
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q-",
+              "anchor": [
+                269.12,
+                -580.76
+              ],
+              "width": 3.3,
+              "height": 3.3,
+              "frame": "#2d62a8",
+              "color": "#7b8288",
+              "open": 0.8
+            },
+            {
+              "side": "q-",
+              "anchor": [
+                266.72,
+                -585.74
+              ],
+              "width": 3.3,
+              "height": 3.3,
+              "frame": "#2d62a8",
+              "color": "#7b8288",
+              "open": 0
+            },
+            {
+              "side": "q-",
+              "anchor": [
+                264.31,
+                -590.72
+              ],
+              "width": 3.3,
+              "height": 3.3,
+              "frame": "#2d62a8",
+              "color": "#7b8288",
+              "open": 0
+            },
+            {
+              "side": "q-",
+              "anchor": [
+                261.91,
+                -595.7
+              ],
+              "width": 3.3,
+              "height": 3.3,
+              "frame": "#2d62a8",
+              "color": "#7b8288",
+              "open": 0
+            },
+            {
+              "side": "q-",
+              "anchor": [
+                259.5,
+                -600.68
+              ],
+              "width": 3.3,
+              "height": 3.3,
+              "frame": "#2d62a8",
+              "color": "#7b8288",
+              "open": 0.8
+            },
+            {
+              "side": "q-",
+              "anchor": [
+                257.1,
+                -605.66
+              ],
+              "width": 3.3,
+              "height": 3.3,
+              "frame": "#2d62a8",
+              "color": "#7b8288",
+              "open": 0
+            },
+            {
+              "side": "q-",
+              "anchor": [
+                254.69,
+                -610.64
+              ],
+              "width": 3.3,
+              "height": 3.3,
+              "frame": "#2d62a8",
+              "color": "#7b8288",
+              "open": 0
+            }
+          ],
+          "damage": 0.01,
+          "gutters": false
+        },
+        {
+          "id": "atc-ktp",
+          "at": [
+            265.96,
+            -631.36
+          ],
+          "angle": 154,
+          "height": 3.4,
+          "size": [
+            18,
+            8.4
+          ],
+          "material": "sheet",
+          "wall": "#c9ced0",
+          "columns": "#c9ced0",
+          "plinth": "#7f8586",
+          "trim": "#3a6fb5",
+          "roof": "gable",
+          "rise": 1.0,
+          "roofColor": "#70696a",
+          "pilasters": false,
+          "windowDatum": true,
+          "bay": 4,
+          "ribbons": [],
+          "windows": [
+            [
+              1.0,
+              1.2,
+              1.4,
+              3.6
+            ]
+          ],
+          "windowFormat": "office",
+          "frame": "#e6e8e6",
+          "gates": [
+            {
+              "side": "q+",
+              "at": 0.25,
+              "width": 1.0,
+              "height": 2.1,
+              "color": "#6f7c86"
+            }
+          ],
+          "damage": 0.008
+        },
+        {
+          "id": "atc-entry",
+          "osm": "230167110",
+          "at": [
+            277.8,
+            -646.9
+          ],
+          "angle": 239.0,
+          "height": 7.8,
+          "size": [
+            23.9,
+            15.4
+          ],
+          "material": "sheet",
+          "wall": "#e9ebea",
+          "columns": "#e2e4e3",
+          "plinth": "#9a9e9e",
+          "trim": "#c9cdcc",
+          "roof": "gable",
+          "rise": 0.9,
+          "gutters": false,
+          "roofColor": "#b03c32",
+          "pilasters": false,
+          "windowDatum": true,
+          "bay": 6,
+          "ribbons": [],
+          "windows": [],
+          "gates": [
+            {
+              "side": "q-",
+              "at": 0.55,
+              "width": 3.8,
+              "height": 4.0,
+              "color": "#8b9196",
+              "frame": "#c9cdcc"
+            },
+            {
+              "side": "s+",
+              "at": 0.7,
+              "width": 1.0,
+              "height": 2.1,
+              "color": "#6f7c86"
+            }
+          ],
+          "signs": [],
+          "stains": false,
+          "damage": 0.008
+        },
+        {
+          "id": "atc-inko",
+          "osm": "230167098",
+          "at": [
+            215.55,
+            -576.15
+          ],
+          "angle": 241.9,
+          "height": 7.5,
+          "size": [
+            28.9,
+            24.2
+          ],
+          "material": "sheet",
+          "wall": "#eceeed",
+          "columns": "#e4e6e5",
+          "plinth": "#2d62a8",
+          "trim": "#b9bfc2",
+          "roof": "gable",
+          "rise": 1.0,
+          "roofColor": "#9aa3a8",
+          "pilasters": false,
+          "windowDatum": true,
+          "bay": 6,
+          "ribbons": [],
+          "plinthHeight": 0.95,
+          "gutters": false,
+          "windows": [],
+          "windowsBySide": {
+            "q+": [
+              [
+                5.0,
+                1.1,
+                1.6,
+                3.4
+              ]
+            ],
+            "s+": [
+              [
+                5.0,
+                1.1,
+                1.6,
+                3.4
+              ]
+            ]
+          },
+          "windowFormat": "office",
+          "frame": "#f2f2f0",
+          "gates": [
+            {
+              "side": "s-",
+              "at": 0.5,
+              "width": 4.6,
+              "height": 4.6,
+              "frame": "#2d62a8",
+              "color": "#dfe3e5"
+            },
+            {
+              "side": "q-",
+              "at": 0.8,
+              "width": 1.1,
+              "height": 2.2,
+              "color": "#2d62a8"
+            }
+          ],
+          "stains": false,
+          "damage": 0.006
+        },
+        {
+          "id": "atc-shed",
+          "osm": "230167095",
+          "at": [
+            279.7,
+            -507.65
+          ],
+          "angle": 150.8,
+          "height": 3.2,
+          "size": [
+            10.65,
+            5.4
+          ],
+          "material": "sheet",
+          "wall": "#e4e6e5",
+          "columns": "#dcdedd",
+          "plinth": "#8d9192",
+          "trim": "#b9bfc2",
+          "roof": "gable",
+          "rise": 0.8,
+          "roofColor": "#8e979c",
+          "pilasters": false,
+          "gutters": false,
+          "windowDatum": true,
+          "bay": 4,
+          "ribbons": [],
+          "windows": [],
+          "gates": [
+            {
+              "side": "q-",
+              "at": 0.5,
+              "width": 2.6,
+              "height": 2.5,
+              "color": "#c2c7ca",
+              "frame": "#2d62a8"
+            }
+          ],
+          "stains": false,
+          "damage": 0.006
+        },
+        {
+          "id": "atc-south",
+          "osm": "230167144",
+          "at": [
+            360.2,
+            -445.4
+          ],
+          "angle": 238.2,
+          "height": 6.5,
+          "size": [
+            40.6,
+            14.2
+          ],
+          "material": "brick",
+          "wall": "#b5ab99",
+          "columns": "#a99e8b",
+          "plinth": "#7d776d",
+          "contour": [
+            [
+              380.4,
+              -447.9
+            ],
+            [
+              381.1,
+              -446.6
+            ],
+            [
+              346.6,
+              -425.2
+            ],
+            [
+              339.1,
+              -437.2
+            ],
+            [
+              343.1,
+              -439.7
+            ],
+            [
+              338.6,
+              -446.9
+            ],
+            [
+              369.2,
+              -465.8
+            ],
+            [
+              375.7,
+              -455.3
+            ]
+          ],
+          "roof": "gable",
+          "rise": 1.2,
+          "roofColor": "#4f4c48",
+          "pilasters": false,
+          "bay": 6,
+          "windowDatum": true,
+          "ribbons": [
+            [
+              2.4,
+              1.3
+            ]
+          ],
+          "gates": [
+            {
+              "side": "q+",
+              "at": 0.35,
+              "width": 3.8,
+              "height": 3.9,
+              "color": "#55605b"
+            }
+          ],
+          "damage": 0.02
+        }
+      ],
+      "pads": [
+        {
+          "contour": [
+            [
+              260.25,
+              -639.53
+            ],
+            [
+              243.21,
+              -631.23
+            ],
+            [
+              250.75,
+              -615.5
+            ],
+            [
+              252.05,
+              -616.1
+            ],
+            [
+              270.5,
+              -577.8
+            ],
+            [
+              269.0,
+              -565.2
+            ],
+            [
+              301.4,
+              -583.8
+            ],
+            [
+              367.7,
+              -469.0
+            ],
+            [
+              379.5,
+              -501.4
+            ],
+            [
+              367.1,
+              -519.8
+            ],
+            [
+              352.4,
+              -541.6
+            ],
+            [
+              339.0,
+              -565.1
+            ],
+            [
+              324.6,
+              -587.7
+            ],
+            [
+              293.9,
+              -637.0
+            ],
+            [
+              292.3,
+              -646.2
+            ],
+            [
+              271.5,
+              -634.1
+            ]
+          ],
+          "surface": "asphalt"
+        },
+        {
+          "contour": [
+            [
+              269.0,
+              -565.2
+            ],
+            [
+              264.3,
+              -563.1
+            ],
+            [
+              269.1,
+              -547.8
+            ],
+            [
+              296.4,
+              -498.3
+            ],
+            [
+              299.6,
+              -483.4
+            ],
+            [
+              322.9,
+              -444.1
+            ],
+            [
+              335.4,
+              -450.4
+            ]
+          ],
+          "surface": "asphalt"
+        },
+        {
+          "contour": [
+            [
+              231.51,
+              -649.05
+            ],
+            [
+              247.11,
+              -658.04
+            ],
+            [
+              255.69,
+              -637.48
+            ],
+            [
+              243.15,
+              -631.36
+            ]
+          ],
+          "surface": "asphalt"
+        },
+        {
+          "contour": [
+            [
+              247.29,
+              -658.14
+            ],
+            [
+              275.99,
+              -674.65
+            ],
+            [
+              278.23,
+              -670.75
+            ],
+            [
+              249.53,
+              -654.24
+            ]
+          ],
+          "surface": "gravel"
+        },
+        {
+          "contour": [
+            [
+              314.8,
+              -431.5
+            ],
+            [
+              318.9,
+              -436.4
+            ],
+            [
+              322.9,
+              -444.1
+            ],
+            [
+              335.4,
+              -450.4
+            ],
+            [
+              338.6,
+              -446.9
+            ],
+            [
+              343.1,
+              -439.7
+            ],
+            [
+              339.1,
+              -437.2
+            ],
+            [
+              346.4,
+              -425.1
+            ],
+            [
+              317.1,
+              -410.3
+            ],
+            [
+              310.1,
+              -423.0
+            ]
+          ],
+          "surface": "gravel"
+        }
+      ],
+      "drives": [],
+      "marks": [
+        {
+          "at": [
+            339.43,
+            -527.28
+          ],
+          "angle": 150,
+          "count": 10,
+          "spacing": 2.9,
+          "depth": 5.2
+        }
+      ],
+      "gardens": [
+        {
+          "lawn": [
+            [
+              [
+                249.39,
+                -653.69
+              ],
+              [
+                278.43,
+                -670.41
+              ],
+              [
+                283.92,
+                -660.87
+              ],
+              [
+                262.33,
+                -648.44
+              ],
+              [
+                265.58,
+                -643.19
+              ],
+              [
+                255.69,
+                -638.37
+              ]
+            ],
+            [
+              [
+                218.15,
+                -640.79
+              ],
+              [
+                231.24,
+                -648.32
+              ],
+              [
+                241.2,
+                -632.82
+              ],
+              [
+                235.53,
+                -628.63
+              ],
+              [
+                229.19,
+                -626.02
+              ],
+              [
+                226.53,
+                -626.22
+              ]
+            ]
+          ],
+          "flowers": [
+            {
+              "at": [
+                228.89,
+                -637.97
+              ],
+              "diameter": 9.0,
+              "ring": 0.35
+            },
+            {
+              "at": [
+                258.45,
+                -651.98
+              ],
+              "diameter": 3.6
+            }
+          ],
+          "stones": [
+            [
+              [
+                250.06,
+                -653.73
+              ],
+              [
+                278.15,
+                -669.9
+              ]
+            ],
+            [
+              [
+                250.06,
+                -652.92
+              ],
+              [
+                255.88,
+                -638.91
+              ]
+            ],
+            [
+              [
+                218.78,
+                -640.69
+              ],
+              [
+                230.92,
+                -647.68
+              ]
+            ],
+            [
+              [
+                231.48,
+                -647.31
+              ],
+              [
+                240.55,
+                -633.14
+              ]
+            ]
+          ]
+        }
+      ],
+      "fences": [
+        {
+          "type": "relief",
+          "points": [
+            [
+              235.6,
+              -628.0
+            ],
+            [
+              229.5,
+              -625.5
+            ],
+            [
+              228.1,
+              -625.4
+            ]
+          ]
+        },
+        {
+          "type": "relief",
+          "points": [
+            [
+              197.0,
+              -580.2
+            ],
+            [
+              182.9,
+              -602.0
+            ],
+            [
+              222.3,
+              -625.0
+            ],
+            [
+              224.1,
+              -625.1
+            ]
+          ]
+        },
+        {
+          "type": "relief",
+          "points": [
+            [
+              324.6,
+              -587.7
+            ],
+            [
+              339.0,
+              -565.1
+            ],
+            [
+              352.4,
+              -541.6
+            ],
+            [
+              367.1,
+              -519.8
+            ],
+            [
+              379.5,
+              -501.4
+            ]
+          ]
+        },
+        {
+          "type": "relief",
+          "points": [
+            [
+              384.5,
+              -493.1
+            ],
+            [
+              404.9,
+              -460.4
+            ],
+            [
+              403.1,
+              -459.3
+            ],
+            [
+              381.3,
+              -446.7
+            ]
+          ]
+        },
+        {
+          "type": "relief",
+          "points": [
+            [
+              346.4,
+              -425.1
+            ],
+            [
+              317.1,
+              -410.3
+            ],
+            [
+              310.1,
+              -423.0
+            ]
+          ]
+        },
+        {
+          "type": "relief",
+          "points": [
+            [
+              306.4,
+              -428.5
+            ],
+            [
+              313.6,
+              -433.7
+            ],
+            [
+              314.9,
+              -437.8
+            ],
+            [
+              313.8,
+              -441.0
+            ],
+            [
+              287.2,
+              -484.8
+            ],
+            [
+              290.5,
+              -493.4
+            ],
+            [
+              284.8,
+              -504.1
+            ]
+          ]
+        },
+        {
+          "type": "relief",
+          "points": [
+            [
+              265.67,
+              -643.01
+            ],
+            [
+              255.29,
+              -637.95
+            ]
+          ]
+        },
+        {
+          "type": "relief",
+          "points": [
+            [
+              292.3,
+              -645.6
+            ],
+            [
+              293.8,
+              -637.6
+            ]
+          ]
+        }
+      ],
+      "replaceFences": [
+        [
+          235.6,
+          -628.0,
+          229.5,
+          -625.5
+        ],
+        [
+          197.0,
+          -580.2,
+          182.9,
+          -602.0
+        ],
+        [
+          324.6,
+          -587.7,
+          339.0,
+          -565.1
+        ],
+        [
+          384.5,
+          -493.1,
+          404.9,
+          -460.4
+        ],
+        [
+          346.4,
+          -425.1,
+          317.1,
+          -410.3
+        ],
+        [
+          306.4,
+          -428.5,
+          313.6,
+          -433.7
+        ]
+      ],
+      "gates": [
+        {
+          "points": [
+            [
+              228.1,
+              -625.4
+            ],
+            [
+              224.1,
+              -625.1
+            ]
+          ],
+          "height": 2.2
+        }
+      ],
+      "portals": [
+        {
+          "osm": "230167135",
+          "at": [
+            254.25,
+            -637.0
+          ],
+          "angle": 154,
+          "depth": 17.5,
+          "clearance": 4.6,
+          "height": 6.6,
+          "roof": [
+            -3.4,
+            12.4
+          ],
+          "frieze": [
+            -3.4,
+            16.8
+          ],
+          "columns": [
+            -1.0,
+            12.0
+          ],
+          "gate": [
+            -1.3,
+            4.9
+          ],
+          "opening": [
+            4.9,
+            9.8
+          ],
+          "panel": [
+            9.8,
+            12.0
+          ],
+          "board": {
+            "lines": [],
+            "title": "АВТОТРАНСПОРТНЫЙ ЦЕХ",
+            "signs": [
+              [
+                3.7,
+                "4,5"
+              ],
+              [
+                10.4,
+                "5"
+              ]
+            ]
+          }
+        }
+      ],
+      "boards": [],
+      "stairs": [
+        {
+          "at": [
+            254.81,
+            -473.96
+          ],
+          "angle": 61.4,
+          "top": 6.4,
+          "run": 6.0,
+          "width": 1.0
+        }
+      ],
+      "chimneys": [],
+      "cranes": [],
+      "trucks": [
+        {
+          "at": [
+            273.98,
+            -583.11,
+            0.237
+          ],
+          "heading": 64.2,
+          "color": "#d9772a",
+          "livery": {
+            "cab": "#f2f2ef",
+            "stripe": "#1f5fae"
+          },
+          "near": true
+        },
+        {
+          "at": [
+            264.36,
+            -603.03,
+            0.237
+          ],
+          "heading": 64.2,
+          "color": "#d9772a",
+          "livery": {
+            "cab": "#f2f2ef",
+            "stripe": "#1f5fae"
+          },
+          "near": true
+        },
+        {
+          "at": [
+            305.97,
+            -490.02,
+            0.237
+          ],
+          "heading": 240.0,
+          "color": "#d9772a",
+          "livery": {
+            "cab": "#f2f2ef",
+            "stripe": "#1f5fae"
+          },
+          "near": true
+        },
+        {
+          "at": [
+            288.07,
+            -521.03,
+            0.237
+          ],
+          "heading": 240.0,
+          "color": "#d9772a",
+          "livery": {
+            "cab": "#f2f2ef",
+            "stripe": "#1f5fae"
+          },
+          "near": true
+        },
+        {
+          "at": [
+            256.89,
+            -614.93,
+            0.237
+          ],
+          "heading": 334.0,
+          "color": "#d9772a",
+          "livery": {
+            "cab": "#f2f2ef",
+            "stripe": "#1f5fae"
+          },
+          "cargo": "#8a8170",
+          "near": true
+        },
+        {
+          "at": [
+            363.57,
+            -501.26,
+            0.237
+          ],
+          "heading": 330.0,
+          "color": "#d9772a",
+          "livery": {
+            "cab": "#f2f2ef",
+            "stripe": "#1f5fae"
+          },
+          "near": true
+        }
+      ],
+      "buses": [
+        {
+          "at": [
+            323.7,
+            -571.31
+          ],
+          "heading": 330.0,
+          "model": "liaz",
+          "stripe": "#2d62a8",
+          "near": true
+        },
+        {
+          "at": [
+            329.7,
+            -560.92
+          ],
+          "heading": 330.0,
+          "model": "paz",
+          "stripe": "#2d62a8",
+          "near": true
+        },
+        {
+          "at": [
+            335.2,
+            -551.4
+          ],
+          "heading": 330.0,
+          "model": "paz",
+          "stripe": "#b0322c",
+          "near": true
+        }
+      ],
+      "cars": [
+        {
+          "at": [
+            333.43,
+            -537.67
+          ],
+          "heading": 240.0,
+          "color": "#e6e4dc",
+          "near": true
+        },
+        {
+          "at": [
+            334.93,
+            -535.07
+          ],
+          "heading": 240.0,
+          "color": "#7a2a2a",
+          "near": true
+        },
+        {
+          "at": [
+            336.43,
+            -532.47
+          ],
+          "heading": 240.0,
+          "color": "#2f4c6e",
+          "near": true
+        },
+        {
+          "at": [
+            339.43,
+            -527.28
+          ],
+          "heading": 240.0,
+          "color": "#b8b9b4",
+          "near": true
+        },
+        {
+          "at": [
+            340.93,
+            -524.68
+          ],
+          "heading": 240.0,
+          "color": "#3f5e45",
+          "near": true
+        },
+        {
+          "at": [
+            343.93,
+            -519.48
+          ],
+          "heading": 240.0,
+          "color": "#d8cfb0",
+          "near": true
+        },
+        {
+          "at": [
+            345.43,
+            -516.89
+          ],
+          "heading": 240.0,
+          "color": "#5d5f63",
+          "near": true
+        },
+        {
+          "at": [
+            261.48,
+            -663.76
+          ],
+          "heading": 240.0,
+          "color": "#b8b9b4",
+          "lift": 0.12,
+          "near": true
+        },
+        {
+          "at": [
+            266.68,
+            -666.76
+          ],
+          "heading": 60.0,
+          "color": "#3f5e45",
+          "lift": 0.12,
+          "near": true
+        }
+      ],
+      "tractors": [
+        {
+          "at": [
+            330.0,
+            -430.0
+          ],
+          "angle": 60,
+          "type": "T-100",
+          "color": "#c39a2c"
+        }
+      ],
+      "clearings": [
+        [
+          [
+            217.26,
+            -641.32
+          ],
+          [
+            276.65,
+            -675.5
+          ],
+          [
+            284.99,
+            -661.02
+          ],
+          [
+            266.47,
+            -642.96
+          ],
+          [
+            242.93,
+            -631.48
+          ],
+          [
+            225.85,
+            -626.41
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Крановый двор на Халтурина, 20/1",
+      "buildings": [],
+      "pads": [
+        {
+          "contour": [
+            [
+              -879.71,
+              -425.64
+            ],
+            [
+              -899.58,
+              -415.07
+            ],
+            [
+              -850.29,
+              -322.36
+            ],
+            [
+              -830.42,
+              -332.93
+            ]
+          ],
+          "surface": "gravel"
+        }
+      ],
+      "drives": [],
+      "fences": [],
+      "chimneys": [],
+      "cranes": [
+        {
+          "id": "yard-h20-bridge",
+          "at": [
+            -865,
+            -374
+          ],
+          "angle": 152,
+          "span": 22.5,
+          "height": 10.2,
+          "runway": 105,
+          "columnBay": 9,
+          "travel": -41,
+          "trolley": 1.6,
+          "color": "#736456",
+          "bridge": true
+        }
+      ],
+      "clearings": [
+        [
+          [
+            -879.71,
+            -425.64
+          ],
+          [
+            -899.58,
+            -415.07
+          ],
+          [
+            -850.29,
+            -322.36
+          ],
+          [
+            -830.42,
+            -332.93
+          ]
+        ]
+      ]
+    }
+  ]
+}

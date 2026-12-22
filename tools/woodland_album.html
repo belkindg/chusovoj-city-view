@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лесной атлас и прогулки · Чусовой</title>
+<style>
+:root{--paper:#f7f5ea;--pine:#164839;--dark:#172f29;--line:#cfd4c4;--soft:#e5eadc;--muted:#556558;--gold:#f4bd65;--bright:#ffcd73;--card:#fffef8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);font:15px/1.46 "Segoe UI",Arial,sans-serif;color:var(--dark);font-variant-numeric:tabular-nums}
+button,select,a{font:inherit;color:inherit;touch-action:manipulation}
+a{color:var(--pine);text-decoration-thickness:1px;text-underline-offset:3px}
+button,select,.btn{background:var(--card);border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:8px 13px;font-size:14px;font-weight:600;line-height:1.3;transition:background .14s}
+.btn{display:inline-flex;justify-content:center;align-items:center;text-align:center;text-decoration:none}
+select{min-width:0;max-width:100%;padding-right:7px;height:37px}
+button:hover,.btn:hover{background:#e1e9d9;color:#1e4336}
+button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #cf8725;outline-offset:1px}
+button.primary,.btn.primary,button[aria-pressed=true]{background:var(--pine);color:#fffdf4;border-color:var(--pine)}
+button.primary:hover,.btn.primary:hover{background:#24604d}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:normal clamp(31px,3.1vw,54px)/1.07 Georgia,serif;letter-spacing:-.032em}h2{font-size:26px}
+h3{font-size:16px}
+header{color:#fcfaed;background:#163e34}
+header>div,main{max-width:1820px;margin:auto;padding:0 clamp(16px,3.2vw,68px)}
+header>div{display:flex;align-items:center;min-height:66px;gap:28px}
+.brand{display:flex;font-size:20px;font-weight:700;gap:13px;align-items:center;white-space:nowrap}
+.brand svg{width:44px;height:39px}
+nav{display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+nav a,header>a,header .walk{color:#fffcf3;text-decoration:none;font-size:14.5px;font-weight:600;padding:7px 13px;white-space:nowrap;border-radius:7px}
+nav [aria-current=page]{background:var(--paper);color:var(--pine)}
+nav a:hover:not([aria-current]),header .walk:hover{background:#ffffff20}
+header .walk{margin-left:auto;border:1px solid #ffffff50}
+main{padding-bottom:44px}
+.lead{display:flex;gap:24px;align-items:end;justify-content:space-between;margin:23px 0 20px}
+.lead p{max-width:700px;color:var(--muted)}
+.small,.caption{font-size:13px;color:var(--muted)}
+.kicker{color:#8c522f;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 5px}
+.controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pager{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:5px;align-items:center}
+.pager button,#zoom button{height:37px;min-width:36px;padding:0 8px;font:600 20px/1 "Segoe UI",sans-serif}
+#forest-head{display:flex;align-items:end;gap:19px;justify-content:space-between;margin:20px 0 15px}
+#forest-head p{font-size:14px;color:var(--muted);margin-top:5px}
+#forest-head .controls button{padding:7px 11px}
+#forest-head .controls{justify-content:flex-end}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) clamp(326px,26vw,422px);gap:19px;align-items:start}
+.map-col{min-width:0}
+.toolbar{display:flex;gap:7px;align-items:center;margin:0 0 8px}
+.toolbar label{display:flex;align-items:center;gap:9px;min-width:0}
+.toolbar select{display:block;max-width:235px}
+#left{border-color:#8c9e7f;background:#eef4e5}
+#right{border-color:#c59e63;background:#fff3de}
+#compare{margin-left:auto}
+#zoom{display:flex;gap:4px}
+#zoom #fit{font:600 13px "Segoe UI",sans-serif}
+#frame,.picture{position:relative;isolation:isolate;overflow:hidden;background:#c3c7b5;border-radius:11px}
+#frame{height:clamp(438px,calc(100dvh - 302px),986px);box-shadow:inset 0 0 1px #2d5145}
+#map{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none;user-select:none}
+#map.drag{cursor:grabbing}
+#scale,.north,.overlay,.flag{pointer-events:none;position:absolute;border-radius:5px;color:#19382d;background:#fffcefec;box-shadow:0 2px 7px #13271a1c;font-size:13px;font-weight:600}
+#scale{left:14px;bottom:14px;text-align:center;padding:4px 7px}
+#scale div{border:solid #19382d;border-width:0 2px 2px;height:5px}
+.north{right:13px;top:14px;padding:5px 9px;text-align:center;font-size:16px;line-height:1.2}
+.overlay{left:12px;top:12px;max-width:min(72%,275px);font-size:13px;line-height:1.45;padding:8px 13px}
+.overlay:empty{display:none}
+.handle{position:absolute;top:0;bottom:0;width:20px;margin-left:-10px;left:50%;cursor:ew-resize;touch-action:none;user-select:none}
+.handle:before{content:"";position:absolute;top:0;bottom:0;background:#fff9ee;left:9px;width:2px;box-shadow:0 1px 4px #0a1c11c2}
+.handle:after{content:"↔";display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;font:600 21px/1 "Segoe UI",sans-serif;background:#fffbee;color:#244d40;box-shadow:0 1px 8px #11211957}
+#key{display:flex;gap:5px 15px;flex-wrap:wrap;font-size:13px;margin:10px 0 8px}
+#key span,.mixture span{display:inline-flex;align-items:center;gap:6px}
+i.chip{display:inline-block;background:var(--c);width:12px;height:12px;border:1px solid #0b211c29;border-radius:3px;flex-shrink:0}
+.hint{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:13px}
+#details{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 15px;min-width:0}
+#details .pager{margin-bottom:12px}
+#detail-title{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+#detail-title .area{margin-left:auto;color:var(--muted);white-space:nowrap;font-weight:600}
+#description{font-size:14.5px;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:11px 0}
+.stats>div{display:flex;flex-direction:column;align-items:start;gap:2px;color:var(--muted);font-size:12.6px}
+.stats b{font:normal 22px/1 Georgia,serif;color:var(--dark)}
+.mixtitle{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+#mix{display:flex;height:9px;overflow:hidden;border-radius:4px;margin-top:8px}
+.mixture{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:12.5px;line-height:1.25;margin-top:7px}
+.mixture b{margin-left:auto;font-weight:600}
+#change{border-top:1px solid var(--line);padding-top:8px;margin-top:12px;line-height:1.4;font-size:13.5px}
+#losses{display:flex;align-items:flex-end;gap:2px;height:33px;margin:7px 0 4px}
+#losses button{display:flex;align-items:flex-end;flex:1;min-width:1px;height:100%;padding:0;border:none;border-radius:0}
+#losses i{width:100%;min-height:2px;background:#ac623c;border-radius:1px 1px 0 0}
+#losses button:hover i{background:#1c6852}
+#plot{background:#edf0df;margin:12px 0 10px;padding:10px 12px;font-size:13.5px;border-radius:7px}
+#plot b{display:block;font-size:15px}
+#facts,#near{margin:2px 0}
+#coords{color:#526552;font-size:12.5px}
+#ext{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:13px}
+#ext .btn{padding:7px 11px;font-size:13.5px}
+.links{display:flex;gap:13px;align-items:center;flex-wrap:wrap;font-size:14px}
+#overview{display:block;width:100%;margin-top:16px;cursor:crosshair;border-radius:7px;background:#dcdacf;aspect-ratio:4858/2941}
+#locator{position:absolute;right:12px;bottom:12px;width:min(25%,219px);min-width:124px;padding:4px;border-radius:8px;background:#fffff4eb;box-shadow:0 2px 11px #16261652}
+#locator canvas{margin:0;border-radius:4px}
+#datum{margin:7px 0 0}
+#time{padding:8px 0;gap:9px;flex-wrap:wrap}
+#time input{accent-color:#22554a;margin:0;flex:1;min-width:130px}
+#time output{font-weight:700}
+#time button{padding:6px 9px;font-size:13px}
+#status{position:absolute;inset:0;display:grid;place-items:center;background:#eae9d8;z-index:5}
+.scene-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(294px,23vw,370px);gap:22px;align-items:start}
+.picture{aspect-ratio:16/9;background:#c5c9b7}
+.picture img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;user-select:none;pointer-events:none}
+#yards .picture img{object-fit:cover}
+.flag{top:14px;left:14px;padding:6px 12px}
+.flag.right{left:auto;right:14px}
+.caption{display:flex;align-items:baseline;gap:16px;justify-content:space-between;margin-top:12px}
+.caption h2{color:var(--dark);font-size:23px}
+.viewlist{display:grid;gap:3px;max-height:clamp(365px,calc(100dvh - 267px),890px);overflow:auto;scrollbar-width:thin;padding-right:5px}
+.viewlist button{background:transparent;border:1px solid transparent;display:grid;grid-template-columns:25px 1fr;gap:9px;text-align:left;padding:9px 8px;align-items:center;line-height:1.3}
+.viewlist button span{font-size:13px;color:#866444}
+.viewlist button:hover{background:#e6e9d9}
+.viewlist button[aria-pressed=true]{background:#d8e3d4;color:var(--pine)}
+.viewlist button[aria-pressed=true] span{color:var(--pine)}
+.viewlist .group{padding:5px 10px 4px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--muted)}
+.group:not(:first-child){border-top:1px solid var(--line);margin-top:9px;padding-top:12px}
+#buses .picture{aspect-ratio:1490/859}
+#route{width:100%;font-size:13.5px}
+#stops{margin-top:13px}
+#stops a{display:flex;align-items:center;text-decoration:none;gap:12px;padding:7px 12px;font-size:14px;font-weight:600;border-radius:5px}
+#stops a:before{content:"";border-radius:100%;width:8px;height:8px;flex-shrink:0;background:#d8e2d0;border:2px solid #29604f}
+#stops a:hover{background:#e4eadc}
+#via{margin:9px 0 10px;font-size:14px}
+#ride-labels{margin:10px 0}
+#ride-labels button{font-size:13px;padding:7px 11px}
+#sources{max-width:1150px;margin:35px auto}
+#sources h2{margin:25px 0 10px}
+#sources p{max-width:920px;margin:8px 0 12px}
+#sources li{margin:8px 0}
+#sources ol,#sources ul{padding-left:22px}
+#sources details{border-top:1px solid var(--line);padding:14px 0}
+#sources summary{font-weight:600;cursor:pointer}
+#sources .credits{font-size:13.5px;color:var(--muted)}
+kbd{font:600 .96em "Segoe UI",sans-serif;border-radius:5px;border:1px solid #cbd3c6;background:var(--card);padding:0 5px;white-space:nowrap}
+@media(max-width:1230px){header>div,main{padding-inline:18px}.toolbar{flex-wrap:wrap}.toolbar select{font-size:13px;max-width:178px}.lead p{max-width:51%}#forest-head .controls{max-width:440px}header>div{gap:12px}nav a,header .walk{font-size:14px;padding:6px 9px}.atlas,.scene-layout{gap:12px}}
+@media(max-width:975px){header>div{flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:11px}nav{order:3;flex-basis:100%;overflow:auto;flex-wrap:nowrap}.lead,#forest-head{display:block;margin:14px 0}.lead p,#forest-head .controls{margin-top:9px;max-width:none;justify-content:flex-start}.atlas,.scene-layout{grid-template-columns:1fr}.toolbar{gap:5px}.toolbar select{max-width:none}#frame{height:clamp(360px,55dvh,720px)}.viewlist{max-height:304px}#zoom{margin-left:auto}#compare{margin-left:0}}
+@media(max-width:610px){header>div,main{padding-inline:11px}.brand svg{width:36px}.lead h1,#forest-head h1{font-size:29px}.lead p,#forest-head p{font-size:14px}#forest-head .controls button{padding:6px 8px;font-size:12px}.toolbar{display:grid;grid-template-columns:1fr 1fr}.toolbar select,.toolbar label{width:100%}.toolbar select{font-size:12px;padding-inline:6px}#compare{font-size:12px}#zoom #fit{padding:4px 6px}#zoom button{min-width:32px}#frame{height:410px}.caption{flex-wrap:wrap}.caption h2{font-size:21px}#key{gap:4px 12px}.overlay{max-width:77%;font-size:12px}.flag{font-size:11px;top:9px}#locator{min-width:103px;width:27%}.hint{gap:5px}.handle:after{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><svg viewBox="0 0 52 44" aria-hidden="true"><g fill="none" stroke="#fff7dc" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M1 29L12 10l5 9L26 3l12 21 5-9 8 14M3 32c15-8 26 6 46 0M5 38c18-8 23 8 41 0"/>
+    <path d="m20 27 6-10 6 10" stroke="#efc377"/></g></svg>Чусовой</div>
+  <nav aria-label="Разделы">
+    <a href="#forest">Лесной атлас</a><a href="#views">Лес и север</a>
+    <a href="#yards">Старый город</a><a href="#buses">ЛиАЗ-677</a>
+    <a href="#sources">Об источниках</a>
+  </nav>
+  <a class="walk" href="Чусовой.html" target="chusovoy">Открыть город ↗</a>
+</div></header>
+<main>
+<section id="forest">
+  <div id="forest-head">
+    <div><h1>Леса Чусового</h1><p>89 массивов от 25 га · 373,5 км² в контурах · 95,7 % леса на карте</p></div>
+    <div class="controls" id="examples" aria-label="Примеры участков">
+      <button data-k="cut">Вырубки на востоке</button><button data-k="planted">Ряды посадок</button>
+      <button data-k="strip">Просека</button><button data-k="sparse">Редколесье</button>
+      <button data-k="foliage">Хвойный и лиственный</button>
+    </div>
+  </div>
+  <div class="atlas">
+    <div class="map-col">
+      <div class="toolbar">
+        <label><select id="left" aria-label="Слой слева"></select></label>
+        <label><select id="right" aria-label="Слой справа"></select></label>
+        <button id="compare" aria-pressed="true">Сравнить ↔</button>
+        <div id="zoom">
+          <button id="minus" aria-label="Отдалить">−</button>
+          <button id="plus" aria-label="Приблизить">+</button>
+          <button id="fit">Вся карта</button>
+        </div>
+      </div>
+      <div id="frame">
+        <canvas id="map" aria-label="Карта лесов. Для выбора участка щёлкните на карте или выберите массив из списка." tabindex="0"></canvas>
+        <div class="north">С<br>↑</div>
+        <div id="hover" class="overlay"></div>
+        <div id="scale"><span></span><div></div></div>
+        <div id="locator"><canvas id="overview" width="540" height="327" aria-label="Обзорная карта. Нажмите для перехода."></canvas></div>
+        <div id="bar" class="handle" role="slider" tabindex="0" aria-label="Сравнить слои" aria-valuemin="2" aria-valuemax="98" aria-valuenow="50"></div>
+        <div id="status">Открываю снимки и карту леса…</div>
+      </div>
+      <div id="time" hidden class="controls">
+        <output id="years">2001–2025</output>
+        <input type="range" id="year" min="2001" max="2025" step="1" value="2025" aria-label="Показать потерю полога по выбранный год">
+        <button id="single" aria-pressed="false">Один год</button><button id="reset-years">Все годы</button>
+      </div>
+      <div id="key" aria-label="Условные обозначения"></div>
+      <div class="hint"><span>Щелчок выбирает точку. Тяните карту или разделитель. Колесо меняет масштаб.</span><a href="#sources">Как читать карту</a></div>
+      <div id="datum" class="small">Copernicus Sentinel-2 · Meta/WRI · UMD GLAD · JRC · ESA WorldCover · © OpenStreetMap</div>
+    </div>
+    <aside id="details">
+      <div class="pager">
+        <button id="prev" aria-label="Предыдущий массив">‹</button>
+        <select aria-label="Перейти к массиву" id="unit"></select>
+        <button id="next" aria-label="Следующий массив">›</button>
+      </div>
+      <div id="stand-info">
+        <div id="detail-title"><h2 id="stand"></h2><span class="area" id="area"></span></div>
+        <p id="description"></p>
+        <div class="stats">
+          <div><b id="closed"></b>Сомкнутость</div>
+          <div><b id="height"></b>Медиана высоты</div>
+          <div><b id="plant"></b>Посадки*</div>
+        </div>
+        <div class="mixtitle"><b>Состав по площади</b><span class="small" id="dense"></span></div>
+        <div id="mix"></div>
+        <div class="mixture" id="mixture"></div>
+        <div id="change">
+          <div id="change-total"></div>
+          <div id="losses"></div>
+          <div class="hint"><span>2001</span><span id="leap">По годам</span><span>2025</span></div>
+        </div>
+        <div class="small" style="margin-top:7px">* Вероятные посадки. Состав и высота оценены по спутниковым данным.</div>
+      </div>
+      <div id="unassigned" hidden>
+        <h2>За контуром</h2>
+        <p style="margin-top:8px">Это открытое место, небольшой лесной участок или часть застройки. Можно изучить точку и окрестность либо выбрать крупный массив по номеру.</p>
+      </div>
+      <div id="plot">
+        <div id="coords"></div>
+        <b id="class"></b><div id="facts"></div><div id="past"></div><div id="near"></div>
+      </div>
+      <div id="ext">
+        <a class="btn primary" target="chusovoy" id="visit">С высоты ↗</a>
+        <a id="inspect" target="chusovoy">На карте ↗</a>
+        <a target="_blank" rel="noreferrer" id="ya">Яндекс ↗</a>
+        <a target="_blank" rel="noreferrer" id="google">Google ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+<section id="views" hidden>
+  <div class="lead"><h1>Лес и север</h1><p>Виды из настольной карты и два примера участков с разной высотой крон. Сверьте участок со снимками или перенеситесь прямо к выбранному месту.</p></div>
+  <div class="scene-layout">
+    <div>
+      <figure class="picture"><img id="look" alt=""></figure>
+      <div class="caption"><h2 id="look-title"></h2><span id="look-n"></span></div>
+      <p id="look-sub" style="margin:8px 0 14px"></p>
+      <div class="links"><a id="walk-view" class="btn primary" target="chusovoy">Перейти в 3D ↗</a><a id="show-view" href="#forest">Место съёмки в атласе</a></div>
+    </div>
+    <aside class="viewlist" id="looks"></aside>
+  </div>
+</section>
+<section id="yards" hidden>
+  <div class="lead"><h1>Дворы Старого города</h1><p>Восемнадцать квартальных видов и десять прогулок от подъезда. Передвигайте разделитель для сравнения двух версий с одной высоты.</p></div>
+  <div class="scene-layout">
+    <div>
+      <figure class="picture">
+        <img id="after" alt="Обновлённый двор"><img id="before" alt="Этот же двор раньше" style="clip-path:inset(0 50% 0 0)">
+        <span class="flag">Было</span><span class="flag right">Стало</span>
+        <div class="handle" id="yardbar" tabindex="0" role="slider" aria-label="До и после" aria-valuemin="2" aria-valuemax="98" aria-valuenow="50"></div>
+      </figure>
+      <div class="caption"><h2 id="yard-title"></h2><span id="yard-n"></span></div>
+      <div class="links" style="margin-top:16px"><a id="walk-yard" target="chusovoy" class="btn primary">Открыть этот двор ↗</a><a id="yard-ya" target="_blank" rel="noreferrer">На Яндекс Картах ↗</a></div>
+      <p style="margin-top:14px" class="small">На карте ищите «Дворы Старого города». От домов теперь ведут дорожки к проездам, тротуарам и соседним дворам. Скамьи, автомобили и озеленение воссозданы приближённо.</p>
+    </div>
+    <aside class="viewlist" id="yard-list"></aside>
+  </div>
+</section>
+<section id="buses" hidden>
+  <div class="lead"><h1>Городской ЛиАЗ-677</h1><p>Выберите маршрут и остановку для посадки. В игре нажмите <kbd>B</kbd> для выбора рейса, <kbd>E</kbd> для посадки и выхода, <kbd>V</kbd> или <kbd>1</kbd>–<kbd>6</kbd> для смены места.</p></div>
+  <div class="scene-layout">
+    <div>
+      <figure class="picture"><img id="trip" alt=""></figure>
+      <div id="ride-labels" class="controls"></div>
+      <p id="ride-text" class="small">В пути <kbd>E</kbd> заказывает или отменяет выход на следующей остановке. Через <kbd>B</kbd> можно выбрать остановку дальше по маршруту. Удерживайте <kbd>Shift</kbd>, чтобы ускорить поездку.</p>
+    </div>
+    <aside>
+      <select id="route" aria-label="Автобусный маршрут"></select>
+      <p id="via"></p>
+      <div class="controls"><button id="there">Туда</button><button id="back">Обратно</button></div>
+      <div id="stops" class="viewlist" style="max-height:clamp(210px,calc(100dvh - 459px),688px)"></div>
+      <div class="small" style="margin-top:11px">Интервалы игровые. Маршрут № 22 можно вызвать отдельно по зимней схеме 2025 года. <a href="#sources">Об источниках</a></div>
+    </aside>
+  </div>
+</section>
+<section id="sources" hidden>
+  <div class="kicker">Чусовой и окрестности</div><h1>Как читать атлас</h1>
+  <p>Вся расчётная сетка занимает около 514 км². Точка на карте соответствует ячейке 6 × 6 м. Размер ячейки задаёт шаг показа. Детальность источников различается.</p>
+  <h2>Границы и состояние леса</h2>
+  <p>В атлас вошли все 89 связных лесных участков площадью от 25 га в границах модели. Площадь вычислена до упрощения контура. Нумерация идёт от большего к меньшему. Пиксели должны соприкасаться стороной. Река, дорога, просека или открытая полоса могут разделить массив. На краях карты показана только попавшая в модель часть. Мелкие рощи тоже видны на слоях и доступны по щелчку.</p>
+  <p>Вместе массивы занимают примерно 373,5 км² из 390,3 км² леса. Пустая область внутри контура может быть поляной или вырубкой. На диаграмме по годам учтены только ячейки в сегодняшнем лесном контуре, включая вновь заросшие. Весь след изменений, в том числе на открытых участках, виден на слое «Изменения».</p>
+  <ul>
+    <li><b>Покров.</b> Различимы хвойный, смешанный и лиственный лес, редколесье, молодняк, поймы, просеки, поляны, поля и луга. Различать хвойные и лиственные помогают зимнее затенение снега и сезонные изменения отражения. Точный вид дерева на отдельной точке по таким данным определить нельзя.</li>
+    <li><b>Густота.</b> Сомкнутость оценена по доле крон выше 3 м в окрестности размером около 33 м. Низкий молодой лес тоже может быть густым. Доля густых участков в карточке учитывает ячейки с сомкнутостью от 80 %.</li>
+    <li><b>Высота.</b> Высота полога приближённая, с шагом 2 м. Медиана рассчитана внутри массива. Оценки уточнены по признакам недавних изменений и зарастания. На открытых местах высота и сомкнутость зависят от соседних крон.</li>
+    <li><b>Изменения.</b> Каждый пиксель показывает один отмеченный год потери крон за 2001–2025 годы. Прямоугольная форма делянок, подъезд и последующее зарастание помогают выделять вырубки. Точную причину потери полога спутник не устанавливает. Отдельным цветом отмечены предполагаемые изменения 2026 года. Двигайте ползунок времени или выберите столбик года.</li>
+    <li><b>Посадки.</b> Учтены сведения JRC и повторяемость рядов на снимках. Около 127 га отмечены как вероятные посадки по всей сетке. Параллельные полосы разной высоты сами по себе недостаточны для такого вывода.</li>
+  </ul>
+  <p>Границы и облик в 3D переданы приближённо. На двух дальних планах отдельные деревья объединяются. В застроенных кварталах сохранены вручную восстановленные парки, улицы и дворы. Спутниковые снимки показывают местность на свою дату. Показатели справа относятся к модели.</p>
+  <h2>Снимки и первичные данные</h2>
+  <p>Сопоставлены 24 сектора и каждый из 89 крупных массивов. Слои можно сравнивать между собой или с приведёнными к одной сетке снимками Sentinel-2 с исходным шагом 10 м. На снимках 23 июля 2018, 6 июля 2024 и 19 сентября 2026 показаны видимые каналы. 30 марта 2026 использован красный канал по снегу. Яркость выровнена для просмотра. При оценке покрова использованы и дополнительные даты 2025 и 2026 годов.</p>
+  <p>В точках с неоднозначными признаками дополнительно сверялись <a target="_blank" rel="noreferrer" href="https://yandex.ru/maps/?ll=57.8765%2C58.3734&z=14&l=sat">Яндекс Карты</a> и <a target="_blank" rel="noreferrer" href="https://www.google.com/maps/@58.372512,57.928706,5540m/data=!3m1!1e3?hl=ru">Google Maps</a>. В карточке каждого участка есть ссылки на ту же точку. Дата снимка у сторонних сервисов может отличаться.</p>
+  <ul class="credits">
+    <li>Contains modified Copernicus Sentinel data (2018, 2021, 2024–2026). <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank" rel="noreferrer">Sentinel-2 L2A</a>.</li>
+    <li><a href="https://registry.opendata.aws/dataforgood-fb-forestsv2/" target="_blank" rel="noreferrer">Meta and World Resources Institute (WRI), 2026. Version 2 High Resolution Canopy Height Maps (CHMv2)</a>. Source imagery for CHM © 2016 Vantor. Accessed 22 December 2026. CC BY 4.0. Исходная карта высот 2,5 м переработана для сетки модели.</li>
+    <li><a href="https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html" target="_blank" rel="noreferrer">Hansen et al., UMD GLAD. Global Forest Change v1.13, 2000–2025</a>. Пиксель около 30 м, в атласе использован год потери полога.</li>
+    <li><a href="https://forobs.jrc.ec.europa.eu/GFT" target="_blank" rel="noreferrer">Bourgoin et al., European Commission, JRC. Global Forest Types 2020 v2, 2026</a>. Границы и типы скорректированы для макета.</li>
+    <li><a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noreferrer">ESA WorldCover 2021</a> © ESA WorldCover consortium. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</li>
+    <li>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. Copernicus WorldDEM™-30 © DLR e.V. 2010–2014 и © Airbus Defence and Space GmbH 2014–2018, предоставлен в рамках COPERNICUS Европейским союзом и ESA.</li>
+  </ul>
+  <h2>Дворы и поездки</h2>
+  <p>Геометрию дворов уточняли по картам, панорамам и снимкам. Из 247 добавленных входов 215 привязаны к меткам на карте. Ещё у 32 положение оценено по стенам дома. Материалы покрытия, обстановка дворов и отдельные деревья условны.</p>
+  <p>В макете Чусового на 13 городских направлениях ходит 31 автобус ЛиАЗ-677. Интервалы движения подобраны для прогулки. Сезонный № 22 на Такман доступен отдельно по схеме зимы 2025 года. Сезонный № 13 за пределами карты в поездки не включён.</p>
+  <p class="links"><a target="_blank" rel="noreferrer" href="https://chusovoy-atp.ru/timetable/">Чусовское АТП</a><a target="_blank" rel="noreferrer" href="https://docs.google.com/spreadsheets/d/1-8wPCglO7OdKVnS0_-NgrjhyNkuTRCeX/edit?usp=sharing">Расписание перевозчика</a><a target="_blank" rel="noreferrer" href="https://www.fotobus.me/location/1502">Городские маршруты</a><a target="_blank" rel="noreferrer" href="https://mtmuseum.ru/liaz677">ЛиАЗ-677</a></p>
+</section>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),text=(id,value)=>{el(id).textContent=value};
+const {grid,blocks,key,scenes,panorama,yards,ride,lines}=JSON.parse(el('data').textContent);
+el('data').remove();
+const {width:W,height:H,step}=grid, units=blocks.stands;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),fmt=(n,d=1)=>n.toLocaleString('ru-RU',{maximumFractionDigits:d});
+const area=n=>n===0?'—':n<.01?'< 0,01 га':fmt(n,n<10?2:1)+' га';
+const acres=step*step/10000;
+function option(parent,label,value){parent.add(new Option(label,String(value)))}
+function button(parent,label,click){
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=click;parent.appendChild(b);return b;
+}
+function pressed(button,value){button.setAttribute('aria-pressed',String(value))}
+function slider(id,change){
+  const b=el(id);let f=.5;
+  function apply(p){
+    f=clamp(p,.02,.98);
+    b.style.left=(100*f)+'%';b.setAttribute('aria-valuenow',Math.round(100*f));
+    change(f);
+  }
+  function move(e){const t=b.parentElement.getBoundingClientRect();apply((e.clientX-t.x)/t.width)}
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);move(e)};
+  b.onpointermove=e=>{if(b.hasPointerCapture(e.pointerId))move(e)};
+  b.onkeydown=e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.stopPropagation();e.preventDefault();apply(f+(e.key==='ArrowLeft'?-.02:.02))}
+  };
+  return apply;
+}
+const ref=(x,z)=>[(58.29225-z/111387).toFixed(5),(57.808+x/58666).toFixed(5)];
+const ya=(lat,lon)=>'https://yandex.ru/maps/?ll='+lon+'%2C'+lat+'&z=16&l=sat';
+const google=(lat,lon)=>'https://www.google.com/maps/@'+lat+','+lon+',1170m/data=!3m1!1e3?hl=ru';
+const walk=hash=>'Чусовой.html'+hash;
+function loadImage(url){
+  return new Promise((resolve,reject)=>{
+    const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(Error('Не удалось открыть снимок'));im.src=url;
+  });
+}
+const canvas=el('map'),ctx=canvas.getContext('2d',{alpha:false}),overview=el('overview'),mini=overview.getContext('2d');
+const wood=new Set([1,2,3,4,5,6,22,24,25,26]),fixed=new Set([0,15,16,17,19,20,21,28,29,30]);
+const flags=Uint8Array.from({length:32},(_,i)=>fixed.has(i)?2:wood.has(i)?1:0);
+const colors=[key.cover,key.closure,key.canopy,key.history].map(a=>Int32Array.from(a,h=>0xff000000|parseInt(h.slice(0,2),16)|parseInt(h.slice(2,4),16)<<8|parseInt(h.slice(4),16)<<16));
+const view={x:W*.5,y:H*.5,s:1,w:0,h:0,p:1};
+let active=0,marker,outline,split=.5,compare=true,year=25,single=false,tab,queued=false,firstLoad,survey,ids;
+const raw=document.createElement('canvas'),scratch=raw.getContext('2d');
+const photos=new Map();
+const examples={
+  cut:[4537,2049,340,4,3],
+  planted:[336,2457,175,6,0],
+  strip:[2649,341,330,7,0],
+  sparse:[4158,2281,198,7,1],
+  foliage:[4641,1897,315,6,0]
+};
+const indexAt=(x,y)=>clamp(Math.round(y),0,H-1)*W+clamp(Math.round(x),0,W-1);
+function fromScreen(x,y){return [view.x+(x-view.w/2)/view.s,view.y+(y-view.h/2)/view.s]}
+function toScreen(x,y){return [view.w/2+(x-view.x)*view.s,view.h/2+(y-view.y)*view.s]}
+function screen(e){let q=canvas.getBoundingClientRect();return [e.clientX-q.x,e.clientY-q.y]}
+function limit(){
+  view.s=clamp(view.s,Math.min(view.w/W,view.h/H),17);
+  for(const [u,n,dim] of [['x',W,view.w],['y',H,view.h]]){
+    const min=Math.min(n/2,Math.max(0,dim*.5-8)/view.s);
+    view[u]=clamp(view[u],min,n-min);
+  }
+}
+function zoom(f,x=view.w/2,y=view.h/2){
+  const [u,v]=fromScreen(x,y);
+  view.s*=f;limit();
+  view.x=u-(x-view.w/2)/view.s;view.y=v-(y-view.h/2)/view.s;
+  limit();schedule();
+}
+function resize(){
+  const r=canvas.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  const p=Math.min(2,window.devicePixelRatio||1);
+  if(r.width===view.w&&r.height===view.h&&view.p===p)return;
+  view.w=r.width;view.h=r.height;view.p=p;
+  canvas.width=Math.round(view.w*p);canvas.height=Math.round(view.h*p);
+  raw.width=canvas.width;raw.height=canvas.height;
+  limit();schedule();
+}
+function schedule(){
+  if(queued||tab!=='forest'||!ids||!survey)return;
+  queued=true;requestAnimationFrame(()=>{queued=false;if(tab==='forest')paint()});
+}
+function sampleLayer(mode,x0,w){
+  if(w<=0)return;
+  const p=view.p,x1=(view.x+.5)*view.s+view.w/-2,y1=(view.y+.5)*view.s+view.h/-2;
+  if(mode>=4){
+    const k=mode-4;
+    if(!photos.has(k)){
+      photos.set(k,null);
+      loadImage(scenes[k].image).then(im=>{photos.set(k,im);schedule()}).catch(error);
+    }
+    const im=photos.get(k);
+    if(!im)return;
+    ctx.save();
+    ctx.beginPath();ctx.rect(x0,0,w,canvas.height);ctx.clip();
+    ctx.drawImage(im,-x1*p,-y1*p,W*view.s*p,H*view.s*p);ctx.restore();return;
+  }
+  const h=canvas.height,raster=scratch.createImageData(w,h),out=new Uint32Array(raster.data.buffer);
+  const cols=new Int32Array(w);
+  for(let x=0;x<w;x++)cols[x]=Math.floor((x1+(x+x0+.5)/p)/view.s);
+  const palette=colors[mode],background=colors[0],none=0xffd3d7cf;
+  let prev=-3;
+  for(let y=0;y<h;y++){
+    const row=Math.floor((y1+(y+.5)/p)/view.s);
+    if(row===prev){out.copyWithin(y*w,(y-1)*w,y*w);continue}
+    prev=row;
+    if(row<0||row>=H){out.fill(none,y*w,(y+1)*w);continue}
+    for(let x=0,k=y*w;x<w;x++,k++){
+      const u=cols[x];
+      if(u<0||u>=W){out[k]=none;continue}
+      const i=(row*W+u)*4,r=survey[i],g=survey[i+1],b=survey[i+2],c=r&31;
+      if(!c){out[k]=0xffd4dddf;continue}
+      if(mode===0||flags[c]===2){out[k]=background[c];continue}
+      if(mode===1){out[k]=palette[g&15];continue}
+      if(mode===2){out[k]=palette[g>>4];continue}
+      const a=b&31;
+      const s=a&&(single?a===year:a<=year)?(a<10?4:a<17?5:a<22?6:7):
+          year===25&&!single&&(b&64)?8:r&128?2:b&32?3:flags[c]?1:0;
+      out[k]=palette[s];
+    }
+  }
+  scratch.putImageData(raster,0,0);
+  ctx.drawImage(raw,0,0,w,h,x0,0,w,h);
+}
+function paint(){
+  const {p,w,h,s}=view;
+  ctx.resetTransform();ctx.fillStyle='#cfd7d3';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const n=compare?Math.round(canvas.width*split):0;
+  if(compare)sampleLayer(+el('left').value,0,n);
+  sampleLayer(+el('right').value,n,canvas.width-n);
+  ctx.setTransform(p,0,0,p,0,0);
+  if(outline){
+    ctx.save();ctx.translate(w/2-view.x*s,h/2-view.y*s);ctx.scale(s,s);ctx.lineJoin='round';
+    ctx.lineWidth=3.65/s;ctx.strokeStyle='#0d271bb5';ctx.stroke(outline);
+    ctx.lineWidth=1.8/s;ctx.strokeStyle='#ffcf68';ctx.stroke(outline);ctx.restore();
+  }
+  if(marker){
+    let [x,y]=toScreen(...marker);
+    if(100*s/step>=12){
+      ctx.beginPath();ctx.arc(x,y,100*s/step,0,2*Math.PI);
+      ctx.lineWidth=3;ctx.strokeStyle='#07261672';ctx.stroke();
+      ctx.lineWidth=1.4;ctx.strokeStyle='#fff';ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);
+    }
+    ctx.beginPath();ctx.arc(x,y,5,0,2*Math.PI);ctx.fillStyle='#b5522e';ctx.fill();
+    ctx.strokeStyle='#132c25';ctx.lineWidth=5;ctx.stroke();ctx.lineWidth=2.4;ctx.strokeStyle='#fff';ctx.stroke();
+  }
+  const d=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000].filter(m=>m*s/step<=126).pop()||1;
+  el('scale').firstElementChild.textContent=d<1000?d+' м':d/1000+' км';
+  el('scale').lastElementChild.style.width=d*s/step+'px';
+  el('locator').hidden=s<=Math.min(w/W,h/H)*1.18;
+  if(!el('locator').hidden&&photos.get(3)){
+    const u=overview.width/W,v=overview.height/H;
+    mini.drawImage(photos.get(3),0,0,overview.width,overview.height);
+    mini.fillStyle='#08251d35';mini.fillRect(0,0,overview.width,overview.height);
+    const [a,b]=fromScreen(0,0);
+    mini.lineWidth=6;mini.strokeStyle='#fffce0';
+    mini.strokeRect(a*u,b*v,Math.max(10,w*u/s),Math.max(10,h*v/s));
+    if(marker){
+      mini.fillStyle='#ffc965';mini.beginPath();mini.arc(marker[0]*u,marker[1]*v,6,0,2*Math.PI);mini.fill();
+    }
+  }
+}
+function chip(color,title,parent){
+  const item=document.createElement('span');const i=document.createElement('i');
+  i.className='chip';i.style.setProperty('--c','#'+color);item.append(i,title);parent.append(item);
+  return item;
+}
+function updateKey(){
+  const a=+el('left').value,b=+el('right').value;
+  const shown=[...new Set(compare?[a,b]:[b])],keylist=el('key');
+  el('bar').hidden=!compare;el('left').parentElement.hidden=!compare;pressed(el('compare'),compare);
+  keylist.replaceChildren();
+  for(const t of shown){
+    if(t>=4)continue;
+    const list=t===0?[[1,'Хвойный'],[2,'Хвойно-лиственный'],[3,'Лиственно-хвойный'],[4,'Лиственный'],[5,'Редколесье'],[6,'Молодняк'],[24,'Посадки*'],[26,'Молодые посадки*'],[14,'Просека'],[7,'Потеря крон'],[18,'Зарастание'],[8,'Поляна'],[9,'Луг'],[10,'Поле']]:key.legends[t];
+    for(const [id,label] of list)chip([key.cover,key.closure,key.canopy,key.history][t][id],label,keylist);
+  }
+  el('time').hidden=!shown.includes(3);
+  if(shown.includes(6))chip('cccccc','Снег · красный канал',keylist);
+  if(shown.every(a=>a>=4))chip('7d956b','Sentinel-2 · 10 м',keylist);
+  else chip('dfddd4','Без классификации',keylist);
+  schedule();
+}
+function dateRange(v,one){
+  year=v;single=one;el('year').value=2000+v;pressed(el('single'),single);
+  text('years',(single||year===1?'':'2001–')+(2000+year));
+  schedule();
+}
+function calendar(s){
+  const numbers=s.history.map(n=>n*acres),total=numbers.reduce((a,b)=>a+b,0),mx=Math.max(...numbers);
+  const list=el('losses');list.replaceChildren();
+  text('change-total',mx?'Потеря крон в нынешнем контуре за 2001–2025 годы · '+area(total):'В нынешнем контуре за 2001–2025 годы потеря полога не отмечена.');
+  list.hidden=list.nextElementSibling.hidden=!mx;
+  if(!mx)return;
+  const peak='Максимум в '+(2001+numbers.indexOf(mx))+' г.';
+  text('leap',peak);
+  numbers.forEach((v,i)=>{
+    const btn=button(list,'',()=>{
+      el('right').value='3';dateRange(i+1,true);updateKey();
+    });
+    btn.title=(2001+i)+' · '+(v?area(v):'нет отметок');btn.setAttribute('aria-label',btn.title);
+    btn.onmouseenter=()=>text('leap',btn.title);btn.onmouseleave=()=>text('leap',peak);
+    const bar=document.createElement('i');bar.style.height=(v/mx*100)+'%';if(!v)bar.style.background='#d8d6c6';
+    btn.append(bar);
+  });
+}
+function setStand(id){
+  active=id;outline=null;el('unit').value=id;
+  el('stand-info').hidden=el('inspect').hidden=!id;el('unassigned').hidden=!!id;
+  if(!id)return;
+  const s=units[id-1];
+  outline=new Path2D();
+  for(const ring of s.rings){
+    outline.moveTo(ring[0],ring[1]);
+    for(let k=2;k<ring.length;k+=2)outline.lineTo(ring[k],ring[k+1]);
+    outline.closePath();
+  }
+  text('stand','Массив № '+s.id);text('area',area(s.ha));text('description',s.note);
+  text('closed',s.closure+' %');text('height',s.median+' м');text('plant',area(s.plant));
+  text('dense','Густой лес · '+s.dense+' %');
+  const bar=el('mix'),mix=el('mixture');bar.replaceChildren();mix.replaceChildren();
+  s.mix.forEach((v,i)=>{
+    const c=key.cover[i+1],swatch=document.createElement('span');
+    swatch.style.cssText='background:#'+c+';width:'+v+'%';bar.append(swatch);
+    const item=chip(c,['Хвойный','Хв.-листв.','Листв.-хв.','Лиственный'][i],mix);
+    item.title=key.mixtures[i];const t=document.createElement('b');
+    t.textContent=(v>0&&v<.1?'<0,1':fmt(v))+' %';item.append(t);
+  });
+  calendar(s);
+  el('inspect').href=walk('#forest='+id);
+}
+function examine(x,y){
+  const ix=indexAt(x,y),k=ix*4,r=survey[k],g=survey[k+1],b=survey[k+2],c=r&31,h=(g>>4)*2;
+  marker=[x,y];
+  if(ids[ix]!==active||!el('stand').textContent)setStand(ids[ix]);
+  const X=grid.x+x*step,Z=grid.z+y*step,[lat,lon]=ref(X,Z);
+  text('coords',lat+'° N   '+lon+'° E');
+  text('class',key.names[c]);
+  const facts=[],old=[];
+  if(!fixed.has(c)){
+    if(wood.has(c))facts.push(key.mixtures[(r>>5)&3]);
+    facts.push('кроны ≈ '+10*(g&15)+' %');
+    if(wood.has(c)||h)facts.push(h===30?'≥ 30 м':h?'≈ '+h+' м':'ниже 1 м');
+  }
+  if(b&31)old.push('Потеря крон в '+(2000+(b&31))+' г.');
+  else if(b&64)old.push('Возможное изменение в 2026 г.');
+  if(b&32)old.push('Полосы разной высоты.');
+  if((r&128)&&c!==24&&c!==26)old.push('Вероятны посадки.');
+  text('facts',facts.join(' · '));text('past',old.join(' '));
+  const limit=100/step;
+  let n=0,sum=0,loss=0;
+  for(let j=Math.max(0,Math.ceil(y-limit));j<=Math.min(H-1,y+limit);j++)
+    for(let i=Math.max(0,Math.ceil(x-limit));i<=Math.min(W-1,x+limit);i++){
+      if((i-x)**2+(j-y)**2>limit**2)continue;
+      const offset=(j*W+i)*4,q=survey[offset]&31;
+      if(!q||q===20||q===30)continue;
+      n++;sum+=10*(survey[offset+1]&15);if(survey[offset+2]&31)loss++;
+    }
+  text('near',n>90?'В радиусе 100 м кроны над '+Math.round(sum/n)+' % суши.'+(loss?' Потеря с 2001 г. · '+area(loss):''):'');
+  el('ya').href=ya(lat,lon);el('google').href=google(lat,lon);
+  const dx=clamp(X,-9470,19340),dz=clamp(Z,-11035,6320);
+  const south=dz>6200;
+  el('visit').href=walk('#district=1&view='+[dx.toFixed(1),(dz+(south?-86:86)).toFixed(1),south?180:0,-47,53,108].join(','));
+  schedule();
+}
+function choose(id){
+  if(!id||!units[id-1]){all();return}
+  const s=units[id-1],[a,b,w,h]=s.box;
+  view.x=a+(w-1)/2;view.y=b+(h-1)/2;
+  view.s=Math.min((view.w-66)/w,(view.h-68)/h);
+  limit();examine(...s.center);
+}
+function showPoint(x,y,span){
+  x=clamp(Math.round(x),0,W-1);y=clamp(Math.round(y),0,H-1);
+  view.x=x;view.y=y;view.s=Math.min(view.w,view.h)/span;limit();examine(x,y);
+}
+function all(){
+  view.x=(W-1)/2;view.y=(H-1)/2;view.s=Math.min(view.w/W,view.h/H);limit();schedule();
+}
+function toHash(fragment){
+  if(location.hash==='#'+fragment)go();
+  else location.hash=fragment;
+}
+function pin(i,j){
+  if(i<0||j<0||i>=W||j>=H)return;
+  examine(i,j);
+  history.replaceState(null,'','#point='+i+','+j+','+Math.round(Math.min(view.w,view.h)/view.s));
+}
+function stepTo(by){const id=active?(active-1+by+units.length)%units.length+1:by<0?units.length:1;toHash('forest='+id)}
+function startAtlas(){
+  if(firstLoad)return firstLoad;
+  firstLoad=(async()=>{
+    const [a,b,reference]=await Promise.all([loadImage(grid.map),loadImage(blocks.map),loadImage(scenes[3].image)]);
+    if([a,b].some(im=>im.naturalWidth!==W||im.naturalHeight!==H))throw Error('Различаются размеры карт');
+    const tmp=document.createElement('canvas'),t=tmp.getContext('2d',{willReadFrequently:true});
+    tmp.width=W;tmp.height=H;t.drawImage(a,0,0);
+    survey=t.getImageData(0,0,W,H).data;
+    t.drawImage(b,0,0);ids=new Uint8Array(W*H);
+    for(let v=0;v<H;v+=160){
+      const strip=t.getImageData(0,v,W,Math.min(160,H-v)).data;
+      for(let i=0,j=v*W;i<strip.length;i+=4)ids[j++]=strip[i];
+    }
+    tmp.width=tmp.height=0;
+    photos.set(3,reference);
+    for(const s of units)if(ids[indexAt(...s.center)]!==s.id)throw Error('Ошибка привязки массива № '+s.id);
+    el('status').hidden=true;
+  })();
+  return firstLoad;
+}
+function error(e){
+  console.error(e);
+  el('status').hidden=false;text('status',e.message||'Карта недоступна');
+}
+for(const side of ['left','right']){
+  const list=el(side);
+  key.modes.forEach((name,k)=>option(list,name,k));
+  scenes.forEach(({date,red},k)=>option(list,date+(red?' · снег':' · снимок'),4+k));
+  list.value=side==='left'?'7':'0';list.onchange=updateKey;
+}
+const setSplit=slider('bar',q=>{split=q;schedule()});
+el('compare').onclick=()=>{compare=!compare;updateKey()};
+el('single').onclick=()=>dateRange(year,!single);
+el('year').oninput=e=>dateRange(+e.target.value-2000,single);
+el('reset-years').onclick=()=>dateRange(25,false);
+option(el('unit'),'Перейти к массиву…',0);
+for(const s of units)option(el('unit'),'№ '+s.id+'  ·  '+area(s.ha),s.id);
+el('unit').onchange=e=>{if(+e.target.value)toHash('forest='+e.target.value);else{e.target.value=active;all()}};
+el('prev').onclick=()=>stepTo(-1);el('next').onclick=()=>stepTo(1);
+el('fit').onclick=all;
+el('minus').onclick=()=>zoom(.64);el('plus').onclick=()=>zoom(1/.64);
+el('examples').onclick=e=>{if(e.target.dataset.k)toHash('sample='+e.target.dataset.k)};
+let pan=null;
+canvas.onwheel=e=>{if(!ids)return;e.preventDefault();zoom(e.deltaY<0?1.28:1/1.28,...screen(e))};
+canvas.onpointerdown=e=>{
+  if(!ids||e.button!==0)return;
+  canvas.setPointerCapture(e.pointerId);
+  pan={id:e.pointerId,x:e.clientX,y:e.clientY,u:view.x,v:view.y,moved:false};text('hover','');
+};
+canvas.onpointermove=e=>{
+  if(!ids)return;
+  const [u,v]=fromScreen(...screen(e)).map(Math.round);
+  if(!pan){
+    if(u<0||v<0||u>=W||v>=H){text('hover','');return}
+    const i=indexAt(u,v),code=survey[i*4]&31,k=ids[i],yr=survey[i*4+2]&31;
+    text('hover',(k?'№ '+k+' · ':'')+key.names[code]+(yr?' · '+(yr+2000)+' г.':''));
+    return;
+  }
+  if(pan.id!==e.pointerId)return;
+  const dx=e.clientX-pan.x,dy=e.clientY-pan.y;
+  if(!pan.moved&&Math.hypot(dx,dy)<3)return;
+  pan.moved=true;canvas.classList.add('drag');
+  view.x=pan.u-dx/view.s;view.y=pan.v-dy/view.s;limit();schedule();
+};
+canvas.onpointerup=e=>{
+  if(pan&&pan.id===e.pointerId&&!pan.moved)pin(...fromScreen(...screen(e)).map(Math.round));
+  pan=null;canvas.classList.remove('drag');
+};
+canvas.onpointercancel=()=>{pan=null;canvas.classList.remove('drag')};
+canvas.onpointerleave=()=>text('hover','');
+overview.onclick=e=>{
+  const rect=overview.getBoundingClientRect();
+  const i=clamp(Math.floor((e.clientX-rect.x)*W/rect.width),0,W-1),j=clamp(Math.floor((e.clientY-rect.y)*H/rect.height),0,H-1);
+  view.x=i;view.y=j;limit();pin(i,j);
+};
+new ResizeObserver(resize).observe(canvas);
+updateKey();
+let currentView=0,currentYard=0,currentRide=0;
+function list(parent,records,groups,choose){
+  const container=el(parent);
+  return records.map((t,i)=>{
+    if(groups[i]){
+      const name=document.createElement('div');name.className='group';name.textContent=groups[i];container.append(name);
+    }
+    const b=button(container,t.title,()=>choose(i));
+    if(Object.keys(groups).length){
+      const n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');b.prepend(n);
+    }
+    return b;
+  });
+}
+function focus(list,n){
+  list.forEach((b,i)=>pressed(b,i===n));
+  const b=list[n],p=b.parentElement;
+  if(p.scrollHeight>p.clientHeight){
+    const u=b.getBoundingClientRect(),v=p.getBoundingClientRect();
+    if(u.top<v.top||u.bottom>v.bottom)p.scrollTop+=u.top-v.top-p.clientHeight/2+u.height/2;
+  }
+}
+const viewsList=list('looks',panorama,{0:'Лесные участки',12:'Север и железная дорога',19:'Массивы вблизи'},n=>toHash('views='+panorama[n].id));
+const yardsList=list('yard-list',yards,{0:'С высоты',18:'У домов'},n=>toHash(yards[n].id));
+const rideList=list('ride-labels',ride,{},showRide);
+const setYard=slider('yardbar',f=>el('before').style.clipPath='inset(0 '+(100-f*100)+'% 0 0)');
+function showView(n){
+  currentView=n;const v=panorama[n];focus(viewsList,n);
+  el('look').src=v.src;el('look').alt=v.title;
+  text('look-title',v.title);text('look-sub',v.sub);text('look-n',(n+1)+' / '+panorama.length);
+  el('walk-view').href=walk(v.camera);
+  text('show-view',v.stand?'Массив в атласе':'Место съёмки в атласе');
+  el('show-view').href=v.stand?'#forest='+v.stand:'#point='+[Math.round((v.x-grid.x)/step),Math.round((v.z-grid.z)/step),275].join(',');
+}
+function showYard(n){
+  currentYard=n;const v=yards[n];focus(yardsList,n);
+  el('before').src=v.before;el('after').src=v.after;
+  text('yard-title',v.title);text('yard-n',(v.walk?'Пешком':'С высоты')+' · '+(n+1)+' / '+yards.length);
+  el('walk-yard').href=walk(v.camera);
+  const pos=v.camera.split('view=')[1].split(',').map(Number);
+  el('yard-ya').href=ya(...ref(pos[0],pos[1]));
+}
+function showRide(n){
+  currentRide=n;el('trip').src=ride[n].src;el('trip').alt=ride[n].title;focus(rideList,n);
+}
+function stops(back){
+  const line=lines[+el('route').value],n=line.stops.length,p=el('stops');
+  text('via',(back?line.b+' → '+line.a:line.a+' → '+line.b)+' · '+line.via);
+  pressed(el('there'),!back);pressed(el('back'),back);
+  p.replaceChildren();
+  for(let i=back?line.turn:0;i<(back?n:line.turn);i++){
+    const a=document.createElement('a');a.href=walk('#bus='+line.number+'&stop='+i);
+    a.textContent=line.stops[i]+' ↗';a.target='chusovoy';p.append(a);
+  }
+  p.scrollTop=0;
+}
+lines.forEach((r,i)=>option(el('route'),'№ '+r.number+' · '+r.a+' — '+r.b,i));
+el('route').value='1';el('route').onchange=()=>stops(false);
+el('there').onclick=()=>stops(false);el('back').onclick=()=>stops(true);
+const sections=['forest','views','yards','buses','sources'];
+let revision=0;
+async function go(){
+  const rev=++revision;
+  const [k,v]=location.hash.slice(1).split('='),yi=yards.findIndex(r=>r.id===k);
+  const old=tab;
+  tab=sections.includes(k)?k:yi>=0?'yards':'forest';
+  for(const s of sections){
+    el(s).hidden=s!==tab;
+    const a=document.querySelector('nav a[href="#'+s+'"]');
+    if(s===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  }
+  if(old!==tab)window.scrollTo(0,0);
+  if(tab==='views')showView(Math.max(0,panorama.findIndex(r=>r.id===v)));
+  if(tab==='yards')showYard(Math.max(0,yi));
+  if(tab==='buses'){showRide(currentRide);stops(false)}
+  if(tab!=='forest')return;
+  await startAtlas();
+  if(rev!==revision)return;
+  resize();text('hover','');
+  if(k==='sample'&&examples[v]){
+    const [i,j,n,a,b]=examples[v];
+    el('left').value=a;el('right').value=b;compare=true;
+    dateRange(25,false);setSplit(.44);updateKey();showPoint(i,j,n);
+  }else if(k==='point'&&v&&/^\d+,\d+,\d+$/.test(v)){
+    const [i,j,n]=v.split(',').map(Number);showPoint(i,j,clamp(n,20,W));
+  }else choose(Number.isInteger(+v)&&units[v-1]?+v:1);
+}
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||['SELECT','INPUT'].includes(e.target.tagName)||e.defaultPrevented)return;
+  const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
+  if(!d||tab==='sources')return;
+  e.preventDefault();
+  if(tab==='forest'&&ids)stepTo(d);
+  if(tab==='views')viewsList[(currentView+d+panorama.length)%panorama.length].click();
+  if(tab==='yards')yardsList[(currentYard+d+yards.length)%yards.length].click();
+  if(tab==='buses')showRide((currentRide+d+ride.length)%ride.length);
+});
+window.addEventListener('hashchange',()=>go().catch(error));
+go().catch(error);
+</script>
+</body>
+</html>

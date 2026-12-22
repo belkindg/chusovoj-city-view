@@ -1,0 +1,10 @@
+# В репозитории только исходники; сборки, данные и альбомы остаются на диске
+/*
+!/.gitignore
+!/package.json
+!/package-lock.json
+!/src/
+!/tools/
+!/desktop/
+__pycache__/
+*.pyc

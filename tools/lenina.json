@@ -1,0 +1,92 @@
+{
+  "230572793": {
+    "address": "38", "use": "Жилой дом", "floors": "3 этажа", "year": 1931,
+    "source": "https://photobuildings.com/object/199327/",
+    "shape": "simple", "eave": 9.9, "rows": 3, "roofRise": 1.9,
+    "wall": "#c4ac88", "stone": "#e0c9a7", "roof": "#646a68"
+  },
+  "230572791": {
+    "address": "41", "use": "Жилой дом, бывшее общежитие", "floors": "2–3 этажа",
+    "style": "Советский неоклассицизм", "year": "строительство с 1946",
+    "source": "https://photobuildings.com/object/278142/", "photo": "https://photobuildings.com/object/278142/",
+    "shape": "porticoHouse", "eave": 9.65, "rows": 3, "roofRise": 1.5,
+    "wall": "#ab6550", "stone": "#cfc0a7", "roof": "#655e58", "weathered": true
+  },
+  "230572777": {
+    "address": "43", "use": "Жилой дом", "floors": "2 этажа", "style": "Советский неоклассицизм", "year": 1948,
+    "source": "https://photobuildings.com/object/199310/", "photo": "https://photobuildings.com/object/199310/",
+    "shape": "blueHouse", "eave": 6.65, "rows": 2, "roofRise": 1.8,
+    "wall": "#4c91a9", "stone": "#d4c6ab", "roof": "#6d6861", "weathered": true
+  },
+  "230604700": {
+    "address": "44", "use": "Школа искусств им. Балабан", "floors": "3 этажа",
+    "style": "Советский модернизм", "year": 1967,
+    "source": "https://photobuildings.com/object/236970/", "photo": "https://photobuildings.com/object/236970/",
+    "shape": "school", "eave": 11.4, "rows": 3, "roofRise": 0.58,
+    "wall": "#b25348", "stone": "#e7e4d6", "roof": "#5c5954"
+  },
+  "230604698": {
+    "address": "44А", "use": "Магазин", "floors": "1 этаж",
+    "source": "https://photobuildings.com/object/238376/",
+    "shape": "shops", "eave": 4.3, "rows": 1, "roofRise": 0,
+    "wall": "#b5a594", "stone": "#ddddcf", "roof": "#6f706a"
+  },
+  "54947335": {
+    "address": "45", "use": "Дворец культуры металлургов", "floors": "3 этажа",
+    "style": "Советский неоклассицизм", "year": 1964,
+    "source": "https://bezbarierov.permkrai.ru/node/24023", "photo": "https://photobuildings.com/object/199311/",
+    "shape": "palace", "eave": 13.65, "rows": 3, "roofRise": 1.9, "bearing": 69,
+    "wall": "#a83e2e", "stone": "#e9e5d7", "roof": "#963c2b"
+  },
+  "230591073": {
+    "address": "46", "use": "Районная поликлиника № 1", "floors": "2 этажа",
+    "source": "https://photobuildings.com/object/239815/",
+    "shape": "clinic", "eave": 7.65, "rows": 2, "roofRise": 1.45,
+    "wall": "#d0c1a2", "stone": "#e5d8ba", "roof": "#6b7169"
+  },
+  "230604714": {
+    "address": "47", "use": "Блочный жилой дом", "floors": "2 этажа", "year": 1946,
+    "source": "https://photobuildings.com/object/238354/",
+    "shape": "simple", "eave": 6.85, "rows": 2, "roofRise": 2.0,
+    "wall": "#bb9a87", "stone": "#dcc7a9", "roof": "#675e58"
+  },
+  "230591069": {
+    "address": "48", "use": "Жилой дом", "floors": "2 этажа", "year": 1948,
+    "source": "https://photobuildings.com/object/202316/",
+    "shape": "simple", "eave": 6.7, "rows": 2, "roofRise": 1.8,
+    "wall": "#b4aa88", "stone": "#dbc9a7", "roof": "#676d66"
+  },
+  "171795317": {
+    "address": "49", "use": "Жилой дом", "floors": "2 этажа", "year": 1946,
+    "style": "Советский неоклассицизм", "source": "https://photobuildings.com/object/202315/",
+    "shape": "simple", "eave": 6.85, "rows": 2, "roofRise": 2.0,
+    "wall": "#c2aa89", "stone": "#e2cda8", "roof": "#72665c"
+  },
+  "1297356179": {
+    "address": "50", "use": "Магазин", "floors": "2 этажа",
+    "source": "https://photobuildings.com/object/238362/",
+    "shape": "shops", "eave": 7.45, "rows": 2, "roofRise": 0.2,
+    "wall": "#b3a79a", "stone": "#e3dace", "roof": "#666d69"
+  },
+  "231283357": {
+    "address": "51", "use": "Жилой дом серии 1-201", "floors": "2 этажа",
+    "style": "Советский неоклассицизм", "year": 1947,
+    "source": "https://photobuildings.com/object/199309/", "photo": "https://photobuildings.com/object/199309/",
+    "shape": "loggiaHouse", "eave": 6.75, "rows": 2, "roofRise": 2.0,
+    "wall": "#4f8172", "stone": "#c7bca0", "roof": "#686d68", "weathered": true
+  },
+  "231283232": {
+    "address": "52", "use": "Жилой дом проекта 1-202-10", "floors": "2 этажа",
+    "style": "Советский неоклассицизм", "year": 1954,
+    "source": "https://photobuildings.com/object/201279/", "photo": "https://photobuildings.com/object/201279/",
+    "shape": "redHouse", "eave": 6.9, "rows": 2, "roofRise": 2.15,
+    "wall": "#8d4d49", "stone": "#cbc09c", "roof": "#625b56", "weathered": true
+  },
+  "231283297": {
+    "address": "53", "use": "Жилой дом проекта 1-202-10", "floors": "2 этажа",
+    "style": "Советский неоклассицизм", "year": 1946,
+    "source": "https://photobuildings.com/object/311604/", "photo": "https://photobuildings.com/object/311604/",
+    "shape": "blueBelt", "eave": 6.8, "rows": 2, "roofRise": 2.05,
+    "wall": "#a99d85", "stone": "#cebd9f", "roof": "#74615a", "weathered": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "42760193": {
+    "northWay": "230585279",
+    "southWay": "42760175",
+    "duplicateWalkway": {"way": "431567706", "ends": [[284.9, 833], [260, 441.4]]},
+    "width": 16.4,
+    "carriageway": 10.5,
+    "sidewalk": 2.25,
+    "northSpans": [21, 42, 63],
+    "mainSpansZ": [441.5, 462, 483, 503, 582, 677, 767, 789, 812, 833.8],
+    "steel": {
+      "spanStartsZ": [503, 582, 677],
+      "color": "#438781",
+      "ribCenters": 8.4,
+      "ribWidth": 0.98,
+      "ribDepth": 1.48,
+      "girderDepth": 1.5,
+      "postStep": 5.5,
+      "springAboveWater": 3.65
+    },
+    "riverPiersZ": [582, 677],
+    "parapet": {"panel": 2.5, "height": 1.15},
+    "lampStep": 33,
+    "gasOnTurn": [4, 76]
+  },
+  "42768530": {
+    "ends": [[-1075.6, -1173.6], [-832.9, -1041.2]],
+    "approaches": [99, 66],
+    "width": 13,
+    "carriageway": 9,
+    "aboveWater": 8.55,
+    "spanCount": 8,
+    "girderDepth": 1.55,
+    "railing": "#73878c",
+    "lamps": 8
+  },
+  "229826105": {
+    "ends": [[-1352, -795.4], [-1284.4, -679.9]],
+    "approaches": [44, 64],
+    "seats": [[-1348.2, -786.8], [-1338.7, -770.8], [-1329.1, -754.7], [-1319.3, -738.2], [-1309.9, -722.4], [-1300.4, -706.3], [-1290.8, -690.2]],
+    "width": 3.7,
+    "railAboveWater": 7,
+    "girderDepth": 1.9
+  }
+}

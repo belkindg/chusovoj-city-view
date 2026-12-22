@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Космонавтов, 10 · Чусовой</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#223d39;--ink:#1d403b;--sub:#536964;--line:#d9dfd9;--paper:#f8f9f5;--orange:#f1ae6d}
+body{margin:0;background:#dae3e3;height:100vh;height:100dvh;display:grid;grid-template-rows:74px 1fr;overflow:hidden}
+button,a,input,textarea,select{font:inherit;color:inherit}button,a,select{cursor:pointer}button{border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 13px;font-weight:550;transition:.13s}
+button:hover{background:#e5eee8}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--orange)}
+button:active{transform:translateY(1px)}[hidden]{display:none!important}a{color:#345953;text-underline-offset:3px}button:disabled{cursor:default;opacity:.48}
+header,.row,.group,nav,.line{display:flex;align-items:center;gap:10px}header{justify-content:space-between;padding:0 24px;background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:4}
+.logo{display:grid;place-items:center;background:#204841;width:42px;height:45px;border-radius:9px}
+h1,h2,p{margin:0}h1{font-size:23px;line-height:1.24;letter-spacing:-.6px;font-weight:650}h2{font-size:19px;line-height:1.28;letter-spacing:-.4px}
+.brand{display:flex;align-items:center;gap:14px}.kicker{color:#5e776f;font-size:10px;letter-spacing:1.95px;text-transform:uppercase;font-weight:700;display:block;margin-bottom:2px}
+.tag{margin-left:10px;padding-left:20px;border-left:1px solid #c6d1cc;font-size:13px;color:#4a665e}
+.primary,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.primary:hover,button[aria-pressed=true]:hover{background:#2c574d}
+main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 322px}
+main.wide{grid-template-columns:minmax(0,1fr)}main.wide aside{display:none}
+#stage{position:relative;isolation:isolate;overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#status{position:absolute;inset:0;display:grid;place-items:center;background:#dce7e7;font-size:17px;padding:26px}
+nav{position:absolute;left:17px;top:16px;border-radius:11px;box-shadow:0 3px 14px #1e2f2f1f;padding:4px;background:#fffffff2;gap:2px}
+nav button{font-size:13px;border:0;padding:8px 12px;background:none}
+#compass{position:absolute;right:17px;top:16px;border-radius:50%;width:53px;height:53px;background:#ffffffec;color:#32524b;text-align:center;line-height:13px;display:grid;justify-items:center;align-content:center;gap:0;font-size:12px;font-weight:700;box-shadow:0 2px 8px #101b241a;pointer-events:none}
+#needle{position:absolute;top:5px}
+.zoom{position:absolute;right:16px;bottom:65px;display:grid;box-shadow:0 1px 7px #10202018}
+.zoom button{width:42px;height:39px;padding:0;font-size:21px;border-radius:0}.zoom button:first-child{border-radius:10px 10px 0 0}.zoom button:last-child{border-radius:0 0 10px 10px;font-size:17px}
+#foot{position:absolute;bottom:16px;left:18px;right:16px;display:flex;gap:8px;justify-content:space-between;align-items:center;color:white;pointer-events:none}
+#foot>span,#help{background:#142620c9;padding:7px 12px;border:0;border-radius:7px;font-size:12px;color:#fafcfb}#help{pointer-events:auto}
+#credit{position:absolute;left:4px;bottom:0;font-size:10px;color:#eee;text-shadow:0 1px 2px black;pointer-events:none}
+aside{background:var(--paper);min-height:0;overflow:auto;border-left:1px solid var(--line)}
+.section{padding:19px 20px;border-bottom:1px solid var(--line)}
+.row{justify-content:space-between}.step{border-radius:50%;height:33px;width:33px;padding:0;font-size:18px;line-height:1}
+#pager{font-size:13px;font-variant-numeric:tabular-nums;font-weight:600}
+select{background:transparent;width:100%;border:none;color:var(--ink);font-weight:650;font-size:19px;letter-spacing:-.45px;line-height:26px;padding:7px 2px 6px 0;margin:4px 0 5px;outline-offset:3px;text-overflow:ellipsis}option{font-size:15px}
+#caption{font-size:14px;color:#435850;min-height:54px}
+#viewer{margin:6px 0 7px;display:block;width:100%;position:relative;padding:0;background:#22332e;border-radius:9px;overflow:hidden;border:0}
+#shot{width:100%;aspect-ratio:1.58;object-fit:cover;display:block}
+#zoomShot{position:absolute;bottom:8px;right:8px;background:#10291dcc;color:white;width:28px;height:28px;display:grid;place-items:center;font-size:17px;border-radius:6px}
+.small,small{font-size:12px;color:var(--sub)}#link{font-size:13px;font-weight:600}#sourcePrev,#sourceNext{padding:2px 9px}
+#match,#pair{margin-top:8px;width:100%;font-size:14px;padding:8px}
+#cover{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#162725}
+#cover img{display:block;width:100%;height:100%;object-fit:contain}
+#coverTxt{position:absolute;bottom:14px;left:15px;border-radius:7px;padding:6px 11px;background:#183631eb;color:white}
+#switches{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+#switches button{padding:6px 9px;font-size:13px;font-weight:500;background:#eef2ec}
+#switches button:hover{background:#dde8dd}
+#note{border:1px solid #b9c7bd;border-radius:7px;width:100%;padding:9px;min-height:78px;resize:vertical;margin:12px 0}
+#review{padding:16px 19px}#items{display:grid;gap:3px;margin-top:10px}
+#items label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--ink);width:16px;height:16px;flex-shrink:0}
+#review button{font-size:14px}#save{width:100%;margin:11px 0 6px}
+#info{padding:14px 18px;color:var(--sub);font-size:13px}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{margin-top:9px}
+#call{padding:8px 11px}
+#pin{position:absolute;width:20px;height:20px;background:#f08342;border:3px solid white;box-shadow:0 1px 7px #0009;border-radius:100%;transform:translate(-50%,-50%);pointer-events:none}
+#badge{font-size:12px;margin-left:4px;padding:2px 6px;border-radius:20px;color:var(--ink);background:var(--orange)}
+#toast{position:absolute;z-index:7;bottom:68px;left:50%;transform:translateX(-50%);padding:10px 16px;max-width:80%;border-radius:8px;color:white;background:#142c26f2;font-size:14px;pointer-events:none}
+dialog{padding:0;border:none;max-width:min(94vw,1160px);background:#f9f9f6;color:var(--ink);border-radius:13px}
+dialog::backdrop{background:#0a1918b8}dialog img{display:block;max-width:100%;max-height:78vh}dialog .row{padding:11px 17px}
+#shortcuts{padding:22px;max-width:465px}#shortcuts p{margin:12px 0}
+#menu{padding:8px 12px;font-size:17px}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr) 292px}.tag{display:none}.section{padding:13px 15px}#foot>span{font-size:11px}}
+@media(max-height:740px){body{grid-template-rows:62px 1fr}.section{padding:11px 15px}#caption{min-height:auto}#switches{margin-top:6px}#shot{max-height:152px}}
+@media(max-width:760px){
+ body{grid-template-rows:60px 1fr}main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:55% 45%}main.wide{grid-template-rows:1fr}
+ header{padding:0 12px}.brand{gap:7px}.logo{display:none}h1{font-size:18px}.kicker{letter-spacing:1.3px;font-size:9px}#call{font-size:12px;padding:7px}#menu{padding:4px 8px}header .group{gap:6px}
+ nav{top:8px;left:8px;padding:3px}nav button{padding:7px;font-size:12px}#compass{transform:scale(.78);top:3px;right:5px}
+ #foot{bottom:13px;left:9px;right:8px}#foot>span{display:none}.zoom{right:9px;bottom:15px}.zoom button{height:31px;width:33px}
+ aside{border:0;border-top:1px solid #b8c7c0}#shot{max-height:210px;object-fit:contain}#caption{min-height:auto}#items{grid-template-columns:1fr 1fr}
+ select{font-size:18px}#review{padding:12px}#items label{font-size:12px}
+}
+#compare{width:96vw;max-width:96vw;color:#f3f4ed;background:#182c2c;max-height:94dvh}
+#compare .row{padding:11px 17px}#compare button{color:#1d403b;padding:6px 12px}
+#comparea{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:0 3px}
+#comparea figure{margin:0;background:#0e1a1a;display:grid;grid-template-rows:auto 1fr;align-items:center}
+#comparea figcaption{font-size:14px;color:#f9f9ef;padding:10px 17px}
+#comparea img{width:100%;max-height:70vh;object-fit:contain}
+@media(max-width:800px){#comparea{grid-template-columns:1fr}#comparea img{max-height:32vh}
+#comparea figcaption{font-size:12px;padding:6px}#compare .row{padding:8px}#compare h2{font-size:15px}}
+</style>
+<header>
+<div class="brand"><div class="logo"><svg width="31" height="32" viewBox="0 0 30 32" fill="none" stroke="#f7f2dc" stroke-width="1.6"><path d="M3 28V8L13 4l7 3v7l7 3v11M13 4v24m7-14v14M1 28h28M6 12l4-1m-4 5 4-1m-4 5 4-1m-4 5 4-1m13-3v5M16 9v3m0 3v3m0 3v3"/></svg></div><div><span class="kicker">Чусовой · Новый город</span><h1>Космонавтов, 10</h1></div>
+<div class="tag">2 секции · 9 этажей<br>Дом и двор · 2-я версия</div></div>
+<div class="group"><button id="call" class="primary">Замечания<span id="badge" hidden></span></button><button id="menu" aria-label="Скрыть или показать панель" title="Скрыть или показать панель">☰</button></div>
+</header>
+<main id="main">
+<section id="stage"><canvas id="scene" aria-label="Трёхмерная модель дома и двора"></canvas>
+<div id="status">Строим квартал…</div><div id="pin" hidden></div>
+<div id="compass"><div id="needle">С<svg width="14" height="24" style="display:block;margin:auto" viewBox="0 0 14 24"><path fill="#be5739" d="M7 0 13 12H1Z"/><path fill="#81908b" d="M7 24 13 12H1Z"/></svg></div></div>
+<div class="zoom"><button id="plus" title="Приблизить">+</button><button id="minus" title="Отдалить">−</button><button id="reset" title="Вернуть ракурс">↺</button></div>
+<div id="foot"><span id="hint">Вращайте мышью · Колесо приближает · Правая кнопка сдвигает</span><button id="help">Управление</button></div>
+<div id="credit">© OpenStreetMap contributors · Copernicus DEM</div>
+<div id="cover" hidden><img alt="Снимок для сравнения" id="refImage"><span id="coverTxt"></span></div>
+<nav><button id="orbit" aria-pressed="true">Макет</button><button id="walk">Прогулка</button><button id="photoMode">Снимок</button><button id="plan">Сверху</button></nav>
+<div id="toast" hidden></div></section>
+<aside id="aside"><div class="section">
+<div class="row"><div id="pager"></div><div class="group"><button id="prev" class="step" aria-label="Назад">←</button><button id="next" class="step" aria-label="Далее">→</button></div></div>
+<select id="view" aria-label="Выбрать ракурс"></select><p id="caption"></p></div>
+<div id="base">
+<div class="section"><div class="row"><span class="kicker" id="srcTitle">Панорама</span><div class="group"><button aria-label="Предыдущий снимок" id="sourcePrev">‹</button><span class="small" id="num"></span><button aria-label="Следующий снимок" id="sourceNext">›</button></div></div>
+<button id="viewer" title="Увеличить снимок"><img id="shot" alt="Фрагмент панорамы"><span id="zoomShot">⤢</span></button>
+<div class="row"><span class="small" id="date"></span><a id="link" rel="noopener" target="_blank">Панорама ↗</a></div>
+<button id="pair" class="primary">Сравнить рядом</button><button id="match">К точке съёмки в 3D</button></div>
+<div class="section"><span class="kicker">Быстрый переход</span><div id="switches"></div></div>
+<details id="info"><summary>Источники и точность</summary>
+<p>Уличная сторона показана по Яндекс Панорамам августа 2025 года. Двор и подъезды сверены по Google Street View за май 2019 года и отдельным кадрам за июль 2013 года. Снимки открываются отдельно для каждого ракурса.</p>
+<p>Контуры зданий взяты из OpenStreetMap. Кровля, проезды и тропы сверены по снимкам сверху. Высоты и размеры мелких деталей оценочные. Закрытые деревьями части двора, состояние площадок и расстановка машин восстановлены приблизительно. Соседние дома показаны с меньшей детализацией.</p>
+<p>Номера подъездов условны. Детали за стеклом и мелкие предметы воссозданы по аналогии. На крупных фрагментах панорам перспектива может отличаться от вида в макете. Для замечаний можно указать точку в 3D и сохранить все пометки одним файлом.</p>
+<a target="_blank" rel="noopener" href="https://yandex.ru/maps/?ll=57.804015%2C58.278426&amp;z=19&amp;l=sat">Двор на спутниковом снимке ↗</a></details>
+</div>
+<div id="review" hidden><div class="row"><h2>Что поправить</h2><button id="back">К фото</button></div>
+<div id="items"></div>
+<textarea id="note" placeholder="Например, какие окна или лоджии изменить" aria-label="Комментарий"></textarea>
+<div class="row"><button id="point">Указать точку</button><button id="removePoint" hidden>Убрать</button></div>
+<button id="save" class="primary">Скачать замечания</button>
+<div class="row"><span id="count" class="small"></span><button id="clear">Очистить ракурс</button></div>
+<p class="small" style="margin-top:10px">Замечания привязаны к выбранному ракурсу. Смените его стрелками, чтобы добавить следующую пометку.</p></div>
+</aside></main>
+<dialog id="compare">
+<div class="row"><h2 id="ctitle"></h2><button id="cclose">Закрыть</button></div>
+<div id="comparea"><figure><figcaption id="csrc"></figcaption><img id="cphoto" alt="Фотография"></figure>
+<figure><figcaption>Макет · текущий вид</figcaption><img id="cmodel" alt="3D-модель дома"></figure></div>
+<div class="row"><button id="cprev">← Фото</button><span id="cnum"></span><button id="cnext">Фото →</button></div>
+</dialog>
+<dialog id="photo"><img id="large" alt="Увеличенный снимок дома"><div class="row"><span id="photoInfo"></span><button id="close">Закрыть</button></div></dialog>
+<dialog id="shortcuts"><div class="row"><h2>Управление</h2><button id="ok">Закрыть</button></div>
+<p><b>Макет.</b> Поворачивайте левой кнопкой, сдвигайте правой. Двойной щелчок приближает выбранную деталь. На телефоне используйте один или два пальца.</p>
+<p><b>Прогулка.</b> Перемещение клавишами WASD или ЦФЫВ, поворот мышью. Можно дважды нажать на дорожку, чтобы встать на неё.</p>
+<p>Стрелки ← и → меняют ракурс. Клавиша R возвращает исходный вид. Чтобы сравнить одну точку, нажмите «К точке съёмки в 3D», затем переключайте «Снимок» и «Макет».</p>
+</dialog>
+<script>window.addEventListener('error',()=>{const s=document.getElementById('status');if(s&&!s.hidden)s.textContent='Макет не загрузился. Откройте файл в браузере с поддержкой WebGL 2.'})</script>
+<script type="application/json" id="ref">/*photos*/</script><script>/*code*/</script></html>

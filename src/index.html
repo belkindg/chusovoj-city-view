@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173a32">
+  <title>Чусовой · прогулка по городу</title>
+  <style>/* STYLES */</style>
+</head>
+<body class="loading">
+  <script>if(new URLSearchParams(location.hash.slice(1)).has('garden')) document.body.classList.add('g19-loading');</script>
+  <canvas id="world" aria-label="Трёхмерная прогулка по Чусовому"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <header class="toolbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div><strong>Чусовой</strong><small>Пермский край</small></div>
+    </div>
+    <div class="toolbar-actions">
+      <a id="open-atlas" class="glass atlas-link" href="Фотоархив/Атлас.html" target="_blank">Фотоархив ↗</a>
+      <button id="east-era" class="glass" type="button" title="Сменить время в посёлках" hidden><span>1960–70-е</span> ⇄ <kbd>T</kbd></button>
+      <button id="mountain-season" class="glass" type="button" hidden>Лето</button>
+      <button id="open-buses" class="glass" type="button" title="Автобусы и остановки (B)">Автобус <kbd>B</kbd></button>
+      <button id="toggle-flight" class="glass" type="button" aria-pressed="false" title="Полёт над городом: F">Полёт <kbd>F</kbd></button>
+      <button id="open-map" class="glass" type="button">Карта <kbd>M</kbd></button>
+      <button id="open-help" class="glass icon" type="button" aria-label="Управление и источники">?</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="welcome" class="welcome">
+      <h1>Чусовой</h1>
+      <p>Старый и Новый город, Чунжино, Шибаново, Камасино и Лямино. На карте можно найти дом по улице и номеру.</p>
+      <button id="start" class="primary" type="button" disabled><span role="status">Загрузка города…</span><b aria-hidden="true">↗</b></button>
+      <div class="welcome-meta"><span id="welcome-meta">Макеты по снимкам</span><button class="text-button" id="choose-place" type="button">Выбрать место</button></div>
+    </section>
+
+    <div id="reticle" hidden aria-hidden="true"></div>
+    <div id="plant-tooltip" role="tooltip" hidden>
+      <strong></strong>
+      <div class="plant-facts"></div>
+      <small class="plant-basis"></small>
+    </div>
+    <div id="walk-status" class="walk-status" hidden>
+      <div class="view-row">
+        <div class="location glass"><span aria-hidden="true"></span><strong id="street">Подвесной мост</strong><small id="altitude" hidden></small></div>
+        <div id="view-buttons" class="glass" role="group" aria-label="Поворот камеры">
+          <button type="button" data-look="LookLeft" aria-label="Посмотреть влево" title="Влево (←)">←</button>
+          <button type="button" data-look="LookUp" aria-label="Посмотреть вверх" title="Вверх (↑)">↑</button>
+          <button type="button" data-look="LookDown" aria-label="Посмотреть вниз" title="Вниз (↓)">↓</button>
+          <button type="button" data-look="LookRight" aria-label="Посмотреть вправо" title="Вправо (→)">→</button>
+        </div>
+      </div>
+      <div class="controls"><span class="walk-keys"><kbd>W A S D</kbd> идти <kbd>Shift</kbd> быстрее <kbd>F</kbd> взлететь</span><span class="fly-keys"><kbd>W A S D</kbd> лететь <kbd>Space</kbd>/<kbd>C</kbd> выше/ниже <kbd>Shift</kbd> быстрее <kbd>F</kbd> сесть</span> <span id="look-hint">Обзор мышью или стрелками</span></div>
+    </div>
+
+    <aside id="building-card" hidden aria-label="Здание">
+      <div class="building-title"><strong id="building-address"></strong><span id="building-floors"></span></div>
+      <div id="building-use"></div>
+      <div id="building-style"></div>
+      <div id="building-basis"></div>
+      <div class="building-links">
+        <a id="building-source" target="_blank" rel="noreferrer"></a>
+        <a id="building-panorama" target="_blank" rel="noreferrer" hidden></a>
+        <a id="building-change" href="Новый город — здания.html" target="_blank" rel="noopener" hidden>До и после ↗</a>
+      </div>
+    </aside>
+
+    <aside class="map-card" aria-label="Миникарта">
+      <div id="mini-viewport" class="mini-viewport">
+        <button id="minimap-surface" class="map-surface" type="button" aria-label="Перейти в точку на карте" title="Щёлкните, чтобы перейти в эту точку">
+          <canvas id="minimap" width="216" height="150" aria-hidden="true"></canvas>
+        </button>
+        <div class="map-zoom" aria-label="Масштаб миникарты" role="group">
+          <button id="mini-zoom-in" type="button" aria-label="Приблизить миникарту" title="Приблизить миникарту">+</button>
+          <button id="mini-zoom-out" type="button" aria-label="Отдалить миникарту" title="Отдалить миникарту">−</button>
+        </div>
+        <span class="north" aria-hidden="true">С <b>↑</b></span>
+        <div id="mini-scale" class="map-scale" aria-label="Масштаб миникарты"><span></span><i aria-hidden="true"></i></div>
+      </div>
+      <button id="minimap-button" class="map-tag" type="button">Открыть карту <b aria-hidden="true">↗</b></button>
+    </aside>
+
+    <div id="touch-move" hidden aria-label="Движение">
+      <button type="button" data-move="KeyW" aria-label="Вперёд">↑</button>
+      <div>
+        <button type="button" data-move="KeyA" aria-label="Налево">←</button>
+        <button type="button" data-move="KeyS" aria-label="Назад">↓</button>
+        <button type="button" data-move="KeyD" aria-label="Направо">→</button>
+      </div>
+      <div class="fly-move">
+        <button type="button" data-move="Up" aria-label="Выше">⤒</button>
+        <button type="button" data-move="Down" aria-label="Ниже">⤓</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sources"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a><span>·</span><a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM" target="_blank" rel="noreferrer">Copernicus DEM</a><span>·</span><a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noreferrer">ESA WorldCover</a></footer>
+
+  <aside id="bus-hud" class="glass" hidden>
+    <div id="bus-position"><b id="bus-number"></b><div><strong id="bus-label"></strong><small id="bus-next"></small></div></div>
+    <div class="bus-keys">
+      <button id="bus-ride" type="button"></button>
+      <button id="bus-seat" type="button" hidden>Место <kbd>V</kbd></button>
+      <button id="bus-sound" type="button" title="Звук автобуса">Звук</button>
+    </div>
+  </aside>
+  <dialog id="bus-dialog" aria-labelledby="bus-title">
+    <header class="dialog-header">
+      <div><h2 id="bus-title">Автобусы Чусового</h2><p id="bus-subtitle">Выберите маршрут и остановку. ЛиАЗ-677 подойдёт через несколько секунд.</p></div>
+      <button class="close icon" type="button" aria-label="Закрыть маршруты">×</button>
+    </header>
+    <div class="bus-list">
+      <div id="bus-lines"></div>
+      <div class="bus-itinerary">
+        <div id="bus-direction"></div>
+        <div id="bus-stations"></div>
+      </div>
+    </div>
+    <footer>Игровые интервалы · <a href="https://chusovoy-atp.ru/timetable/" rel="noreferrer" target="_blank">Расписание Чусовского АТП ↗</a></footer>
+  </dialog>
+  <dialog id="map-dialog" aria-labelledby="map-title">
+    <header class="dialog-header">
+      <div><h2 id="map-title">Карта прогулки</h2><p>Введите адрес или название места. Если улицы совпадают, добавьте район, например «Лямино Мира 3». Щелчок по карте переносит в точку. Кирпичным цветом отмечены здания по снимкам.</p></div>
+      <button class="close icon" type="button" aria-label="Закрыть карту">×</button>
+    </header>
+    <div class="map-panel">
+      <div class="map-viewport">
+        <canvas id="bigmap" width="720" height="580" role="img" aria-label="Карта района с улицами, рекой и точками старта"></canvas>
+        <span class="north" aria-hidden="true">С <b>↑</b></span>
+        <div id="forest-radius" hidden></div><div id="forest-cursor" hidden></div>
+        <div class="map-walks">
+          <button type="button" id="forest-inspect" aria-pressed="false" aria-controls="forest-info">Лес · L</button>
+          <div id="forest-modes" hidden></div>
+          <div id="forest-scenes" hidden></div>
+          <button type="button" id="forest-walk" aria-pressed="false" aria-controls="places">Леса и скалы</button>
+          <button type="button" id="peak-walk" aria-pressed="false" aria-controls="places" data-query="Расцвет">Расцвет посёлков</button>
+          <button type="button" id="settlement-walk" aria-pressed="false" aria-controls="places" data-query="Прежний вид">Прежний вид</button>
+          <button type="button" id="district-walk" aria-pressed="false" aria-controls="places">Новый город пешком</button>
+          <button type="button" id="yunosti-walk" aria-pressed="false" aria-controls="places">Юности пешком</button>
+          <button type="button" id="school-walk" aria-pressed="false" aria-controls="places">Школы</button>
+          <button type="button" id="preschool-walk" aria-pressed="false" aria-controls="places">Детсады</button>
+        </div>
+        <div id="forest-divider" hidden role="slider" tabindex="0" aria-label="Сравнить снимок со слоем" aria-valuemin="3" aria-valuemax="97" aria-valuenow="50"><b>↔</b></div>
+        <div id="forest-stamp" hidden></div>
+        <div id="overview-scale" class="map-scale" aria-label="Масштаб карты"><span></span><i aria-hidden="true"></i></div>
+      </div>
+      <aside id="forest-info" hidden aria-label="Участок леса">
+        <button type="button" id="forest-status" disabled>Загружаю лесной слой…</button>
+        <div id="forest-units" role="group" aria-label="Выбрать лесной массив">
+          <button type="button" id="forest-prev" aria-label="Предыдущий массив">‹</button>
+          <button type="button" id="forest-unit" aria-pressed="false">Массивы</button>
+          <button type="button" id="forest-next" aria-label="Следующий массив">›</button>
+        </div>
+        <div id="forest-essay" hidden>
+          <b id="forest-stats"></b>
+          <div id="forest-note"></div>
+          <a id="forest-atlas" target="_blank" rel="noreferrer">Подробнее в атласе ↗</a>
+        </div>
+        <h3 id="forest-name"></h3>
+        <div id="forest-type"></div><div id="forest-facts"></div>
+        <div id="forest-near"><b>В радиусе 100 м</b><div id="forest-local"></div></div>
+        <div id="forest-coords"></div>
+        <div id="forest-visit">
+          <button type="button" id="forest-fly" disabled>Осмотреть в 3D</button>
+          <a id="forest-ya" target="_blank" rel="noreferrer">Яндекс ↗</a>
+          <a id="forest-go" target="_blank" rel="noreferrer">Google ↗</a>
+        </div>
+        <div id="forest-key"></div>
+        <p id="forest-meaning"></p>
+        <a id="forest-method" href="Чусовой — лесной атлас и прогулки.html#forest" target="_blank" rel="noreferrer">Снимки и методика ↗</a>
+      </aside>
+      <div class="place-directory">
+        <input id="place-search" type="search" placeholder="Место, улица или адрес" aria-label="Поиск места, улицы или адреса" autocomplete="off">
+        <div id="places" class="places"></div>
+        <p id="place-empty" hidden role="status">Совпадений нет</p>
+        <a id="city-views" target="_blank" rel="noopener" href="Чусовой — районы и улицы.html#area-1">Чусовой и Лямино до и после ↗</a>
+        <a id="old-views" target="_blank" rel="noopener" href="Старый город — улицы и дворы.html#fountain">Старый город, Лисики и Углежжение ↗</a>
+        <a id="compare-place" target="_blank" rel="noopener" href="Чусовой — фотографии и карта.html#park">Фотографии и карта ↗</a>
+        <a id="district-views" target="_blank" rel="noopener" href="Новый город — улицы, дворы и дома.html">Новый город до и после ↗</a>
+        <a id="newtown-views" target="_blank" rel="noopener" href="Новый город — здания.html">Здания Нового города ↗</a>
+        <a id="relief-views" target="_blank" rel="noopener" href="Дома и гаражи Чусового.html#screen">Входы, дома и гаражи ↗</a>
+        <a id="route-views" target="_blank" rel="noopener" href="Чусовой — мост, Южная, ЛЭП и Такман.html#rail">Мост, Южная, ЛЭП, Такман ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-title" class="help">
+    <header class="dialog-header">
+      <h2 id="help-title">Как гулять</h2>
+      <button class="close icon" type="button" aria-label="Закрыть управление">×</button>
+    </header>
+    <dl class="key-list">
+      <dt><kbd>W A S D</kbd></dt><dd>Идти, подниматься и спускаться по ступеням</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Повернуть камеру влево и вправо или посмотреть вверх и вниз. Удерживайте стрелку для плавного поворота.</dd>
+      <dt><kbd>E</kbd> <kbd>Q</kbd></dt><dd>По скобам на одну площадку вверх или вниз</dd>
+      <dt>Мышь или перетаскивание</dt><dd>Осмотреться</dd>
+      <dt><kbd>Shift</kbd></dt><dd>Быстрый шаг или ускоренная поездка</dd>
+      <dt><kbd>B</kbd> · <kbd>E</kbd></dt><dd>Маршруты автобусов. На остановке нажмите E, чтобы подождать. Когда двери откроются, E — сесть. В пути E — выйти на следующей или отменить заявку.</dd>
+      <dt><kbd>V</kbd> · <kbd>1–6</kbd></dt><dd>Выбрать место в салоне. Клавиша B открывает список остановок, где можно выбрать нужную для выхода.</dd>
+      <dt><kbd>F</kbd></dt><dd>Взлететь / приземлиться</dd>
+      <dt><kbd>Space</kbd> <kbd>E</kbd> · <kbd>C</kbd> <kbd>Q</kbd></dt><dd>В полёте: выше · ниже (W летит туда, куда смотрите)</dd>
+      <dt>Участок № 19</dt><dd>Клавиша G открывает план, O показывает фотографию, H скрывает и возвращает кнопки. Двери открываются при приближении.</dd>
+      <dt><kbd>M</kbd></dt><dd>Открыть карту. В карте нажмите L для просмотра лесов. Выберите слой и щёлкните по интересующему участку. В режиме «Сравнить» слева будет снимок, справа выбранный слой. Перетяните разделитель.</dd>
+      <dt><kbd>T</kbd></dt><dd>В Скальном, Половинке, Всесвятской и Центральном сменить годы расцвета на прежний вид и обратно.</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Освободить курсор</dd>
+    </dl>
+    <div class="credits">
+      <p id="model-basis">Макеты зданий построены из трёхмерной геометрии. Сведения об этажности и источнике открываются в карточке фасада.</p>
+      <p>ЧМЗ-1, участок № 19. Дом и сад собраны по семейным фотографиям, видеозаписям и воспоминаниям владельца. В летнем виде объединены разные годы. Размеры, отдельные посадки и закрытые от камеры части построек восстановлены приблизительно.</p>
+      <p>Улицы, берега и контуры домов взяты из OpenStreetMap. Отметки рельефа, ширина тротуаров и размещение фонарей местами оценочные.</p>
+      <p>При восстановлении лесов и открытых участков использованы данные  <a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noreferrer">ESA WorldCover 2021</a>. © ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>
+      <p>Лесной покров и его изменения. Contains modified Copernicus Sentinel data (2018, 2021, 2024–2026).
+      <a target="_blank" rel="noreferrer" href="https://registry.opendata.aws/dataforgood-fb-forestsv2/">Meta and World Resources Institute (WRI), 2026. Version 2 High Resolution Canopy Height Maps (CHMv2)</a>.
+      Source imagery for CHM © 2016 Vantor. Accessed 22 December 2026. CC BY 4.0.
+      <a target="_blank" rel="noreferrer" href="https://glad.earthengine.app/view/global-forest-change">Hansen et al., UMD GLAD, Global Forest Change v1.13</a>.
+      <a target="_blank" rel="noreferrer" href="https://forobs.jrc.ec.europa.eu/GFT">Bourgoin et al., European Commission, JRC, Global Forest Types 2020 v2, 2026</a>. Геометрия, классификация и высоты уточнены для макета.</p>
+      <p>Рельеф построен по Copernicus WorldDEM™-30 © DLR e.V. 2010–2014 и © Airbus Defence and Space GmbH 2014–2018, предоставленному в рамках COPERNICUS Европейским союзом и ESA.</p>
+      <p><a href="https://ppk59.ru/news/s-20-yanvarya-prigorodnye-lastochki-kursiruyut-po-marshrutu-perm-2---chusovskaya/" target="_blank" rel="noreferrer">Переход у вокзала Чусовская ↗</a></p>
+      <a href="https://yandex.ru/maps/20712/chusovoy/panorama/?ll=57.844699%2C58.281134&amp;z=13.13" target="_blank" rel="noreferrer">Панорамы Чусового на Яндекс Картах ↗</a>
+      <p><a href="https://www.google.com/maps/@58.2872094,57.8496894,3a,49.9y,271.73h,90.29t/data=!3m6!1e1!3m4!1sKHSfqKEG7Fz7GPNc8DTD2A!2e0!7i13312!8i6656" target="_blank" rel="noreferrer">Открыть Google Street View ↗</a></p>
+    </div>
+  </dialog>
+  <script type="application/json" id="city-data">CITY_DATA</script>
+  <script>/* BUNDLE */</script>
+</body>
+</html>

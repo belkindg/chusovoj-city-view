@@ -1,0 +1,119 @@
+{
+  "231283232": {
+    "walls": {
+      "material": "block",
+      "url": "https://domophoto.ru/building/201279/"
+    }
+  },
+  "232717106": {
+    "walls": {
+      "material": "block",
+      "url": "https://photobuildings.com/object/300314/"
+    }
+  },
+  "232717081": {
+    "position": {
+      "url": "https://photobuildings.com/object/191056/",
+      "address": "Улица Попова, 12",
+      "coord": [
+        57.801947593689,
+        58.314651211582
+      ],
+      "levels": "2",
+      "use": "Жилой дом",
+      "condition": "Используется",
+      "completed": "1951"
+    }
+  },
+  "230628778": {
+    "position": {
+      "url": "https://photobuildings.com/object/270984/",
+      "address": "Улица Стаханова, 4",
+      "coord": [
+        57.833104133606,
+        58.289787700048
+      ],
+      "levels": "2",
+      "use": "жилой дом",
+      "condition": "Используется",
+      "completed": "1962"
+    }
+  },
+  "231283201": {
+    "position": {
+      "url": "https://photobuildings.com/object/349611/",
+      "address": "Чусовская улица, 6",
+      "coord": [
+        57.837744355202,
+        58.293661705092
+      ],
+      "levels": "2",
+      "use": "жилой дом",
+      "condition": "Используется",
+      "completed": "1930"
+    }
+  },
+  "231283362": {
+    "position": {
+      "url": "https://photobuildings.com/object/349609/",
+      "address": "Чусовская улица, 10",
+      "coord": [
+        57.840710878372,
+        58.292466278605
+      ],
+      "levels": "2",
+      "use": "жилой дом",
+      "condition": "Используется",
+      "completed": "1927"
+    }
+  },
+  "231283285": {
+    "position": {
+      "url": "https://photobuildings.com/object/349605/",
+      "address": "Электродеповская улица, 12А",
+      "coord": [
+        57.842942476273,
+        58.290671559372
+      ],
+      "levels": "1",
+      "use": "жилой дом",
+      "condition": "Используется",
+      "completed": "1958"
+    }
+  },
+  "230604659": {
+    "position": {
+      "url": "https://domophoto.ru/building/414452/",
+      "address": "​Улица Ленина, 14А",
+      "coord": [
+        57.819019854069,
+        58.299125192366
+      ],
+      "levels": "2",
+      "use": "Детский сад \"Калейдоскоп\"  корп 1",
+      "condition": "Используется",
+      "style": "Советский неоклассицизм",
+      "completed": "1958",
+      "seriesProject": "2-04-30 (67), 2-04-31 (58)"
+    }
+  },
+  "231283250": {
+    "position": {
+      "url": "https://photobuildings.com/object/367285/",
+      "address": "Улица Матросова, 55",
+      "coord": [
+        57.846609055996,
+        58.288633029197
+      ],
+      "levels": "1",
+      "use": "жилой дом",
+      "condition": "Используется",
+      "style": "Деревянная архитектура",
+      "completed": "1922"
+    },
+    "walls": {
+      "material": "timber",
+      "url": "https://photobuildings.com/object/367285/"
+    }
+  }
+}

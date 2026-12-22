@@ -1,0 +1,1466 @@
+{
+ "note": "Чусовской хлебокомбинат (Севастопольская ул., 41А), работающий комбинат 2005–2008 гг. с обшивкой зала к 2013 г. Корпуса в локальной системе комплекса: s — вдоль u (курс 76.9°, на восток), q — вдоль v (на юг), м от северо-западного угла зала A. Источник: .build/plant/z-bread/objects.json.",
+ "frame": {
+  "origin": [
+   1415.0,
+   2553.2
+  ],
+  "angle": 76.9
+ },
+ "replaces": [
+  "229832492",
+  "229832493",
+  "229832498",
+  "229832499",
+  "229832501",
+  "229889231",
+  "229889229",
+  "229889217"
+ ],
+ "parts": [
+  {
+   "id": "A",
+   "name": "двухсветный цех",
+   "s": [
+    0,
+    96.4
+   ],
+   "q": [
+    0,
+    34.6
+   ],
+   "height": 9.8,
+   "style": {
+    "material": "concrete",
+    "wall": "#8e8e88",
+    "roof": "flat",
+    "roofColor": "#4b4d4f",
+    "parapet": 0.42,
+    "bay": 6,
+    "frame": "#d9d6cc",
+    "plinthHeight": 0.55,
+    "facades": {
+     "q-": {
+      "wall": "#d8bf2a",
+      "ribbons": [],
+      "windows": [],
+      "pilasters": false,
+      "gutters": false
+     },
+     "q+": {
+      "ribbons": [
+       [
+        1.3,
+        2.0
+       ],
+       [
+        6.9,
+        2.0
+       ]
+      ]
+     },
+     "s-": {
+      "ribbons": [
+       [
+        1.3,
+        2.0
+       ],
+       [
+        6.9,
+        2.0
+       ]
+      ]
+     },
+     "s+": {
+      "ribbons": [],
+      "windows": [],
+      "pilasters": false
+     }
+    },
+    "vents": [
+     {
+      "along": 0.12,
+      "across": 0.3,
+      "width": 1.3,
+      "height": 1.5,
+      "color": "#6f6c66"
+     },
+     {
+      "along": 0.47,
+      "across": 0.28,
+      "width": 1.3,
+      "height": 1.5,
+      "color": "#6f6c66"
+     },
+     {
+      "along": 0.83,
+      "across": 0.3,
+      "width": 1.3,
+      "height": 1.5,
+      "color": "#6f6c66"
+     },
+     {
+      "along": 0.3,
+      "across": 0.82,
+      "width": 0.9,
+      "height": 1.1,
+      "color": "#7a6f62"
+     },
+     {
+      "along": 0.66,
+      "across": 0.8,
+      "width": 0.9,
+      "height": 1.1,
+      "color": "#7a6f62"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B",
+   "name": "кирпичное крыло экспедиции",
+   "s": [
+    24.3,
+    63.7
+   ],
+   "q": [
+    34.6,
+    59.0
+   ],
+   "height": 6.5,
+   "style": {
+    "material": "brick",
+    "wall": "#9a4b37",
+    "roof": "flat",
+    "roofColor": "#4b4d4f",
+    "parapet": 0.3,
+    "bay": 6,
+    "frame": "#d8d2c4",
+    "windowsBySide": {
+     "q+": [
+      [
+       1.7,
+       1.3,
+       1.5,
+       6.0
+      ]
+     ],
+     "s-": [
+      [
+       1.7,
+       1.3,
+       1.5,
+       6.0
+      ]
+     ]
+    },
+    "facades": {
+     "q-": {
+      "ribbons": [],
+      "windows": [],
+      "pilasters": false
+     }
+    },
+    "bands": [
+     [
+      5.3,
+      1.0,
+      "#cfcbc2"
+     ]
+    ],
+    "gates": [
+     {
+      "side": "s+",
+      "at": 0.81,
+      "width": 3.4,
+      "height": 3.5,
+      "color": "#6b3a2a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C1",
+   "name": "трёхэтажный мучной и тестовый блок",
+   "s": [
+    96.4,
+    117.0
+   ],
+   "q": [
+    -0.7,
+    35.9
+   ],
+   "height": 15.5,
+   "style": {
+    "material": "concrete",
+    "wall": "#8f8f88",
+    "roof": "flat",
+    "roofColor": "#4b4d4f",
+    "parapet": 0.45,
+    "spans": [17.5, 19.1],
+    "spanSteps": [0, 2.5],
+    "bay": 6,
+    "frame": "#c9c5ba",
+    "windowFormat": "steel",
+    "windows": [
+     [
+      1.1,
+      2.3,
+      3.0,
+      6.0
+     ],
+     [
+      5.9,
+      2.4,
+      3.0,
+      6.0
+     ],
+     [
+      10.7,
+      2.4,
+      3.0,
+      6.0
+     ]
+    ],
+    "windowsBySide": {
+     "q+": [[1.1, 2.3, 3.0, 6.0], [7.15, 2.4, 3.0, 6.0], [13.2, 2.4, 3.0, 6.0]]
+    },
+    "facades": {
+     "s+": {
+      "ribbons": [],
+      "windows": [],
+      "pilasters": false
+     }
+    },
+    "ladders": [
+     {
+      "side": "s-",
+      "at": 0.25
+     }
+    ],
+    "gates": [
+     {
+      "side": "q+",
+      "at": 0.22,
+      "width": 1.3,
+      "height": 2.3,
+      "color": "#7a4a2e"
+     },
+     {
+      "side": "q+",
+      "at": 0.6,
+      "width": 3.2,
+      "height": 3.6,
+      "color": "#7a4a2e"
+     }
+    ],
+    "vents": [
+     {
+      "along": 0.3,
+      "across": 0.4,
+      "width": 1.6,
+      "height": 1.8,
+      "color": "#6f6c66"
+     },
+     {
+      "along": 0.7,
+      "across": 0.65,
+      "width": 1.0,
+      "height": 1.2,
+      "color": "#7a6f62"
+     }
+    ],
+    "infills": {
+     "q-": [
+      [
+       0,
+       1,
+       "#9b4a37"
+      ],
+      [
+       1,
+       0,
+       "#9b4a37"
+      ],
+      [
+       2,
+       2,
+       "#d6d2c8"
+      ]
+     ],
+     "q+": [
+      [
+       0,
+       0,
+       "#9b4a37"
+      ],
+      [
+       1,
+       2,
+       "#d6d2c8"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "name": "северо-восточная часть блока",
+   "s": [
+    117.0,
+    128.0
+   ],
+   "q": [
+    -0.7,
+    16.8
+   ],
+   "height": 16.5,
+   "style": {
+    "material": "concrete",
+    "wall": "#8f8f88",
+    "roof": "flat",
+    "roofColor": "#4b4d4f",
+    "parapet": 0.45,
+    "bay": 6,
+    "frame": "#c9c5ba",
+    "windowFormat": "steel",
+    "windows": [
+     [
+      1.1,
+      2.3,
+      3.0,
+      6.0
+     ],
+     [
+      5.9,
+      2.4,
+      3.0,
+      6.0
+     ],
+     [
+      10.7,
+      2.4,
+      3.0,
+      6.0
+     ]
+    ],
+    "facades": {
+     "s-": {
+      "ribbons": [],
+      "windows": [],
+      "pilasters": false
+     },
+     "q+": {
+      "ribbons": [],
+      "windows": [],
+      "pilasters": false
+     }
+    },
+    "infills": {
+     "s+": [
+      [
+       0,
+       1,
+       "#d6d2c8"
+      ],
+      [
+       2,
+       0,
+       "#9b4a37"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "D",
+   "name": "северная лестничная башня",
+   "s": [
+    111.2,
+    119.2
+   ],
+   "q": [
+    -2.65,
+    4.4
+   ],
+   "height": 20.9,
+   "style": {
+    "material": "brick",
+    "wall": "#9a4a38",
+    "roof": "flat",
+    "roofColor": "#4b4d4f",
+    "parapet": 0.5,
+    "bay": 9,
+    "frame": "#d9d6cc",
+    "pilasters": false,
+    "gutters": false,
+    "bands": [
+     [
+      0,
+      4.0,
+      "#d8d4ca"
+     ],
+     [
+      12.5,
+      4.0,
+      "#d8d4ca"
+     ]
+    ],
+    "windowsBySide": {
+     "q-": [
+      [
+       5.6,
+       1.4,
+       1.0,
+       99
+      ],
+      [
+       9.6,
+       1.4,
+       1.0,
+       99
+      ],
+      [
+       13.8,
+       1.4,
+       1.0,
+       99
+      ],
+      [
+       17.8,
+       1.4,
+       1.0,
+       99
+      ]
+     ]
+    },
+    "windowFormat": "sash",
+    "gates": [
+     {
+      "side": "q-",
+      "at": 0.3,
+      "width": 1.0,
+      "height": 2.1,
+      "color": "#5f5d58"
+     }
+    ]
+   }
+  },
+  {
+   "id": "F",
+   "name": "секция со скатной кровлей",
+   "s": [
+    117.0,
+    128.0
+   ],
+   "q": [
+    16.8,
+    30.8
+   ],
+   "height": 15.8,
+   "ridge": "v",
+   "style": {
+    "material": "concrete",
+    "wall": "#a6a59f",
+    "roof": "gable",
+    "rise": 1.7,
+    "roofColor": "#55585a",
+    "gable": "#a6a59f",
+    "bay": 4.6,
+    "frame": "#d9d6cc",
+    "windowFormat": "steel",
+    "bands": [
+     [
+      11.3,
+      4.5,
+      "#c9c6bd"
+     ]
+    ],
+    "windowsBySide": {
+     "q-": [
+      [
+       1.1,
+       2.1,
+       2.6,
+       4.6
+      ],
+      [
+       5.9,
+       2.3,
+       2.6,
+       4.6
+      ],
+      [
+       12.0,
+       2.0,
+       2.8,
+       4.6
+      ]
+     ]
+    },
+    "facades": {
+     "q+": {
+      "ribbons": [],
+      "windows": [],
+      "pilasters": false
+     },
+     "s+": {
+      "ribbons": [],
+      "windows": [],
+      "pilasters": false
+     }
+    },
+    "patches": {
+     "q-": [
+      [
+       0.28,
+       4.35,
+       3.3,
+       0.95,
+       "#e2e0da"
+      ],
+      [
+       0.72,
+       4.35,
+       3.3,
+       0.95,
+       "#e2e0da"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "E",
+   "name": "южная лестничная башня с верхней дверью",
+   "s": [
+    117.0,
+    128.0
+   ],
+   "q": [
+    30.8,
+    36.8
+   ],
+   "height": 21.5,
+   "style": {
+    "material": "brick",
+    "wall": "#9a4a38",
+    "roof": "flat",
+    "roofColor": "#4b4d4f",
+    "parapet": 0.5,
+    "bay": 12,
+    "frame": "#e2ded4",
+    "pilasters": false,
+    "gutters": false,
+    "bands": [
+     [
+      8.0,
+      3.8,
+      "#d8d4ca"
+     ]
+    ],
+    "windowsBySide": {
+     "s+": [
+      [
+       7.5,
+       1.3,
+       1.0,
+       99
+      ],
+      [
+       11.5,
+       1.3,
+       1.0,
+       99
+      ],
+      [
+       15.5,
+       1.3,
+       1.0,
+       99
+      ],
+      [
+       18.5,
+       1.3,
+       1.0,
+       99
+      ]
+     ]
+    },
+    "windowFormat": "sash",
+    "ladders": [
+     {
+      "side": "s+",
+      "at": 0.91
+     }
+    ]
+   }
+  },
+  {
+   "id": "G",
+   "name": "котельная и подсилосное помещение",
+   "s": [
+    117.0,
+    128.0
+   ],
+   "q": [
+    39.9,
+    49.55
+   ],
+   "height": 4.0,
+   "style": {
+    "material": "brick",
+    "wall": "#984a36",
+    "roof": "gable",
+    "rise": 2.0,
+    "roofColor": "#e2e4e3",
+    "gable": "#7d6a55",
+    "bay": 3.7,
+    "frame": "#e8e4da",
+    "windowFormat": "sash",
+    "pilasters": false,
+    "windows": [
+     [
+      1.5,
+      1.0,
+      1.2,
+      3.7
+     ]
+    ],
+    "gates": [
+     {
+      "side": "s+",
+      "at": 0.35,
+      "width": 1.0,
+      "height": 2.1,
+      "color": "#6b3a2a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "K1",
+   "name": "проходная, тамбур",
+   "s": [
+    -6.3,
+    0
+   ],
+   "q": [
+    -0.6,
+    5.4
+   ],
+   "height": 3.9,
+   "style": {
+    "material": "sheet",
+    "wall": "#4a3427",
+    "roof": "flat",
+    "roofColor": "#4f4c49",
+    "parapet": 0.1,
+    "pilasters": false,
+    "ribbons": [],
+    "windows": [],
+    "gutters": false,
+    "frame": "#d9d6cc"
+   }
+  },
+  {
+   "id": "K2",
+   "name": "проходная",
+   "s": [
+    -14.0,
+    -6.3
+   ],
+   "q": [
+    -0.6,
+    5.4
+   ],
+   "height": 3.5,
+   "style": {
+    "material": "sheet",
+    "wall": "#d8bf2a",
+    "roof": "flat",
+    "roofColor": "#4f4c49",
+    "parapet": 0.1,
+    "pilasters": false,
+    "ribbons": [],
+    "gutters": false,
+    "frame": "#e6e4dc",
+    "windowFormat": "office",
+    "windowsBySide": {
+     "q-": [
+      [
+       1.1,
+       1.1,
+       1.6,
+       99
+      ]
+     ],
+     "s-": [
+      [
+       1.1,
+       1.1,
+       1.4,
+       99
+      ]
+     ]
+    },
+    "trim": "#4a3427",
+    "gates": [
+     {
+      "side": "q-",
+      "at": 0.25,
+      "width": 0.95,
+      "height": 2.05,
+      "color": "#8b8a84"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H",
+   "name": "сарай",
+   "s": [
+    128.0,
+    149.2
+   ],
+   "q": [
+    3.9,
+    8.1
+   ],
+   "height": 3.0,
+   "style": {
+    "material": "silicate",
+    "wall": "#c9c4b8",
+    "roof": "gable",
+    "rise": 1.0,
+    "roofColor": "#8d8f8c",
+    "pilasters": false,
+    "ribbons": [],
+    "windows": [],
+    "gutters": false,
+    "bay": 6,
+    "gates": [
+     {
+      "side": "q+",
+      "at": 0.3,
+      "width": 2.4,
+      "height": 2.4,
+      "color": "#5f5a52"
+     }
+    ]
+   }
+  }
+ ],
+ "northCladding": {
+  "part": "A",
+  "pitch": 7.415,
+  "stripe": 1.5,
+  "fields": [
+   "w",
+   "d",
+   "w",
+   "w",
+   "w",
+   "d",
+   "w",
+   "w",
+   "d",
+   "w",
+   "w",
+   "d",
+   "w"
+  ],
+  "window": {
+   "bottom": 3.9,
+   "top": 6.6,
+   "width": 5.0,
+   "sashes": 4
+  },
+  "tambour": {
+   "width": 7.0,
+   "depth": 1.4,
+   "height": 4.5,
+   "door": [
+    1.3,
+    2.5
+   ]
+  },
+  "yellow": "#d8bf2a",
+  "brown": "#4a3427",
+  "frame": "#ecebe6",
+  "glass": "#5d6b70"
+ },
+ "door": {
+  "part": "E",
+  "s": 122.25,
+  "sill": 14.2,
+  "width": 0.9,
+  "height": 2.4,
+  "frame": 0.16
+ },
+ "towerOpenings": [
+  {
+   "part": "E",
+   "side": "south",
+   "s": 118.6,
+   "bottom": 18.0,
+   "width": 0.95,
+   "height": 0.95,
+   "kind": "void"
+  },
+  {
+   "part": "E",
+   "side": "south",
+   "s": 118.6,
+   "bottom": 7.2,
+   "width": 1.0,
+   "height": 1.1,
+   "kind": "louver"
+  },
+  {
+   "part": "E",
+   "side": "south",
+   "s": 118.6,
+   "bottom": 10.8,
+   "width": 1.0,
+   "height": 1.3,
+   "kind": "window"
+  },
+  {
+   "part": "E",
+   "side": "south",
+   "s": 119.4,
+   "bottom": 0,
+   "width": 1.0,
+   "height": 2.1,
+   "kind": "door"
+  }
+ ],
+ "silos": {
+  "centers": [
+   [
+    1547.2,
+    2561.8
+   ],
+   [
+    1544.5,
+    2562.5
+   ],
+   [
+    1541.8,
+    2563.1
+   ],
+   [
+    1539.1,
+    2563.7
+   ]
+  ],
+  "radius": 1.325,
+  "legs": 2.0,
+  "cone": 3.9,
+  "top": 13.5,
+  "crown": 13.8,
+  "outlet": 0.22,
+  "gallery": {
+   "level": 14.2,
+   "q": [
+    37.5,
+    38.5
+   ],
+   "s": [
+    117.3,
+    128.8
+   ],
+   "landing": [
+    121.7,
+    122.8
+   ]
+  },
+  "shell": "#b8bcbf",
+  "rust": "#8b5a3c",
+  "steel": "#4e5254",
+  "rail": "#6e4636",
+  "receiver": [
+   128.75,
+   39.35
+  ],
+  "pipe": 0.057
+ },
+ "gasPipe": {
+  "color": "#d9b51e",
+  "height": 2.4,
+  "points": [
+   [
+    97.0,
+    36.15
+   ],
+   [
+    117.0,
+    36.15
+   ],
+   [
+    117.0,
+    39.6
+   ],
+   [
+    117.6,
+    39.6
+   ]
+  ]
+ },
+ "roofPipes": [
+  {
+   "points": [
+    [
+     62.6,
+     57.5
+    ],
+    [
+     62.6,
+     35.2
+    ]
+   ],
+   "lift": 0.7,
+   "radius": 0.11
+  }
+ ],
+ "ovenStacks": {
+  "part": "A",
+  "q": 21.5,
+  "s": [
+   30,
+   42,
+   54,
+   66,
+   78
+  ],
+  "radius": 0.32,
+  "rise": 5.2
+ },
+ "deflectors": {
+  "part": "A",
+  "points": [
+   [
+    18,
+    9
+   ],
+   [
+    40,
+    10
+   ],
+   [
+    62,
+    9
+   ],
+   [
+    86,
+    10
+   ],
+   [
+    12,
+    27
+   ],
+   [
+    90,
+    26
+   ]
+  ]
+ },
+ "offices": [
+  {
+   "id": "I",
+   "name": "АБК",
+   "at": [
+    1580.95,
+    2543.0
+   ],
+   "angle": 115.24,
+   "length": 42.45,
+   "width": 18.47,
+   "height": 8.6,
+   "style": {
+    "material": "concrete",
+    "wall": "#a7a49b",
+    "roof": "flat",
+    "roofColor": "#4f504d",
+    "parapet": 0.35,
+    "bay": 6,
+    "frame": "#e4e2dc",
+    "windowFormat": "office",
+    "pilasters": false,
+    "bands": [
+     [
+      0,
+      3.7,
+      "#a9c9d6"
+     ]
+    ],
+    "windows": [
+     [
+      1.15,
+      1.55,
+      1.6,
+      3.2
+     ],
+     [
+      4.85,
+      1.9,
+      2.7,
+      3.0
+     ]
+    ],
+    "gates": [
+     {
+      "side": "q-",
+      "at": 0.58,
+      "width": 1.4,
+      "height": 2.3,
+      "color": "#7a2e2a",
+      "canopy": 0.9
+     },
+     {
+      "side": "q+",
+      "at": 0.4,
+      "width": 1.4,
+      "height": 2.3,
+      "color": "#7a2e2a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Ic",
+   "name": "столовая",
+   "at": [
+    1613.1,
+    2549.2
+   ],
+   "angle": 115.24,
+   "length": 32.7,
+   "width": 19.1,
+   "height": 6.0,
+   "style": {
+    "material": "concrete",
+    "wall": "#a7a49b",
+    "roof": "flat",
+    "roofColor": "#4f504d",
+    "parapet": 0.3,
+    "bay": 6,
+    "frame": "#e4e2dc",
+    "windowFormat": "office",
+    "pilasters": false,
+    "windowsBySide": {
+     "q-": [
+      [
+       1.4,
+       2.1,
+       1.7,
+       3.0
+      ]
+     ],
+     "q+": [
+      [
+       1.4,
+       2.1,
+       1.7,
+       3.0
+      ]
+     ],
+     "s+": [
+      [
+       1.4,
+       2.1,
+       1.7,
+       4.0
+      ]
+     ]
+    },
+    "facades": {
+     "s-": {
+      "wall": "#dcdcd4",
+      "windows": []
+     }
+    },
+    "gates": [
+     {
+      "side": "s-",
+      "at": 0.82,
+      "width": 1.3,
+      "height": 2.2,
+      "color": "#4f8a6a"
+     },
+     {
+      "side": "q+",
+      "at": 0.7,
+      "width": 2.6,
+      "height": 2.6,
+      "color": "#6b6a64"
+     }
+    ]
+   }
+  }
+ ],
+ "pylon": {
+  "at": [
+   1602.6,
+   2533.3
+  ],
+  "angle": 115.24,
+  "width": 1.05,
+  "depth": 0.45,
+  "height": 7.1,
+  "text": "СТОЛОВАЯ",
+  "color": "#f0efea",
+  "ink": "#b8322a"
+ },
+ "garages": [
+  {
+   "id": "229832501",
+   "height": 3.1,
+   "doors": [
+    [
+     0.24,
+     -0.97
+    ],
+    [
+     -0.24,
+     0.97
+    ]
+   ],
+   "wall": "#9a5040",
+   "band": [
+    "#d9d6cc",
+    0.7
+   ]
+  },
+  {
+   "id": "229889231",
+   "height": 3.0,
+   "doors": [
+    [
+     0.25,
+     0.97
+    ]
+   ]
+  },
+  {
+   "id": "229889229",
+   "height": 3.0,
+   "doors": [
+    [
+     -0.21,
+     -0.98
+    ]
+   ]
+  },
+  {
+   "id": "229889217",
+   "height": 3.0,
+   "doors": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     -1.0,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "fences": [
+  {
+   "style": "brick",
+   "color": "#d9d6cf",
+   "height": 2.3,
+   "points": [
+    [
+     1539.4,
+     2523.3
+    ],
+    [
+     1560.5,
+     2516.0
+    ],
+    [
+     1565.7,
+     2525.6
+    ]
+   ]
+  },
+  {
+   "style": "panel",
+   "height": 2.4,
+   "points": [
+    [
+     1597.2,
+     2588.2
+    ],
+    [
+     1600.3,
+     2582.2
+    ]
+   ]
+  },
+  {
+   "style": "panel",
+   "height": 2.4,
+   "points": [
+    [
+     1614.2,
+     2591.7
+    ],
+    [
+     1633.9,
+     2559.7
+    ]
+   ]
+  },
+  {
+   "style": "brick",
+   "color": "#cfcac0",
+   "height": 1.7,
+   "points": [
+    [
+     1596.8,
+     2592.8
+    ],
+    [
+     1594.6,
+     2597.4
+    ]
+   ]
+  },
+  {
+   "style": "panel",
+   "height": 2.3,
+   "points": [
+    [
+     1394.1,
+     2555.7
+    ],
+    [
+     1388.6,
+     2556.5
+    ]
+   ]
+  },
+  {
+   "style": "sheet",
+   "color": "#4a3427",
+   "height": 2.5,
+   "points": [
+    [
+     1399.9,
+     2555.0
+    ],
+    [
+     1401.1,
+     2555.4
+    ]
+   ]
+  }
+ ],
+ "eastGate": {
+  "span": [
+   [
+    1597.2,
+    2588.2
+   ],
+   [
+    1596.8,
+    2592.8
+   ]
+  ],
+  "open": 1.15,
+  "color": "#7a4a2e"
+ },
+ "westGate": {
+  "span": [
+   [
+    1394.1,
+    2555.7
+   ],
+   [
+    1399.7,
+    2555.0
+   ]
+  ],
+  "height": 4.9,
+  "color": "#5f615e"
+ },
+ "westFenceDrop": [
+  1388,
+  2548,
+  1420,
+  2560
+ ],
+ "gasCabinet": {
+  "s": 6.5,
+  "q": -4.6,
+  "color": "#d9b51e"
+ },
+ "lots": [
+  {
+   "color": "#8a8780",
+   "points": [
+    [
+     1404.0,
+     2552.6
+    ],
+    [
+     1415.0,
+     2552.6
+    ],
+    [
+     1509.0,
+     2530.2
+    ],
+    [
+     1478.6,
+     2516.2
+    ],
+    [
+     1408.3,
+     2534.1
+    ],
+    [
+     1400.5,
+     2537.8
+    ]
+   ]
+  },
+  {
+   "color": "#8a8780",
+   "points": [
+    [
+     1509.0,
+     2530.2
+    ],
+    [
+     1539.0,
+     2523.0
+    ],
+    [
+     1541.5,
+     2507.6
+    ],
+    [
+     1478.6,
+     2516.2
+    ]
+   ]
+  },
+  {
+   "color": "#958e80",
+   "points": [
+    [
+     1491.0,
+     2578.0
+    ],
+    [
+     1516.0,
+     2572.0
+    ],
+    [
+     1538.5,
+     2577.0
+    ],
+    [
+     1545.5,
+     2585.0
+    ],
+    [
+     1495.0,
+     2597.5
+    ]
+   ]
+  },
+  {
+   "color": "#958e80",
+   "points": [
+    [
+     1552.0,
+     2560.0
+    ],
+    [
+     1597.5,
+     2586.0
+    ],
+    [
+     1597.5,
+     2593.0
+    ],
+    [
+     1553.0,
+     2590.0
+    ]
+   ]
+  }
+ ],
+ "dock": {
+  "part": "B",
+  "q": [
+   38.6,
+   51.2
+  ],
+  "depth": 2.6,
+  "height": 1.15,
+  "canopy": 3.9
+ },
+ "vehicles": [
+  {
+   "type": "gazelle",
+   "s": 69.6,
+   "q": 42.0,
+   "heading": 76.9,
+   "cab": "#d9dcd8",
+   "box": "#e8e6de",
+   "text": "ХЛЕБ"
+  },
+  {
+   "type": "gaz3307",
+   "s": 70.2,
+   "q": 47.6,
+   "heading": 76.9,
+   "cab": "#5b7f9a",
+   "box": "#e3e0d6",
+   "text": "ХЛЕБ"
+  },
+  {
+   "type": "uaz",
+   "s": 70.5,
+   "q": 57.6,
+   "heading": 230,
+   "body": "#d9b23a"
+  },
+  {
+   "type": "flour",
+   "s": 137.2,
+   "q": 38.9,
+   "heading": 76.9,
+   "cab": "#c9cdcf",
+   "tank": "#d5d7d3"
+  }
+ ],
+ "clearings": [
+  [
+   [
+    1597.0,
+    2586.4
+   ],
+   [
+    1617.5,
+    2586.4
+   ],
+   [
+    1617.5,
+    2593.2
+   ],
+   [
+    1597.0,
+    2593.2
+   ]
+  ]
+ ]
+}

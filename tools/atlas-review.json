@@ -1,0 +1,1212 @@
+{
+  "pb-3434": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "pb-3419": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "pb-3418": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230610328"
+    ]
+  },
+  "pb-1702": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230604675"
+    ]
+  },
+  "pb-3437": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "pb-3435": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "pb-3436": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "pb-703": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230617903"
+    ]
+  },
+  "pb-702": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230617912"
+    ]
+  },
+  "pb-3625": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230586284"
+    ]
+  },
+  "pb-1258": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230604726"
+    ]
+  },
+  "pb-793": {
+    "view": "facade",
+    "angle": "торец или боковой фасад"
+  },
+  "pb-5533": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "231283357"
+    ]
+  },
+  "pb-996": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "pb-5529": {
+    "view": "facade",
+    "angle": "торец или боковой фасад"
+  },
+  "pb-5532": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "231283232"
+    ]
+  },
+  "pb-1029": {
+    "view": "facade",
+    "angle": "торец или боковой фасад",
+    "buildingIds": [
+      "231283297"
+    ]
+  },
+  "pb-526": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "229821241"
+    ]
+  },
+  "pb-730": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "pb-794": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "54961551"
+    ]
+  },
+  "pb-1765": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "pb-1764": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "pb-2005": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "pb-1804": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "pb-849": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "232717031"
+    ]
+  },
+  "pb-2013": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "232717107"
+    ]
+  },
+  "pb-968": {
+    "view": "facade",
+    "angle": "торец или боковой фасад",
+    "buildingIds": [
+      "232717040"
+    ]
+  },
+  "pb-1028": {
+    "view": "facade",
+    "angle": "торец или боковой фасад",
+    "buildingIds": [
+      "232717103",
+      "232717106"
+    ]
+  },
+  "pb-850": {
+    "view": "facade",
+    "angle": "торец или боковой фасад"
+  },
+  "pb-2916": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "pb-1914": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "pb-1915": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "pb-1912": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "pb-1913": {
+    "view": "facade",
+    "angle": "торец или боковой фасад"
+  },
+  "pb-5535": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "231448141"
+    ]
+  },
+  "domo-118398": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230604699"
+    ]
+  },
+  "domo-161538": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230604674"
+    ]
+  },
+  "domo-161648": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "title": "Железнодорожная улица, 45",
+    "buildingIds": [
+      "230604719"
+    ]
+  },
+  "domo-184769": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "title": "Железнодорожная улица, 45",
+    "buildingIds": [
+      "230604719"
+    ]
+  },
+  "domo-192976": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "domo-190752": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "domo-218192": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "title": "Улица Бажова, 12",
+    "buildingIds": [
+      "230628777"
+    ]
+  },
+  "domo-218193": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "title": "Улица Бажова, 12",
+    "buildingIds": [
+      "230628777"
+    ]
+  },
+  "domo-219013": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "domo-219014": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230167114"
+    ]
+  },
+  "domo-266823": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230610350"
+    ]
+  },
+  "domo-210906": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "229952966"
+    ]
+  },
+  "domo-377812": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "229836587"
+    ]
+  },
+  "domo-378619": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230604677"
+    ]
+  },
+  "domo-378620": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "domo-378621": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230586287"
+    ]
+  },
+  "domo-263064": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230604678"
+    ]
+  },
+  "domo-147689": {
+    "view": "historical",
+    "angle": "уличный фасад",
+    "title": "Кинотеатр «Луч». Архивный вид"
+  },
+  "domo-147707": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "domo-147708": {
+    "view": "facade",
+    "angle": "торец или боковой фасад"
+  },
+  "domo-238681": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "domo-142055": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "domo-263459": {
+    "view": "facade",
+    "angle": "торец или боковой фасад",
+    "buildingIds": [
+      "230572793"
+    ]
+  },
+  "domo-232008": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230572791"
+    ]
+  },
+  "domo-142013": {
+    "view": "facade",
+    "angle": "торец или боковой фасад"
+  },
+  "domo-142014": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230572777"
+    ]
+  },
+  "domo-189600": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230604700"
+    ]
+  },
+  "domo-192803": {
+    "view": "street",
+    "angle": "с возвышенности",
+    "title": "Дворец металлургов и квартал Ленина",
+    "buildingIds": [
+      "54947335"
+    ]
+  },
+  "domo-256764": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "domo-191563": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230604698"
+    ]
+  },
+  "domo-142018": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "domo-142019": {
+    "view": "facade",
+    "angle": "угловой вид"
+  },
+  "domo-142020": {
+    "view": "facade",
+    "angle": "торец или боковой фасад"
+  },
+  "domo-142030": {
+    "view": "detail",
+    "angle": "интерьер",
+    "title": "Зал Дворца металлургов"
+  },
+  "domo-142031": {
+    "view": "detail",
+    "angle": "интерьер",
+    "title": "Фойе Дворца металлургов"
+  },
+  "domo-189595": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "domo-190187": {
+    "view": "facade",
+    "angle": "торец или боковой фасад"
+  },
+  "domo-193592": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230591073"
+    ]
+  },
+  "domo-191547": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230604714"
+    ]
+  },
+  "pastvu-2098567": {
+    "view": "historical"
+  },
+  "pastvu-771461": {
+    "view": "historical"
+  },
+  "pastvu-462945": {
+    "view": "drop"
+  },
+  "pastvu-812888": {
+    "view": "historical"
+  },
+  "pastvu-211769": {
+    "view": "historical"
+  },
+  "pastvu-227965": {
+    "view": "historical"
+  },
+  "pastvu-227967": {
+    "view": "historical"
+  },
+  "pastvu-227968": {
+    "view": "historical"
+  },
+  "pastvu-227970": {
+    "view": "historical"
+  },
+  "pastvu-2538291": {
+    "view": "drop"
+  },
+  "pastvu-2538232": {
+    "view": "drop"
+  },
+  "pastvu-2538175": {
+    "view": "historical"
+  },
+  "pastvu-2516319": {
+    "view": "drop"
+  },
+  "pastvu-2516320": {
+    "view": "drop"
+  },
+  "pastvu-1692192": {
+    "view": "historical"
+  },
+  "pastvu-812876": {
+    "view": "historical"
+  },
+  "pastvu-2516299": {
+    "view": "drop"
+  },
+  "pastvu-812895": {
+    "view": "historical"
+  },
+  "pastvu-812926": {
+    "view": "historical"
+  },
+  "pastvu-812934": {
+    "view": "historical"
+  },
+  "pastvu-812889": {
+    "view": "historical"
+  },
+  "pastvu-812929": {
+    "view": "historical"
+  },
+  "pastvu-2516305": {
+    "view": "historical"
+  },
+  "pastvu-2516312": {
+    "view": "historical"
+  },
+  "pastvu-812938": {
+    "view": "historical"
+  },
+  "pastvu-812941": {
+    "view": "historical"
+  },
+  "pastvu-2535532": {
+    "view": "historical"
+  },
+  "pastvu-2478547": {
+    "view": "drop"
+  },
+  "pastvu-812880": {
+    "view": "historical"
+  },
+  "pastvu-2516315": {
+    "view": "historical"
+  },
+  "pastvu-2516317": {
+    "view": "historical"
+  },
+  "pastvu-811236": {
+    "view": "historical"
+  },
+  "pastvu-812937": {
+    "view": "historical"
+  },
+  "pastvu-2516304": {
+    "view": "historical"
+  },
+  "pastvu-2517030": {
+    "view": "historical"
+  },
+  "pastvu-2275478": {
+    "view": "historical"
+  },
+  "pastvu-2275482": {
+    "view": "historical"
+  },
+  "pastvu-1850661": {
+    "view": "historical"
+  },
+  "pastvu-812897": {
+    "view": "historical"
+  },
+  "pastvu-1844944": {
+    "view": "facade",
+    "angle": "уличный фасад"
+  },
+  "sasin-h-50398": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "title": "Улица Ленина, 23",
+    "buildingIds": [
+      "230573744"
+    ]
+  },
+  "sasin-h-50410": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "title": "Администрация округа, улица Ленина, 27",
+    "buildingIds": [
+      "229890654"
+    ]
+  },
+  "sasin-h-50432": {
+    "view": "facade",
+    "angle": "дворовой вид",
+    "title": "Дом-музей Виктора Астафьева, Партизанская улица, 76",
+    "buildingIds": [
+      "334109459"
+    ]
+  },
+  "sasin-h-50717": {
+    "view": "area",
+    "angle": "панорама с возвышенности",
+    "title": "Красный посёлок и старый Чусовой",
+    "buildingIds": []
+  },
+  "sasin-h-50742": {
+    "view": "facade",
+    "angle": "фасад со стороны путей",
+    "title": "Вокзал Чусовская",
+    "buildingIds": [
+      "229820625"
+    ]
+  },
+  "goroda-75827": {
+    "view": "area",
+    "angle": "вид с берега",
+    "title": "Железнодорожный мост через Чусовую",
+    "buildingIds": []
+  },
+  "goroda-75807": {
+    "view": "area",
+    "angle": "панорама",
+    "title": "Река и железнодорожный мост",
+    "buildingIds": []
+  },
+  "goroda-75831": {
+    "view": "area",
+    "angle": "вид зимой",
+    "title": "Железнодорожный мост через Чусовую",
+    "buildingIds": []
+  },
+  "goroda-75837": {
+    "view": "area",
+    "angle": "панорама с возвышенности",
+    "title": "Металлургический завод",
+    "buildingIds": []
+  },
+  "goroda-75829": {
+    "view": "street",
+    "angle": "вид с улицы",
+    "title": "Заводская площадь",
+    "buildingIds": []
+  },
+  "goroda-75828": {
+    "view": "street",
+    "angle": "вид с улицы",
+    "title": "Заводская площадь",
+    "buildingIds": []
+  },
+  "goroda-75805": {
+    "view": "area",
+    "angle": "ночной вид",
+    "title": "Промышленная панорама",
+    "buildingIds": []
+  },
+  "goroda-75811": {
+    "view": "area",
+    "angle": "вид с берега",
+    "title": "Подвесной пешеходный мост",
+    "buildingIds": []
+  },
+  "goroda-75806": {
+    "view": "area",
+    "angle": "с возвышенности",
+    "title": "Панорама Чусового",
+    "buildingIds": []
+  },
+  "goroda-75833": {
+    "view": "area",
+    "angle": "с возвышенности",
+    "title": "Промышленная площадка в Чусовом",
+    "buildingIds": []
+  },
+  "goroda-75832": {
+    "view": "area",
+    "angle": "вид через реку",
+    "title": "Правый берег Чусовой из Закурья",
+    "buildingIds": []
+  },
+  "goroda-75804": {
+    "view": "detail",
+    "angle": "уличный вид",
+    "title": "Ворота стадиона «Металлург»",
+    "buildingIds": []
+  },
+  "goroda-75830": {
+    "view": "area",
+    "angle": "с возвышенности",
+    "title": "Вид на завод",
+    "buildingIds": []
+  },
+  "goroda-75838": {
+    "view": "area",
+    "angle": "со стороны площади",
+    "title": "Памятник металлургам и заводоуправление",
+    "buildingIds": []
+  },
+  "goroda-75815": {
+    "view": "facade",
+    "angle": "фасад и крытая посадка",
+    "title": "Автостанция Чусового",
+    "buildingIds": [
+      "403442979"
+    ]
+  },
+  "goroda-75812": {
+    "view": "detail",
+    "angle": "крыльцо",
+    "title": "Деревянный вход старого здания",
+    "buildingIds": []
+  },
+  "goroda-75809": {
+    "view": "street",
+    "angle": "с возвышенности",
+    "title": "Кольцо у Старого города",
+    "buildingIds": []
+  },
+  "goroda-75822": {
+    "view": "area",
+    "angle": "вид со стороны улицы",
+    "title": "Мемориал Победы",
+    "buildingIds": []
+  },
+  "goroda-75808": {
+    "view": "area",
+    "angle": "вид со стороны площади",
+    "title": "Памятник металлургам",
+    "buildingIds": []
+  },
+  "goroda-75810": {
+    "view": "area",
+    "angle": "вид сбоку",
+    "title": "Подвесной пешеходный мост",
+    "buildingIds": []
+  },
+  "goroda-75819": {
+    "view": "area",
+    "angle": "панорама",
+    "title": "Цеха ЧМЗ",
+    "buildingIds": []
+  },
+  "goroda-75813": {
+    "view": "detail",
+    "angle": "башня и настил",
+    "title": "Подвесной пешеходный мост",
+    "buildingIds": []
+  },
+  "goroda-75814": {
+    "view": "area",
+    "angle": "вид через реку",
+    "title": "Вид на завод из Закурья",
+    "buildingIds": []
+  },
+  "goroda-75826": {
+    "view": "area",
+    "angle": "панорама",
+    "title": "Старый Чусовой с холма",
+    "buildingIds": []
+  },
+  "goroda-75835": {
+    "view": "facade",
+    "angle": "фасад со стороны путей",
+    "title": "Вокзал Чусовская",
+    "buildingIds": [
+      "229820625"
+    ]
+  },
+  "goroda-75821": {
+    "view": "area",
+    "angle": "вид с берега",
+    "title": "Мост и долина Чусовой",
+    "buildingIds": []
+  },
+  "goroda-75834": {
+    "view": "area",
+    "angle": "вид с пешеходного перехода",
+    "title": "Станция Чусовская",
+    "buildingIds": []
+  },
+  "terra-131406": {
+    "view": "facade",
+    "angle": "боковая ротонда",
+    "title": "Дворец металлургов, улица Ленина, 45",
+    "buildingIds": [
+      "54947335"
+    ]
+  },
+  "terra-131408": {
+    "view": "street",
+    "angle": "угловой вид",
+    "title": "Чусовой. Историческая застройка",
+    "buildingIds": []
+  },
+  "terra-131411": {
+    "view": "area",
+    "angle": "вид с берега",
+    "title": "Мост и долина Чусовой",
+    "buildingIds": []
+  },
+  "terra-131562": {
+    "view": "detail",
+    "angle": "настил и фермы",
+    "title": "Железнодорожный мост",
+    "buildingIds": []
+  },
+  "terra-130545": {
+    "view": "street",
+    "angle": "со стороны подъёма",
+    "title": "Лестница на старых улицах Чусового",
+    "buildingIds": []
+  },
+  "terra-130548": {
+    "view": "facade",
+    "angle": "фасад со стороны площади",
+    "title": "Вокзал Чусовская",
+    "buildingIds": [
+      "229820625"
+    ]
+  },
+  "planeta-916228": {
+    "view": "area",
+    "angle": "вид из сквера",
+    "title": "Сквер у памятника ликвидаторам",
+    "buildingIds": []
+  },
+  "planeta-1073103": {
+    "view": "area",
+    "angle": "вид со стороны улицы",
+    "title": "Воинский мемориал и жилые дома",
+    "buildingIds": []
+  },
+  "planeta-1091067": {
+    "view": "area",
+    "angle": "с возвышенности",
+    "title": "Панорама Старого города",
+    "buildingIds": []
+  },
+  "planeta-1107292": {
+    "view": "facade",
+    "angle": "фасад со стороны площади",
+    "title": "Вокзал Чусовская",
+    "buildingIds": [
+      "229820625"
+    ]
+  },
+  "planeta-1020746": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "title": "Дворец металлургов, улица Ленина, 45",
+    "buildingIds": [
+      "54947335"
+    ]
+  },
+  "planeta-1091070": {
+    "view": "facade",
+    "angle": "дворовой фасад",
+    "title": "Дом-музей Виктора Астафьева, Партизанская улица, 76",
+    "buildingIds": [
+      "334109459"
+    ]
+  },
+  "planeta-1091069": {
+    "view": "street",
+    "angle": "частная застройка",
+    "title": "Красногвардейская улица",
+    "buildingIds": []
+  },
+  "planeta-1073104": {
+    "view": "area",
+    "angle": "вид с площади",
+    "title": "Мемориал заводчанам",
+    "buildingIds": []
+  },
+  "planeta-1073105": {
+    "view": "area",
+    "angle": "памятник Ленину",
+    "title": "Сквер перед Дворцом металлургов",
+    "buildingIds": []
+  },
+  "planeta-1091068": {
+    "view": "street",
+    "angle": "частная застройка",
+    "title": "Пашийская улица",
+    "buildingIds": []
+  },
+  "planeta-1075107": {
+    "view": "street",
+    "angle": "дома на берегу",
+    "title": "Пешеходный мост через Архиповку",
+    "buildingIds": []
+  },
+  "planeta-1091048": {
+    "view": "street",
+    "angle": "общий вид улицы",
+    "title": "Улица Ударника",
+    "buildingIds": []
+  },
+  "planeta-916230": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "title": "Школа № 14, улица Ленина, 12",
+    "buildingIds": [
+      "230604717"
+    ]
+  },
+  "planeta-1104746": {
+    "view": "area",
+    "angle": "вид путей с перехода",
+    "title": "Станция Чусовская",
+    "buildingIds": []
+  },
+  "planeta-1104747": {
+    "view": "facade",
+    "angle": "со стороны путей, сверху",
+    "title": "Вокзал Чусовская",
+    "buildingIds": [
+      "229820625"
+    ]
+  },
+  "planeta-916229": {
+    "view": "detail",
+    "angle": "арочное остекление и кирпичный декор",
+    "title": "Вход вокзала Чусовская",
+    "buildingIds": [
+      "229820625"
+    ]
+  },
+  "domo-190535": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230604688"
+    ]
+  },
+  "domo-190548": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230610326",
+      "230610355"
+    ]
+  },
+  "domo-255861": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230610327"
+    ]
+  },
+  "domo-190534": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230610335"
+    ]
+  },
+  "domo-255860": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230610349"
+    ]
+  },
+  "domo-190547": {
+    "view": "facade",
+    "angle": "уличный фасад",
+    "buildingIds": [
+      "230610355"
+    ]
+  },
+  "domo-255858": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "230610356"
+    ]
+  },
+  "domo-235693": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "231283371"
+    ]
+  },
+  "domo-235697": {
+    "view": "facade",
+    "angle": "угловой вид",
+    "buildingIds": [
+      "231283374"
+    ]
+  },
+  "domo-235692": {
+    "buildingIds": [
+      "171795314"
+    ],
+    "view": "facade"
+  },
+  "domo-191487": {
+    "buildingIds": [
+      "171795316"
+    ],
+    "view": "facade"
+  },
+  "domo-190815": {
+    "buildingIds": [
+      "171795317"
+    ],
+    "view": "facade"
+  },
+  "domo-291109": {
+    "buildingIds": [
+      "229952957"
+    ],
+    "view": "facade"
+  },
+  "pb-5550": {
+    "buildingIds": [
+      "230586283"
+    ],
+    "view": "facade"
+  },
+  "domo-190959": {
+    "buildingIds": [
+      "230591069"
+    ],
+    "view": "facade"
+  },
+  "domo-255852": {
+    "buildingIds": [
+      "230610320"
+    ],
+    "view": "facade"
+  },
+  "domo-256746": {
+    "buildingIds": [
+      "230610322"
+    ],
+    "view": "facade"
+  },
+  "domo-256259": {
+    "buildingIds": [
+      "230610324"
+    ],
+    "view": "facade",
+    "date": "Январь 2023 г."
+  },
+  "domo-255855": {
+    "buildingIds": [
+      "230610325"
+    ],
+    "view": "facade",
+    "date": "Январь 2023 г."
+  },
+  "domo-255853": {
+    "buildingIds": [
+      "230610339"
+    ],
+    "view": "facade",
+    "date": "Январь 2023 г."
+  },
+  "domo-256260": {
+    "buildingIds": [
+      "230610341"
+    ],
+    "view": "facade",
+    "date": "Январь 2023 г."
+  },
+  "domo-256255": {
+    "buildingIds": [
+      "230610347"
+    ],
+    "view": "facade"
+  },
+  "domo-256744": {
+    "buildingIds": [
+      "230610354"
+    ],
+    "view": "facade"
+  },
+  "domo-266777": {
+    "buildingIds": [
+      "230610357"
+    ],
+    "view": "facade"
+  },
+  "domo-190536": {
+    "buildingIds": [
+      "230610361"
+    ],
+    "view": "facade"
+  },
+  "domo-255857": {
+    "buildingIds": [
+      "230610362"
+    ],
+    "view": "facade"
+  },
+  "domo-256516": {
+    "buildingIds": [
+      "230610363"
+    ],
+    "view": "facade"
+  },
+  "domo-191567": {
+    "buildingIds": [
+      "230705213"
+    ],
+    "view": "facade"
+  },
+  "domo-183947": {
+    "buildingIds": [
+      "231283227"
+    ],
+    "view": "facade"
+  },
+  "domo-256258": {
+    "buildingIds": [
+      "231283233"
+    ],
+    "view": "facade"
+  },
+  "domo-183946": {
+    "buildingIds": [
+      "231283248"
+    ],
+    "view": "facade"
+  },
+  "domo-191527": {
+    "buildingIds": [
+      "231283269"
+    ],
+    "view": "facade",
+    "date": null
+  },
+  "pb-743": {
+    "buildingIds": [
+      "231283274"
+    ],
+    "view": "facade"
+  },
+  "domo-191314": {
+    "buildingIds": [
+      "231283306"
+    ],
+    "view": "facade"
+  },
+  "domo-191107": {
+    "buildingIds": [
+      "231283309"
+    ],
+    "view": "facade"
+  },
+  "domo-191545": {
+    "buildingIds": [
+      "231283337"
+    ],
+    "view": "facade"
+  },
+  "domo-190553": {
+    "buildingIds": [
+      "231283339"
+    ],
+    "view": "facade"
+  },
+  "domo-191432": {
+    "buildingIds": [
+      "231283356"
+    ],
+    "view": "facade"
+  },
+  "domo-263580": {
+    "buildingIds": [
+      "231283361"
+    ],
+    "view": "facade"
+  },
+  "domo-183944": {
+    "buildingIds": [
+      "231283368"
+    ],
+    "view": "facade"
+  },
+  "domo-183388": {
+    "buildingIds": [
+      "231284428"
+    ],
+    "view": "facade"
+  },
+  "domo-146926": {
+    "buildingIds": [
+      "231448132"
+    ],
+    "view": "facade"
+  },
+  "domo-143321": {
+    "buildingIds": [
+      "232717036"
+    ],
+    "view": "facade"
+  },
+  "domo-235248": {
+    "buildingIds": [
+      "232717038"
+    ],
+    "view": "facade"
+  },
+  "domo-143323": {
+    "buildingIds": [
+      "232717052"
+    ],
+    "view": "facade"
+  },
+  "domo-143324": {
+    "buildingIds": [
+      "232717063"
+    ],
+    "view": "facade"
+  },
+  "domo-336431": {
+    "buildingIds": [
+      "232717087"
+    ],
+    "view": "facade"
+  },
+  "domo-235367": {
+    "buildingIds": [
+      "232717109"
+    ],
+    "view": "facade"
+  },
+  "domo-141607": {
+    "buildingIds": [
+      "232717115"
+    ],
+    "view": "facade"
+  },
+  "pb-5524": {
+    "buildingIds": [
+      "332901725"
+    ],
+    "view": "facade"
+  },
+  "domo-171248": {
+    "buildingIds": [
+      "332901728"
+    ],
+    "view": "facade"
+  }
+}

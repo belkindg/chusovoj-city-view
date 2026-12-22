@@ -1,0 +1,16 @@
+{
+  "wheel":    {"at":[926.6,3369.4], "angle":99, "radius":12.25, "hub":14.9, "count":20, "width":16.2, "depth":10.6},
+  "track":    {"at":[934.4,3395.1], "angle":92, "width":26.6, "depth":15.2},
+  "surprise": {"at":[944.6,3431.3], "angle":88, "radius":5.5, "pad":7.6, "count":36},
+  "flower":   {"at":[783.8,3379.1], "pad":13.15,
+               "1980":{"radius":5.22,"pad":7.86,"count":14}, "1990":{"radius":4.85,"pad":9.48,"count":12}},
+  "troika":   {"at":[811.2,3378.1], "pad":6.65},
+  "cars":     {"at":[834.5,3380.5], "pad":4.05},
+  "cap":      {"at":[818,3400.5], "radius":4.92, "pad":5.92},
+  "wind":     {"at":[907.1,3403.1], "radius":3.5, "pad":5.05},
+  "bell":     {"at":[861.8,3378.2], "radius":4.04, "pad":5.03},
+  "school":   {"at":[874.3,3379.6], "angle":98, "count":4, "spacing":2.22, "pivot":5.66, "depth":7.8},
+  "junior":   {"at":[884.5,3381], "angle":98, "count":4, "spacing":1.99, "pivot":4.26, "depth":6.1},
+  "cages":    {"at":[874.1,3401.4], "angle":99, "count":6, "spacing":1.99, "pivot":3.46, "depth":6.72},
+  "sun":      {"at":[870.8,3415.3], "angle":99, "radius":2.48, "hub":3.58, "count":6, "width":6.8, "depth":4.26}
+}
