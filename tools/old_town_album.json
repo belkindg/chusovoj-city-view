@@ -1,0 +1,289 @@
+{
+  "dk": {
+    "group": "У ДКЖ",
+    "caption": "Со стороны переезда видны фасад Дома культуры железнодорожников, два перехода и ограждения по краям дороги.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8272786%2C58.2956885&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8273760%2C58.2957610&panorama%5Bpoint%5D=57.8273760%2C58.2957610&panorama%5Bdirection%5D=39.0%2C1.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "dkA": {
+    "group": "У ДКЖ",
+    "caption": "Сверху хорошо читается, как расходятся улицы у ДКЖ. На склоне между тротуарами и зданием появились подпорная стенка и лестница.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8266820%2C58.2955269&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8273760%2C58.2957610&panorama%5Bpoint%5D=57.8273760%2C58.2957610&panorama%5Bdirection%5D=65.0%2C-36.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "stairs": {
+    "group": "У ДКЖ",
+    "caption": "От перехода к зданию ведут два марша лестницы с голубыми боковыми стенками и красными поручнями.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8273213%2C58.2958860&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8273760%2C58.2957610&panorama%5Bpoint%5D=57.8273760%2C58.2957610&panorama%5Bdirection%5D=44.1413%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "rail": {
+    "group": "У ДКЖ",
+    "caption": "Вдоль дороги стоят чёрно-белые ограждения. За рельсами виден ДКЖ, справа у переезда стоит пост дежурного.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8266082%2C58.2952608&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8267790%2C58.2954630&panorama%5Bpoint%5D=57.8267790%2C58.2954630&panorama%5Bdirection%5D=41.0%2C3.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "lenA": {
+    "group": "Поворот на Ленина",
+    "caption": "С высоты видны скругления на повороте, въезды к двум стоянкам и подъём к железной дороге.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8249263%2C58.2947099&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8260850%2C58.2950450&panorama%5Bpoint%5D=57.8260850%2C58.2950450&panorama%5Bdirection%5D=71.0%2C-35.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "len": {
+    "group": "Поворот на Ленина",
+    "caption": "Взгляд с Механической в сторону переезда. Слева открывается поворот на Ленина, за ним виден ДКЖ.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8257957%2C58.2948086&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8257880%2C58.2948700&panorama%5Bpoint%5D=57.8257880%2C58.2948700&panorama%5Bdirection%5D=21.0%2C-2.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "plaza": {
+    "group": "Поворот на Ленина",
+    "caption": "Слева видна стоянка у поворота с Ленина. Вдоль дороги к переезду стоят фонари, справа за деревьями начинается заправка.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8252461%2C58.2952943&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8252640%2C58.2952840&panorama%5Bpoint%5D=57.8252640%2C58.2952840&panorama%5Bdirection%5D=120.0%2C2.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "clinic": {
+    "group": "Поворот на Ленина",
+    "caption": "Снизу виден подъём к переезду. От дорожки на откосе вправо уходит лестница к верхнему тротуару.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8258251%2C58.2952792&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8252640%2C58.2952840&panorama%5Bpoint%5D=57.8252640%2C58.2952840&panorama%5Bdirection%5D=1.0250%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "trud": {
+    "group": "Механическая",
+    "caption": "От Трудовой начинается торговая часть Механической. На подходе к перекрёстку видны отдельные въезды и примыкание тротуара.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8183545%2C58.2915382&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8181220%2C58.2914320&panorama%5Bpoint%5D=57.8181220%2C58.2914320&panorama%5Bdirection%5D=62.0%2C-2.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "aston": {
+    "group": "Механическая",
+    "caption": "За стелой с ценами видны навес АЗС, колонки и операторная. Низкая ограда отделяет площадку от тротуара.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8254319%2C58.2945723&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8250340%2C58.2944780&panorama%5Bpoint%5D=57.8250340%2C58.2944780&panorama%5Bdirection%5D=113.3969%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "super": {
+    "group": "Механическая",
+    "caption": "Перед длинной витриной магазина оставлен карман для машин. На фасаде видны названия отделов и изображения инструментов.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8242423%2C58.2940476&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8242330%2C58.2941080&panorama%5Bpoint%5D=57.8242330%2C58.2941080&panorama%5Bdirection%5D=109.8933%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "stacks": {
+    "group": "Механическая",
+    "caption": "За воротами металлобазы виден длинный открытый навес для проката. Вдоль улицы стоят ограждение и щиты.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8242167%2C58.2940358&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8246420%2C58.2942940&panorama%5Bpoint%5D=57.8246420%2C58.2942940&panorama%5Bdirection%5D=273.9320%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "hotel": {
+    "group": "Механическая",
+    "caption": "У гостиницы, кафе и магазина разные входы и линии крыши. Со стороны дороги видны вывески и остекление первого этажа.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8238479%2C58.2938896&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8238160%2C58.2939220&panorama%5Bpoint%5D=57.8238160%2C58.2939220&panorama%5Bdirection%5D=148.0268%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "portal": {
+    "group": "Механическая",
+    "caption": "Арка «Профнастил» перекинута через Механическую. По одну сторону дороги тянется жёлтый фасад, по другую расположен въезд на АЗС.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8234727%2C58.2936928&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8234130%2C58.2937440&panorama%5Bpoint%5D=57.8234130%2C58.2937440&panorama%5Bdirection%5D=48.8%2C0.8&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "azs": {
+    "group": "Механическая",
+    "caption": "Оба въезда ведут под навес АЗС. У края площадки видны операторная и колонки.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8232676%2C58.2935982&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8234130%2C58.2937440&panorama%5Bpoint%5D=57.8234130%2C58.2937440&panorama%5Bdirection%5D=281.7928%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "auto": {
+    "group": "Механическая",
+    "caption": "Со стороны дороги видны двухэтажный сервисный корпус, ворота боксов и площадка перед ними.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8227193%2C58.2933693&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8226380%2C58.2933920&panorama%5Bpoint%5D=57.8226380%2C58.2933920&panorama%5Bdirection%5D=97.0237%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "pobeda": {
+    "group": "Механическая",
+    "caption": "Несколько открытых постов мойки стоят в один ряд. Впереди оставлено место для заезда с улицы.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8227177%2C58.2933566&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8226380%2C58.2933920&panorama%5Bpoint%5D=57.8226380%2C58.2933920&panorama%5Bdirection%5D=258.2%2C1.2&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "tyres": {
+    "group": "Механическая",
+    "caption": "У шиномонтажа округлая крыша с вывеской VIANOR. У входа обустроена площадка для машин.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8219256%2C58.2930153&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8218200%2C58.2930130&panorama%5Bpoint%5D=57.8218200%2C58.2930130&panorama%5Bdirection%5D=159.0%2C1.8&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "dining": {
+    "group": "Механическая",
+    "caption": "Над двумя этажами столовой и сауны поднимается мансарда. У входов разная высота крылец.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8215850%2C58.2928522&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8218200%2C58.2930130&panorama%5Bpoint%5D=57.8218200%2C58.2930130&panorama%5Bdirection%5D=293.7344%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "works": {
+    "group": "Механическая",
+    "caption": "За линией опор видны двухэтажная и трёхэтажная части производственного корпуса и дворовый въезд.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8198384%2C58.2920767&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8202220%2C58.2922680&panorama%5Bpoint%5D=57.8202220%2C58.2922680&panorama%5Bdirection%5D=1.6727%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "oil": {
+    "group": "Механическая",
+    "caption": "Фасад «Масломага» обращён к расширению тротуара. Дальше вдоль улицы видны мастерские и перекрёсток.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8197341%2C58.2920168&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8197980%2C58.2920860&panorama%5Bpoint%5D=57.8197980%2C58.2920860&panorama%5Bdirection%5D=186.6730%2C5&panorama%5Bspan%5D=101%2C60&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "lenk": {
+    "group": "Тротуары",
+    "caption": "От крыльца на углу тротуар выводит к пониженному бордюру. Переходы отмечены жёлто-белой разметкой и знаками.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8168767%2C58.2998256&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8170980%2C58.2996980&panorama%5Bpoint%5D=57.8170980%2C58.2996980&panorama%5Bdirection%5D=142.9%2C-4.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "len14w": {
+    "group": "Тротуары",
+    "caption": "У ступеней линия прохода плавно отходит от дома. Вдоль проезжей части остаётся полоса газона.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8178091%2C58.2991409&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8173400%2C58.2994630&panorama%5Bpoint%5D=57.8173400%2C58.2994630&panorama%5Bdirection%5D=152.4%2C-4.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "len16": {
+    "group": "Тротуары",
+    "caption": "Тротуар проходит между крыльцами и ограждением. Белая линия повторяет изгиб у фасада.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8173427%2C58.2996091&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8173400%2C58.2994630&panorama%5Bpoint%5D=57.8173400%2C58.2994630&panorama%5Bdirection%5D=150.9%2C-4.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "len3": {
+    "group": "Тротуары",
+    "caption": "На широком участке между оградой и фонарями выделена полоса для велосипедов.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8227873%2C58.2958696&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8221210%2C58.2962460&panorama%5Bpoint%5D=57.8221210%2C58.2962460&panorama%5Bdirection%5D=309.6%2C-3.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "rise": {
+    "group": "Тротуары",
+    "caption": "У подножия склона тротуар поворачивает вдоль дороги. От проезжей части его отделяет узкая полоса газона.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8243248%2C58.2977217&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8258890%2C58.2968790&panorama%5Bpoint%5D=57.8258890%2C58.2968790&panorama%5Bdirection%5D=129.2%2C-4.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "ordcross": {
+    "group": "Тротуары",
+    "caption": "Перед пересечением с Октябрьской тротуар отделён от дороги газоном. Дальше видны въезды в соседние дворы.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8053225%2C58.3054118&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8055440%2C58.3052090&panorama%5Bpoint%5D=57.8055440%2C58.3052090&panorama%5Bdirection%5D=145.4%2C-4.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "perez": {
+    "group": "Тротуары",
+    "caption": "Вдоль двухэтажных домов идут дорожки. У въездов во дворы меняются ширина и покрытие.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8037596%2C58.3060520&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8039760%2C58.3060320&panorama%5Bpoint%5D=57.8039760%2C58.3060320&panorama%5Bdirection%5D=244.6%2C-3.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "pare": {
+    "group": "Тротуары",
+    "caption": "Вдоль проезда тянется дорожка. Между ней и тротуаром у домов оставлена полоса газона.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8007101%2C58.3162632&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8025410%2C58.3164330&panorama%5Bpoint%5D=57.8025410%2C58.3164330&panorama%5Bdirection%5D=164.7%2C-4.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "oYard": {
+    "group": "Дворы и парковки",
+    "caption": "От Октябрьской проезд уходит между домами. Машины стоят в боковых карманах, а дорожка ведёт к подъездам.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8061925%2C58.3053954&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8055440%2C58.3052090&panorama%5Bpoint%5D=57.8055440%2C58.3052090&panorama%5Bdirection%5D=356.1%2C-11.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "playB": {
+    "group": "Дворы и парковки",
+    "caption": "Дорожка огибает торец дома и детскую площадку. Между входами и качелями оставлен проход.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8048806%2C58.3078173&z=19&l=sat",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=bguCInh51-MsSQYy94Y0Dw&heading=260.2&pitch=7&fov=77",
+    "provider": "Google · 2019"
+  },
+  "playK": {
+    "group": "Дворы и парковки",
+    "caption": "Площадка с качелями и скамейкой сдвинута от прохода. Дорожки ведут к соседним домам и на Переездную.",
+    "satellite": "https://yandex.ru/maps/?ll=57.7998181%2C58.3048008&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8007600%2C58.3042590&panorama%5Bpoint%5D=57.8007600%2C58.3042590&panorama%5Bdirection%5D=130.0%2C-21.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "schoolhigh": {
+    "group": "Дворы и парковки",
+    "caption": "Сверху видны фонтан, площадь у КДЦ, ряды стоянок и проезды между ними.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8073850%2C58.3046365&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8077330%2C58.3043390&panorama%5Bpoint%5D=57.8077330%2C58.3043390&panorama%5Bdirection%5D=170.3%2C-38.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "school": {
+    "group": "Дворы и парковки",
+    "caption": "По обе стороны Школьной обозначены места для машин. В разрывах стоянок остались въезды.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8067737%2C58.3041473&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8067720%2C58.3041480&panorama%5Bpoint%5D=57.8067720%2C58.3041480&panorama%5Bdirection%5D=73.1%2C-3.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "matHigh": {
+    "group": "Дворы и парковки",
+    "caption": "За домами видна железная дорога. Перед фасадами идут тротуары, а в просветах между корпусами — спуски во дворы.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8332407%2C58.2948775&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=57.83267800000001%2C58.29441399999998&panorama%5Bdirection%5D=105.9%2C4&panorama%5Bspan%5D=105%2C60",
+    "provider": "Яндекс · 2025"
+  },
+  "mate2": {
+    "group": "Дворы и парковки",
+    "caption": "На склоне напротив дома стоянки врезаны в откос. К подъездам можно пройти вдоль фасада.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8392881%2C58.2917013&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=57.839679999999994%2C58.291104000000004&panorama%5Bdirection%5D=344.2%2C0&panorama%5Bspan%5D=82%2C60",
+    "provider": "Яндекс · 2025"
+  },
+  "ellower": {
+    "group": "Дворы и парковки",
+    "caption": "Нижний проезд проходит перед крыльцами. Справа за откосом видны крыши соседних домов.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8448288%2C58.2899267&z=19&l=sat",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Gj65JrQaxfr2Z6gl1Xqvdg&heading=135.6&pitch=5&fov=84",
+    "provider": "Google · 2019"
+  },
+  "elupper": {
+    "group": "Дворы и парковки",
+    "caption": "Вдоль верхнего проезда со стороны склона появились места для машин. Подойти к дому можно по дорожке вдоль фасада.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8449752%2C58.2900927&z=19&l=sat",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Gj65JrQaxfr2Z6gl1Xqvdg&heading=135.6&pitch=5&fov=84",
+    "provider": "Google · 2019"
+  },
+  "shed": {
+    "group": "Дворы и парковки",
+    "caption": "Между гаражами и двухэтажками остаётся щебёночный проезд. От него отходят короткие дорожки к крыльцам.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8018566%2C58.3041050&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?ll=57.8017410%2C58.3044580&panorama%5Bpoint%5D=57.8017410%2C58.3044580&panorama%5Bdirection%5D=151.9%2C-7.0&panorama%5Bfull%5D=true&z=19&l=stv%2Csta",
+    "provider": "Яндекс · 2025"
+  },
+  "izv": {
+    "group": "Дворы и парковки",
+    "caption": "Входы в дом находятся на разных отметках. Рядом с крыльцами тянутся узкие дорожки, напротив расширяется гравийная обочина.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8398912%2C58.2933380&z=19&l=sat",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=uzSNx9S0gsRbd6l9JryiYg&heading=328.5&pitch=4&fov=106",
+    "provider": "Google · 2013"
+  },
+  "west": {
+    "group": "Дворы и парковки",
+    "caption": "С одной стороны проезда стоят двухэтажные дома. С другой открываются небольшие площадки у склона.",
+    "satellite": "https://yandex.ru/maps/?ll=57.8453497%2C58.2893138&z=19&l=sat",
+    "panorama": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=57.844778999999996%2C58.28906999999999&panorama%5Bdirection%5D=40.6%2C5&panorama%5Bspan%5D=76%2C60",
+    "provider": "Яндекс · 2025"
+  }
+}

@@ -2,7 +2,9 @@
 // Source positions are reconciled with the final collision rings and planting.
 // Only the removed gates, openings and tree points are changed in the base plan.
 import layout from './old_courtyards.json';
+import { atCut, fitTop, fitRim } from './old_banks.js';
 import avenue from './mechanical.json';
+import approaches from './old_approaches.json';
 import paving from './old_paving.json';
 import { paint, tone } from './newtown_forms.js';
 import { local, obstacle, motor, patch } from './newtown_southyards_ground.js';
@@ -15,14 +17,14 @@ const defaults = {
   j:['asphalt',.078,'#787772'], u:['asphalt',.13,'#aaa69a'],
   d:['asphalt',.062,'#767572'], g:['sand',.057,'#a29987'],
   p:['asphalt',.067,'#898781'], r:['sand',.048,'#a28d71'],
-  h:['sand',.048,'#8b775f'], w:['asphalt',.109,'#aca99f'],
-  f:['asphalt',.123,'#c3bfb1'], e:['asphalt',.084,'#b2afa3'],
+  h:['sand',.048,'#8b775f'], w:['asphalt',.109,'#aca99f',true],
+  f:['asphalt',.123,'#c3bfb1',true], e:['asphalt',.084,'#b2afa3',true],
   v:['sand',.047,'#ae997b'], t:['sand',.048,'#b9a180'],
   l:['sand',.054,'#cab089'], a:['asphalt',.063,'#949189']
 };
 const limit=(x,z)=>Math.floor(x/12)*8192+Math.floor(z/12);
 const gaps=new Map();
-for(const r of [...layout.drops,...avenue.drops]){
+for(const r of [...layout.drops,...avenue.drops,...approaches.drops]){
   const [x,z]=r;
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
     const k=limit(x+i*12,z+j*12);
@@ -40,7 +42,7 @@ export function oldStreetHeight(x,z,lift) {
 }
 
 export function oldGardenAccess(fences){
-  const replace=new Map(layout.gates.changes.map(([p,rows])=>[p.flat().join(','),rows]));
+  const replace=new Map([...layout.gates.changes,...approaches.gates].map(([p,rows])=>[p.flat().join(','),rows]));
   return fences.flatMap(row=>{
     const [kind,h,c,flat,...others]=row;
     const q=replace.get(flat.join(','));
@@ -50,7 +52,7 @@ export function oldGardenAccess(fences){
 
 const treeKey=(x,z)=>Math.round(Math.fround(x)*10)*100000+Math.round(Math.fround(z)*10);
 export function oldPlanting(cells,plant){
-  const remove=new Set([...layout.clear,...(avenue.clear||[])].map(([x,z])=>treeKey(x,z)));
+  const remove=new Set([...layout.clear,...approaches.clear,...(avenue.clear||[])].map(([x,z])=>treeKey(x,z)));
   for(const cell of cells.values()){
     const [x,z,list]=cell;
     if(x< -1800||x>3750||z< -3670||z>1400)continue;
@@ -58,13 +60,14 @@ export function oldPlanting(cells,plant){
   }
   for(const row of layout.trees)if(!remove.has(treeKey(...row)))plant(row);
   for(const row of avenue.trees||[])plant(row);
+  for(const row of approaches.trees)plant(row);
 }
 
 export function carpet(c,[kind,x0,z0,xy,faces],styles=defaults){
-  const [material,lift,rgb,dips=false,painted=false,span=2.79]=styles[kind], b=c[material],at=c.at;
+  const [material,lift,rgb,dips=false,painted=false,span=2.79,offset=0]=styles[kind], b=c[material],at=c.at;
   const maxEdge=span*span,epsilon=painted||span<2?.009:.025;
   const tint=paint(rgb),rim=tone(tint,.76);
-  const spot=(x,z)=>[x,at(x,z)+(dips?oldStreetHeight(x,z,lift):lift),z];
+  const spot=(x,z)=>[x,at(x,z)+(dips?oldStreetHeight(x,z,lift):lift)+offset,z];
   const points=[];
   for(let i=0;i<xy.length;i+=2)points.push(spot(x0+.01*xy[i],z0+.01*xy[i+1]));
   const edges=new Map(),n=points.length;
@@ -88,20 +91,26 @@ export function carpet(c,[kind,x0,z0,xy,faces],styles=defaults){
     }
     b.face(a,d,e,tint);
   }
+  const fittedLimit=Math.min(1.75**2,maxEdge),error=Math.min(.014,epsilon);
+  const draw=(a,d,e)=>b.face(a,d,e,tint);
   for(let i=0;i<faces.length;i+=3){
     let j=faces[i],k=faces[i+1],l=faces[i+2];
     const a=points[j],u=points[k],v=points[l];
     const cross=(u[0]-a[0])*(v[2]-a[2])-(u[2]-a[2])*(v[0]-a[0]);
     if(Math.abs(cross)<1e-6)continue;
     if(cross>0)[k,l]=[l,k];
-    refine(a,points[k],points[l]);
+    if(atCut(a[0],a[2])||atCut(u[0],u[2])||atCut(v[0],v[2])){
+      fitTop(a,points[k],points[l],fittedLimit,spot,draw,error);
+    }else refine(a,points[k],points[l]);
     if(kind!=='h'&&!painted){side(j,k);side(k,l);side(l,j);}
   }
   const drop=([x,y,z])=>[x,y-lift-.042,z];
+  const face=(a,d)=>b.quad(a,drop(a),drop(d),d,rim);
   for(const [i,j]of edges.values()){
     const a=points[i],d=points[j];
     if((a[0]===d[0]&&a[0]%64===0)||(a[2]===d[2]&&a[2]%64===0))continue;
-    b.quad(a,drop(a),drop(d),d,rim);
+    if(atCut(a[0],a[2])||atCut(d[0],d[2]))fitRim(a,d,fittedLimit,spot,face,error);
+    else face(a,d);
   }
 }
 

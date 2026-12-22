@@ -1,6 +1,7 @@
 import houses from './reviewed_houses.json';
 
 import oldHouses from './old_houses.json';
+import { siteNames } from './mechanical_sites.js';
 import { eastHouses } from './east_houses.js';
 import { passengerIds } from './station_plan.js';
 import { frontOf, wallFrame, wallOpenings } from './architecture.js';
@@ -141,9 +142,8 @@ export function placeReviewedHouses(architecture, ground, collision, district) {
     // These footprints are already modelled in stationSquare, on the
     // separate street and platform levels. Keep their photo cards.
     if (passengerIds.has(house.id)) continue;
-    // The raised arts centre has its own stepped terrain and entrance.
     // Preserve the measured collision rings and the address in the directory.
-    if(house.id==='230167149'){
+    if(siteNames[house.id]){
       for(const wing of house.wings)for(const r of wing.collision||[wing.outline])collision.insert([r]);
       continue;
     }

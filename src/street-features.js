@@ -11,6 +11,7 @@ const colors = {
 };
 
 import { oldStreetHeight } from './old_courtyards.js';
+import { atCut, fitTop } from './old_banks.js';
 
 export function pavingMeshes(tiles, ground, scene, { Triangles, decode, texture, grain }) {
   if (!tiles?.length) return;
@@ -121,6 +122,8 @@ export function pavingMeshes(tiles, ground, scene, { Triangles, decode, texture,
         }
       }
     }
+    const spot=(x,z)=>[x,level(x,z),z];
+    const draw=(a,b,c)=>addTriangle([a,b,c],0);
     for (let i = 0; i < planar.length; i += 6) {
       const triangle = [i, i + 2, i + 4].map(j => {
         const x = planar[j], z = planar[j + 1];
@@ -136,7 +139,9 @@ export function pavingMeshes(tiles, ground, scene, { Triangles, decode, texture,
       // Very short transitions on the access lane between the canopy
       // and the river. A single long face cuts through the bank here.
       const lane=x> -1300&&x< -1271&&z> -2194&&z< -2072;
-      addTriangle(triangle, lane ? 0.36**2 : refine ? 1.75**2 : 0);
+      if(atCut(x,z)||atCut(b[0],b[2])||atCut(c[0],c[2])){
+        fitTop(...triangle,1.75**2,spot,draw,fine?.008:.014);
+      }else addTriangle(triangle, lane ? 0.36**2 : refine ? 1.75**2 : 0);
     }
     if (outline) {
       const edgeTint = tint.clone().multiplyScalar(kind === 'curb' ? 0.86 : 0.75);

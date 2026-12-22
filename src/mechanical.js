@@ -1,9 +1,11 @@
 // Улица Механическая, привокзальный переезд и площадь у ДКЖ.
 import plan from './mechanical.json';
+import { mechanicalFronts } from './mechanical_fronts.js';
 import { dkzh,flight } from './dkzh.js';
 import { depotAxis } from './mechanical_ground.js';
 import { flushPrints,guard,barrier } from './old_street_art.js';
 import { carpet, oldStreetHeight } from './old_courtyards.js';
+import { leafFence } from './mechanical_walls.js';
 import { motor } from './newtown_southyards_ground.js';
 import { paint,tone,mix } from './newtown_forms.js';
 import { beam } from './plant.js';
@@ -108,7 +110,8 @@ export function mechanicalStreet(site){
   for(const row of plan.cars)motor(site(row[0],row[1]),row);
   for(const [kind,...p]of plan.railings){
     const c=site(...p[0]);
-    if(kind==='ledge'||kind==='precast')parapet(c,p,kind==='ledge');
+    if(kind==='green')leafFence(c,p,1.064,'#327064');
+    else if(kind==='ledge'||kind==='precast')parapet(c,p,kind==='ledge');
     else if(kind==='rail'||kind==='striped')crossingFence(c,p,kind==='striped');
     else{
       const col=({blue:'#6e9da9',black:'#434449',white:'#dfdace',galv:'#9da19d'})[kind];
@@ -119,6 +122,7 @@ export function mechanicalStreet(site){
   lightRows(site,plan.poles||[]);
   depotCrossing(site);
   flight(site(...depotAxis(9,-25.5)),[8.62,-25.5],[10.78,-25.5],2.4,12.849,12.026,5,true,depotAxis);
+  mechanicalFronts(site);
   dkzh(site);
   flushPrints();
 }

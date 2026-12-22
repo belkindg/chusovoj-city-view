@@ -231,7 +231,7 @@ export function gardens(env){
   pad(-68,-65.5,31,48,pave,.118);
   pad(-94.5,-2.2,54.8,61.9,C('#898987'),.09);
   pad(-54.2,-49.2,48.7,55.2,pave,.124);
-  for(let i=0;i<10;i++)lane(-69+i*3,56.1,-69+i*3,61.7,.082,white,.105);
+  // The stall markings and parked cars on Shkolnaya share the surveyed row in old_approaches.
   for(const [s,q,r]of [[-93,-53,-34],[-86,35,46.5],[-89,35,46.5],[-66,35.1,45.8],[-65.2,35,45.8]])
     boxwood(env,s,q,s,r,1.39,1.02);
   boxwood(env,-76,35,-68.6,35,1.42,1.15);

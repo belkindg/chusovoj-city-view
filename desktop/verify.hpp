@@ -58,6 +58,13 @@ static void verify(Viewer& v){
     key(VK_RETURN);require(!v.flying&&v.current>=0&&v.cam.eye.z>2000,"New Town walk");
     shot("native-district.bmp");
   }
+  if(v.oldAvailable && v.large.area.w>346){
+    click(Map);click(OldWalk);
+    require(!v.results.empty()&&v.guide.places[v.results.front()].title==L"Перекрёсток у ДКЖ","Old Town search");
+    shot("native-old-map.bmp");
+    key(VK_RETURN);require(!v.flying&&v.current>=0&&v.cam.eye.z<0,"Old Town walk");
+    shot("native-old-dk.bmp");
+  }
   query(L"Лямино Заводская 3");shot("native-search.bmp");
   key(VK_RETURN);
   require(v.current>=0&&v.guide.places[v.current].search.find(L"заводская 3")!=wstring::npos,"Address navigation");

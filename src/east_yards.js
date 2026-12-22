@@ -15,9 +15,9 @@ const lift=(p,at,y)=>[p[0],at(...p)+y,p[1]];
 
 // Subdivide a long pavement along each dimension independently so that a
 // narrow strip along a 68 m wall follows the actual ground without sagging.
-export function pavement(batch,at,[a,b,c,d],tone,y=.086,raised=false){
-  const n=Math.max(1,Math.ceil(Math.max(dist(a,b),dist(c,d))/1.25));
-  const m=Math.max(1,Math.ceil(Math.max(dist(a,d),dist(b,c))/1.25));
+export function pavement(batch,at,[a,b,c,d],tone,y=.086,raised=false,spacing=1.25){
+  const n=Math.max(1,Math.ceil(Math.max(dist(a,b),dist(c,d))/spacing));
+  const m=Math.max(1,Math.ceil(Math.max(dist(a,d),dist(b,c))/spacing));
   const row=i=>{
     const A=between(a,b,i/n),B=between(d,c,i/n);
     return Array.from({length:m+1},(_,j)=>lift(between(A,B,j/m),at,y));

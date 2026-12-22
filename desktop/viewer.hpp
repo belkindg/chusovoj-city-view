@@ -11,7 +11,7 @@ enum Action {
   AntiAlias,Perf,Season,ParkOld,Park90,ParkNew,ShopOld,ShopLenta,ShopNew,Photo,Gallery,
   BuildingSource,BuildingPano,ExitRoom, MapZoomClick, DistrictWalk, DistrictAlbum, YunostiWalk, YunostiAlbum, SchoolList, PreschoolList, EducationAlbum, SettlementList, SettlementAlbum, PeakList, PeakAlbum, FiveAlbum, ValleyAlbum, ForestList, ForestAlbum, SwapEast,
   Inspect, InspectAll, InspectUnlock, InspectMode, InspectFly, InspectSite, SurveyAlbum, SurveyDate, SurveySplit, SurveyStand,
-  BusList, BusAct, BusSeat, BusMute, BusLine, BusBack, BusStop, BusLinesPage, BusStopsPage
+  BusList, BusAct, BusSeat, BusMute, BusLine, BusBack, BusStop, BusLinesPage, BusStopsPage, OldWalk, StreetAlbum
 };
 struct Hit{Area box;Action what;int id=-1;};
 struct MapView{
@@ -43,10 +43,11 @@ struct Viewer{
   int drag=0;Point pointer{-100,-100},lastMouse{},origin{};
   int current=0,facing=-1,savedPlace=0;
   int cursor=0,scroll=0,selected=0,rows=6;
-  wstring typed,street,notice,path,districtAlbum,yunostiAlbum,educationAlbum,settlementAlbum,peakAlbum,fiveAlbum,valleyAlbum,forestAlbum;
+  wstring typed,street,notice,path,districtAlbum,yunostiAlbum,educationAlbum,settlementAlbum,peakAlbum,fiveAlbum,valleyAlbum,forestAlbum,streetAlbum;
+  static constexpr auto oldTitle=L"Старый город пешком";
   static constexpr auto districtTitle=L"Новый город пешком";
   static constexpr auto yunostiTitle=L"Юности пешком";
-  bool districtAvailable=false,yunostiAvailable=false,educationAvailable=false,settlementAvailable=false,peakAvailable=false;
+  bool oldAvailable=false,districtAvailable=false,yunostiAvailable=false,educationAvailable=false,settlementAvailable=false,peakAvailable=false;
   static constexpr auto forestTitle=L"Леса и скалы";
   static constexpr auto settlementTitle=L"Прежний вид";
   static constexpr auto peakTitle=L"Расцвет";
@@ -480,6 +481,9 @@ struct Viewer{
       case YunostiWalk:
         typed=yunostiTitle;cursor=int(typed.size());selectAllText=true;refreshSearch();break;
       case YunostiAlbum:jumpLink(yunostiAlbum);break;
+      case OldWalk:
+        typed=typed==oldTitle?L"":oldTitle;cursor=int(typed.size());selectAllText=!typed.empty();refreshSearch();break;
+      case StreetAlbum:jumpLink(streetAlbum);break;
       case DistrictWalk:
         typed=districtTitle;cursor=int(typed.size());selectAllText=true;refreshSearch();break;
       case DistrictAlbum:jumpLink(districtAlbum);break;
@@ -851,7 +855,7 @@ struct Viewer{
     button({x-93,m.bottom()-49,132,36},L"Моё положение",MapCenter,0,-1,13);
     if(forest.mode>=0){forestPanel(m,list);return;}
     // Leave 128 px for the longest scale bar plus a gap at the lower left.
-    const bool stacked=m.w<744;
+    const bool stacked=m.w<(oldAvailable?930:744);
     const float credits=m.bottom()-(stacked?116:73);
     if(districtAvailable&&m.w>317){
       const float top=m.bottom()-(stacked?92:49);
@@ -864,6 +868,13 @@ struct Viewer{
     }
     const float forestLeft=m.w<418?m.x+11:stacked?m.right()-282:x-559;
     button({forestLeft,m.w<418?y+40:m.bottom()-49,132,36},forestTitle,ForestList,typed==forestTitle?2:1,-1,13);
+    if(oldAvailable){
+      // Keep the scale clear and keep all walks accessible at laptop widths.
+      const bool narrow=m.w<521;
+      const float bx=narrow?m.x+11:(stacked?m.right()-514:forestLeft-183);
+      const float by=narrow?y+(m.w<418?82:41):m.bottom()-(stacked?92:49);
+      button({bx,by,176,36},oldTitle,OldWalk,typed==oldTitle?2:1,-1,13);
+    }
     const auto key=normalise(typed);
     const bool five=key==L"пять поселков"||key==L"металлургов"||key==L"поселок металлургов"||
       key.starts_with(L"чунжино")||key.starts_with(L"шибаново")||key.starts_with(L"совхозный")||
@@ -873,7 +884,10 @@ struct Viewer{
       key.starts_with(L"заозер")||key==L"усьва"||key==L"вильва";
     const bool forest=typed==forestTitle||(!typed.empty()&&!results.empty()&&
       guide.places[results[selected]].search.find(L"леса и скалы")!=wstring::npos);
-    if(!typed.empty()&&!results.empty()&&m.w>290&&
+    if(!typed.empty()&&!results.empty()&&m.w>290&&!streetAlbum.empty()&&
+       guide.places[results[selected]].search.find(L"улицы старого города")!=wstring::npos){
+      button({m.x+11,y,231,36},L"Старый город до и после ↗",StreetAlbum,1,-1,13);
+    }else if(!typed.empty()&&!results.empty()&&m.w>290&&
         (guide.places[results[selected]].search.find(L"леса подробно")!=wstring::npos||
          guide.places[results[selected]].search.find(L"дворы старого города")!=wstring::npos)){
       button({m.x+11,y,226,36},L"Виды и источники ↗",SurveyAlbum,1,-1,13);
@@ -1080,6 +1094,9 @@ struct Viewer{
     educationAvailable=std::any_of(guide.places.begin(),guide.places.end(),[](const Spot& p){return p.search.find(L"школы чусового")!=wstring::npos;});
     educationAlbum=path+L"\\Чусовой — школы и детские сады.html";
     if(GetFileAttributesW(educationAlbum.c_str())==INVALID_FILE_ATTRIBUTES)educationAlbum.clear();
+    streetAlbum=path+L"\\Чусовой — Механическая и дворы.html";
+    if(GetFileAttributesW(streetAlbum.c_str())==INVALID_FILE_ATTRIBUTES)streetAlbum.clear();
+    oldAvailable=std::any_of(guide.places.begin(),guide.places.end(),[](const Spot& s){return s.search.find(L"улицы старого города")!=wstring::npos;});
     districtAvailable=std::any_of(guide.places.begin(),guide.places.end(),[](const Spot& s){return s.title==districtTitle;});
     districtAlbum=path+L"\\Новый город — улицы, дворы и дома.html";
     if(GetFileAttributesW(districtAlbum.c_str())==INVALID_FILE_ATTRIBUTES)districtAlbum.clear();

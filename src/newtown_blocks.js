@@ -134,6 +134,7 @@ import { northYards } from './newtown_northyards.js';
 import { busSites } from './bus_sites.js';
 import { mechanicalStreet } from './mechanical.js';
 import { oldCourtyards } from './old_courtyards.js';
+import { oldApproaches } from './old_approaches.js';
 import { southYards } from './newtown_southyards.js';
 import { newtownParking } from './newtown_parking.js';
 import { newtownSquare } from './newtown_square.js';
@@ -254,6 +255,7 @@ export function neighbourhood(group,ground,{Triangles,polygon,collision,lamps=[]
     northYards(site);
     southYards(site);
     oldCourtyards(site,lamps);
+    oldApproaches(site);
     mechanicalStreet(site);
     busSites(site);
     newtownParking(site);

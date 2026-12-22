@@ -29,6 +29,7 @@ import reliefGuide from './relief_guide.json';
 import oldGuide from './old_guide.json';
 import yardMap from './old_plan.json';
 import yardViews from './old_views.json';
+import oldTown from './old_town_places.json';
 import cityGuide from './city_guide.json';
 import entranceViews from './entrance_views.json';
 import { metalPlots } from './kosm_garages.js';
@@ -130,6 +131,9 @@ for (const house of reviewedHouses) {
     }]);
   }
 }
+for(const {key,center,outline,name,facts,panorama} of oldTown.sites){
+  buildings.push([key,{center,outline,addressLabel:name,floors:facts,observed:true,panorama,oldTown:true}]);
+}
 const touch = matchMedia('(pointer: coarse)').matches;
 const keys = new Set();
 const radians = Math.PI / 180;
@@ -227,6 +231,7 @@ function makeMap(data) {
     for (const ring of rings) path(data.architecture[id]?.byPhoto || siteKeys[id] || oldGuide.cards[id]?.panorama || cityGuide.cards[id]?.panorama ? features.studied : features.buildings, ring, true);
   }
   for(const {ring} of metalPlots)path(features.buildings,ring.flat(),true);
+  for(const {outline} of oldTown.sites)path(features.studied,outline.flat(),true);
   path(features.buildings,blueRoof.flat(),true);
   for (const house of reviewedHouses) {
     for (const wing of house.wings) path(features.studied,wing.outline.flat(),true);
@@ -906,7 +911,7 @@ async function run() {
   const search=$('place-search'),directory=[];
   const walkLinks=$('district-views'),districtHref=walkLinks.getAttribute('href'),districtText=walkLinks.textContent;
   const yunostiTitle=$('yunosti-walk').textContent;
-  for(const id of ['forest-walk','peak-walk','settlement-walk','district-walk','yunosti-walk','school-walk','preschool-walk'])$(id).addEventListener('click',()=>{
+  for(const id of ['forest-walk','peak-walk','settlement-walk','old-walk','district-walk','yunosti-walk','school-walk','preschool-walk'])$(id).addEventListener('click',()=>{
     const title=$(id).dataset.query||$(id).textContent;
     search.value=words(search.value)===words(title)?'':title;
     search.dispatchEvent(new Event('input'));
@@ -982,7 +987,7 @@ async function run() {
   }
   // Keep address results out of the default map and the keyboard tab order.
   // Create just the buttons needed for the current street or house number.
-  const addresses=oldGuide.addresses.concat(cityGuide.addresses,entranceViews,yardViews).map((place,j)=>({
+  const addresses=oldGuide.addresses.concat(cityGuide.addresses,entranceViews,oldTown.places,yardViews).map((place,j)=>({
     place,i:data.places.length+j,title:words(place.title),text:words([place.title,place.aliases].join(' '))
   }));
   let beforeSearch,listed=[];
@@ -993,6 +998,9 @@ async function run() {
     const settlements=key==='прежний вид'||key==='поселки чусового';
     const peak=key==='расцвет'||key==='расцвет поселков'||key==='поселки';
     const woods=key==='леса и скалы';
+    const oldWalk=key==='старый город пешком';
+    const oldFirst=key==='дкж'?'dk':key==='механическая'||key==='ленина механическая'||key==='механическая ленина'?'lenA':
+      key==='дворы старого города'?'oYard':'';
     const entrances=key==='подъезды';
     const matches=text=>woods ? text.includes(key) : peak ? text.includes('расцвет поселков') : settlements ? text.includes('поселки чусового') : category ? text.includes(key+' чусового') : query.every(w=>/^(?:\d+[а-я]?(?:\/\d+[а-я]?)?|дк|ик)$/.test(w)
       ? text.split(' ').some(part=>part===w||part.startsWith(w+'/')) : text.includes(w));
@@ -1001,19 +1009,20 @@ async function run() {
     listed=[];
     for(const record of directory){
       const {title,text,button,variants}=record;
-      button.hidden=entrances||!matches(text);
+      button.hidden=entrances||oldWalk||!matches(text);
       if(variants)variants.hidden=button.hidden;
       if(!button.hidden)(matches(title)?hit:other).push(record);
     }
     if(key.length>=2&&/[а-я]/.test(key))for(const item of addresses){
+      if(oldWalk&&!item.place.streetAlbum&&!item.place.yardAlbum)continue;
       if(entrances ? !item.place.entryAlbum||!item.title.startsWith('подъезд') : !matches(item.text))continue;
       item.button??=placeButton(item.place,item.i);
       listed.push(item);
-      (matches(item.title)?hit:other).push(item);
+      (matches(item.title)||(oldFirst&&oldFirst===item.place.streetAlbum)?hit:other).push(item);
     }
     // Enter, keyboard focus and the visible order must agree.
     if(key){
-      const rank=r=>(key==='100'&&r.place.forest==='hundred')||(key==='архиповка'&&r.place.forest==='arch')?6:r.title===key?(r.place.era==='historic'?4:3):(' '+key+' ').includes(' '+r.title+' ')?2:query.every(w=>r.text.split(' ').includes(w))?1:0;
+      const rank=r=>oldFirst&&oldFirst===r.place.streetAlbum?7:(key==='100'&&r.place.forest==='hundred')||(key==='архиповка'&&r.place.forest==='arch')?6:r.title===key?(r.place.era==='historic'?4:3):(' '+key+' ').includes(' '+r.title+' ')?2:query.every(w=>r.text.split(' ').includes(w))?1:0;
       const byRelevance=(a,b)=>rank(b)-rank(a);
       hit.sort(byRelevance);
       other.sort(byRelevance);
@@ -1027,6 +1036,7 @@ async function run() {
       /шахт|скальн|угля/.test(key)?'mine':'park';
     $('compare-place').hash=chapter;
     const districtOnly=key===words(districtWalk[0].title);
+    $('old-walk').setAttribute('aria-pressed',String(oldWalk));
     $('district-walk').setAttribute('aria-pressed',String(districtOnly));
     const yunostiOnly=key===words(yunostiTitle);
     $('yunosti-walk').setAttribute('aria-pressed',String(yunostiOnly));
@@ -1050,12 +1060,15 @@ async function run() {
       (/кам[ -]?г[эе]с/.test(key)?'kam':/чунжи+но/.test(key)?'chun':/шибаново/.test(key)?'shiban':
        /совхозны[ий]/.test(key)?'sov':/^(?:поселок |пос )?металлургов$/.test(key)?'metal':
        key==='пять поселков'?'five':''));
-    search.parentElement.classList.toggle('district-only',Boolean(districtOnly||yunostiOnly||category||firstCampus||settlements||firstRegion||village||valleyShot||forestShot||entryShot||first?.canopy||first?.yardAlbum));
+    search.parentElement.classList.toggle('district-only',Boolean(districtOnly||yunostiOnly||category||firstCampus||settlements||firstRegion||village||valleyShot||forestShot||entryShot||first?.canopy||first?.streetAlbum||first?.yardAlbum));
     walkLinks.href=useYunosti?'Юности — от моста до Лысьвенской.html':districtHref;
     walkLinks.textContent=useYunosti?'Юности до и после ↗':districtText;
     if(first?.canopy){
       walkLinks.href='Чусовой — лесной атлас и прогулки.html#forest';
       walkLinks.textContent='Как устроен лес ↗';
+    }else if(first?.streetAlbum){
+      walkLinks.href='Чусовой — Механическая и дворы.html#'+first.streetAlbum;
+      walkLinks.textContent='Старый город до и после ↗';
     }else if(first?.yardAlbum){
       walkLinks.href='Чусовой — лесной атлас и прогулки.html#'+first.yardAlbum;
       walkLinks.textContent='Дворы до и после ↗';

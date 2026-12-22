@@ -503,7 +503,7 @@ export function fitEntrance(entry,frame,ground,base,plinth){
   // every tread. In particular a sloping lane can bury just one corner.
   for(;;count++){
     const d=run+tread*(count-1);
-    const h=[grade(-half,d),grade(0,d),grade(half,d)];
+    const h=[grade(-half-(entry.leftReturn?tread*(count-1):0),d),grade(0,d),grade(half,d)];
     low=Math.min(low,...h);level=Math.max(...h);
     if(count>1)delta=Math.min(delta,(bottom-level-.03)/(count-1));
     if(bottom-level<=count*.175 || count===18)break;
@@ -799,8 +799,16 @@ function windowRecess(details, frame, hole, wall, stone, face) {
     details.flight?.(frame,u-half-.38,u+half+.38,run,tread,bottom,rise/count,count);
     for (let i=0;i<count;i++) {
       const front=run+i*tread, top=bottom-i*rise/count;
-      block(details,frame,u-half-.38,u+half+.38,entry.stepFloor??entry.stepGround-.34,top,i?front-tread:0,front,stone);
-      if (count>3) for (const side of [u-half-.32,u+half+.32]) {
+      // Side approach. Wrap the tread round the corner and give its return the
+      // same height in both viewers, so the lane meets the lowest riser first.
+      const left=u-half-.38-(entry.leftReturn?i*tread:0);
+      const foot=entry.stepFloor??entry.stepGround-.34;
+      block(details,frame,left,u+half+.38,foot,top,i?front-tread:0,front,stone);
+      if(entry.leftReturn&&i){
+        block(details,frame,left,left+tread,foot,top,0,front-tread,stone);
+        details.flight?.(frame,left,left+tread,front,tread,top,rise/count,count-i);
+      }
+      if (count>3) for (const side of entry.leftReturn?[u+half+.32]:[u-half-.32,u+half+.32]) {
         block(details,frame,side-.026,side+.026,top,top+.86,front-.045,front+.01,metal);
         const v=frame.point;
         const k=i?tread:run, delta=i ? rise/count : 0;

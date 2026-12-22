@@ -109,6 +109,14 @@ export function crossingEnds(profiles){
   });
 }
 export const terraceGrades=[{
+  bounds:[649,-46,704,50],spacing:.956,
+  gradeGround(x,z,natural){
+    const [u,v]=worksAxis.inv(x,z);
+    const weight=blend(Math.min((u-50)/7,(88.52-u)/3.41,(v+31)/7.06,(-v-2)/6.34));
+    if(!weight)return;
+    return {distance:-.44,weight,y:lerp(natural,9.228+.0117*(u-69)-.003*(v+10),weight)};
+  }
+},{
   bounds:[1090,-375,1146,-327],spacing:.87,
   gradeGround(x,z,natural){
     const [s,q]=depotAxis.inv(x,z);
@@ -138,6 +146,18 @@ export const terraceGrades=[{
         const pad=blend(Math.min((s-1)/10,(41-s)/9,(-q-23)/9,(q+82)/13));
         h=lerp(h,12.22+.021*(-45-q)+.008*(s-12),pad);
         active=Math.max(active,pad);
+      }
+      // Bring the two-storey building and its apron onto one terrace.
+      // A hard stop at the OSM outline left triangular ridges in the grass.
+      if(q< -57.5&&s<35){
+        const u=-.246*(s-11.94)-.9693*(q+64.59);
+        const v=.9693*(s-11.94)-.246*(q+64.59);
+        const pad=blend(Math.min((u+6.48)/4.46,(30.79-u)/4.83,(v+7.04)/4.97,(22.83-v)/6.34));
+        if(pad>0){
+          const target=12.863+.011*u+.0033*v;
+          h=lerp(h,target,pad);
+          active=Math.max(active,pad);
+        }
       }
       // Bend on the outside of the ramp. The sidewalk and the shoulder
       // follow the arc instead of falling across the embankment at s=20.

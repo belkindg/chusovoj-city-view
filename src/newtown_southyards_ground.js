@@ -148,15 +148,19 @@ const chassis={
   vaz2107:[[-1.24,.83,.299,.19],[1.2,.83,.299,.19]],
   vaz2109:[[-1.24,.83,.294,.19],[1.2,.83,.294,.19]],
   niva:[[-1.06,.83,.356,.21],[1.13,.83,.356,.21]],
+  uaz469:[[-1.23,.9,.39,.23],[1.16,.9,.39,.23]],
+  uaz452:[[-1.18,.935,.38,.24],[1.21,.935,.38,.24]],
 };
 const paints=['#d7d4c7','#394858','#6e3434','#868d94','#456459','#e7dfd1','#a8a8a6','#384959','#526779','#57606a','#524c4a','#31363f'];
 
-export function motor(c,[x,z,a,colour,i]){
-  const name=['niva','vaz2107','vaz2109','vaz2109','vaz2107'][i];
+export function motor(c,[x,z,a,colour,i,lift=.067]){
+  const name=['niva','vaz2107','vaz2109','vaz2109','vaz2107','uaz469','uaz452'][i];
   const at=c.at;
-  const p=groundedVehicleFrame([x,z],a+90,1,(X,Z)=>at(X,Z)+.067,chassis[name]);
+  const p=groundedVehicleFrame([x,z],a+90,1,(X,Z)=>at(X,Z)+lift,chassis[name]);
   const options={paint:paints[colour]};
   drawVehicle(c.b,name,p,options);
   c.detail(n=>drawVehicle(n,name,p,options,true));
-  obstacle(c,p,-1.98,1.94,-.79,.79);
+  if(i===6)obstacle(c,p,-2.22,2.12,-.9,.9);
+  else if(i===5)obstacle(c,p,-2.03,2.01,-.87,.87);
+  else obstacle(c,p,-1.98,1.94,-.79,.79);
 }

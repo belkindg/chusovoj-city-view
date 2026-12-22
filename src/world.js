@@ -96,6 +96,7 @@ import { cityTemplesPrepare } from './city_temples.js';
 import { oldServiceGrade } from './old_service.js';
 import { oldDistrict, oldOpenPlan } from './old_district.js';
 import { prepareOldStreets, prepareCityStreets, gardenColours } from './old_yards.js';
+import { fitBanks, oldBankAt } from './old_banks.js';
 import { oldAprons, onOldApron } from './old_aprons.js';
 import { oldInnerGrade, keepOldInnerTree } from './old_inner_sport.js';
 import { oldInnerTrees } from './old_inner.js';
@@ -173,6 +174,7 @@ import { keepParkingTree } from './newtown_parking.js';
 import { southYardTrees, keepSouthYardTree } from './newtown_southyards.js';
 import { busClearance } from './bus_sites.js';
 import avenue from './mechanical.json';
+import townWalk from './old_approaches.json';
 import { streetInset, mechanicalCrossings, crossingEnds, terraceGrades } from './mechanical_ground.js';
 import { oldPlanting, oldGardenAccess } from './old_courtyards.js';
 import { newtownFoliage } from './newtown_foliage.js';
@@ -361,9 +363,11 @@ function findPavement(tiles) {
 
 function crossingPaving(records, masks) {
   const result = [];
-  const walks=crossingPavingMasks([],[...southWalkMasks(),...oldRailWalkMasks,...oldSlopeWalkMasks]);
+  const walks=crossingPavingMasks([],[...southWalkMasks(),...oldRailWalkMasks,...oldSlopeWalkMasks,...townWalk.masks]);
+  const oldTiles=crossingPavingMasks([],townWalk.masks);
   for (const { tile, flat, bounds } of records) {
-    const replaceWalk=(tile[0]==='walk'||tile[0]==='curb')&&walks.in(bounds).size;
+    const edge=tile[0]==='pavers'?oldTiles:walks;
+    const replaceWalk=(tile[0]==='walk'||tile[0]==='curb'||tile[0]==='pavers')&&edge.in(bounds).size;
     if (!replaceWalk&&!masks.in(bounds).size) {
       result.push(tile);
       continue;
@@ -373,7 +377,7 @@ function crossingPaving(records, masks) {
     for (let i = 0; i < flat.length; i += 6) {
       const triangle = [[flat[i], flat[i + 1]], [flat[i + 2], flat[i + 3]], [flat[i + 4], flat[i + 5]]];
       const near = masks.in(extent(triangle));
-      if(replaceWalk)for(const ring of walks.in(extent(triangle)))near.add(ring);
+      if(replaceWalk)for(const ring of edge.in(extent(triangle)))near.add(ring);
       if (!near.size) {
         rest.push(...triangle.flat());
         continue;
@@ -453,6 +457,20 @@ function crossingTerrain(terrain, ground, sections) {
         cells.set(key(i, j), patch);
       }
     }
+  }
+  // Apply the courtyard cuts to the finished street surface. Geometry,
+  // collision, parked vehicles and the desktop export share this same grid.
+  for(let n=patches.length-1;n>=0;n--){
+    const original=patches[n],pieces=fitBanks(original,gridHeight,decode);
+    if(!pieces)continue;
+    for(const item of pieces){
+      const [a,b,c,d]=item.cells;
+      for(let j=b;j<d;j++)for(let i=a;i<c;i++){
+        const id=key(i,j);
+        if(!cells.has(id)||cells.get(id)===original)cells.set(id,item);
+      }
+    }
+    patches.splice(n,1,...pieces);
   }
   return { ...ground, patches, heightAt(x, z) {
     const i = Math.floor((x - x0) / step), j = Math.floor((z - z0) / step);
@@ -1938,7 +1956,11 @@ export function prepareCity(data,{survey=true,corner,edges}={}) {
   const fenceKeys=new Set(avenue.fences.map(row=>row.join(',')));
   const lightKeys=new Set(avenue.lights.map(([x,z])=>x+','+z));
   data.fences=oldGardenAccess(data.fences).filter(row=>!fenceKeys.has(row[3].join(',')));
-  data.streetLamps=data.streetLamps.filter(([x,z])=>!lightKeys.has(x+','+z));
+  const moved=new Map(townWalk.lights.map(([x,z,u,v])=>[x+','+z,[u,v]]));
+  data.streetLamps=data.streetLamps.filter(([x,z])=>!lightKeys.has(x+','+z)).map(row=>{
+    const p=moved.get(row[0]+','+row[1]);
+    return p?[...p,...row.slice(2)]:row;
+  });
   oldPlanting(cells,putTree);
   busClearance(cells);
   clearMastFeet(cells);
@@ -2181,7 +2203,7 @@ export async function createWorld(canvas, data, progress) {
   const garden=makePlot19(scene,ground.heightAt,gardenTrees);
   // Street vegetation, lamp posts, fences and handrails must stand on
   // the same local cut/fill as the visible walks and entrances.
-  const districtGround={heightAt:(x,z)=>x>7850 && z<0 || newtownAt(x,z) || onApproach(x,z) || onOldApron(x,z) || x > -107 && x < 123 && z > -1493 && z < -1328 || x>320&&x<1020&&z>2160&&z<3310 || x>78&&x<188&&z>2794&&z<2940 || x>1818&&x<2114&&z>98&&z<351 || x>575&&x<1007&&z>330&&z<683 ?
+  const districtGround={heightAt:(x,z)=>x>7850 && z<0 || newtownAt(x,z) || onApproach(x,z) || onOldApron(x,z) || oldBankAt(x,z) || x > -107 && x < 123 && z > -1493 && z < -1328 || x>320&&x<1020&&z>2160&&z<3310 || x>78&&x<188&&z>2794&&z<2940 || x>1818&&x<2114&&z>98&&z<351 || x>575&&x<1007&&z>330&&z<683 ?
     crossings.terrain.heightAt(x,z):ground.heightAt(x,z)};
   const updateMobile=mobileMesh(districtGround,scene,Triangles,collision);
   const updateLamps = streetLamps(lamps, districtGround, scene);

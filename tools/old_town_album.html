@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Чусовой · По Старому городу</title>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#faf8ee;--ink:#153d36;--quiet:#516862;--dark:#103832;
+  --gold:#fbc47a;--line:#d5dcd0;--nav:clamp(260px,23vw,365px);
+  --margin:clamp(18px,2.7vw,50px)
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-underline-offset:.2em}
+button,a{touch-action:manipulation}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cd7b31;outline-offset:3px}
+button:disabled{cursor:default;opacity:.38}
+button svg,a svg{width:21px;height:21px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header,header>div,.toolbar,.actions,.pill,.refs,footer,.where,.change,.left,.logo,.sequence,.selector{display:flex;align-items:center;gap:10px}
+header{background:var(--dark);padding:12px clamp(15px,2.2vw,44px);min-height:70px;justify-content:space-between;color:var(--paper)}
+.logo{font-size:24px;font-weight:710;letter-spacing:-.72px;gap:12px;white-space:nowrap}
+.logo svg{width:40px;height:40px;color:var(--gold)}
+.place{border-left:1px solid #57766b;padding-left:17px;margin-left:8px;font-size:15px;color:#e6eade}
+.pill{font-weight:650;line-height:1.1;padding:11px 15px;border-radius:10px;font-size:14px;background:var(--ink);color:var(--paper);text-decoration:none;justify-content:center}
+header .pill{background:var(--gold);color:var(--dark)}
+header .pill:hover{background:#ffd598}
+.quiet{color:#efeee5;font-size:14px;font-weight:520;padding:9px;margin-right:5px}
+.quiet:hover,a:hover{text-decoration:underline}
+main{display:grid;height:calc(100dvh - 70px);grid-template-columns:var(--nav) minmax(0,1fr)}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#f0f0e5}
+.searchBox{padding:19px 17px 8px}
+.searchBox label{display:flex;gap:9px;align-items:center;border-radius:10px;background:var(--paper);border:1px solid #cdd5c8;padding:10px 12px}
+.searchBox svg{width:18px;flex-shrink:0}
+#query{width:100%;min-width:0;outline:none;border:none;background:transparent;font-size:15px;color:var(--dark);padding:0}
+.searchBox label:focus-within{outline:2px solid #62867c}
+#places{padding:2px 11px 20px 13px;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#9caea2 transparent;overscroll-behavior:contain}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1.45px;font-weight:700;color:var(--quiet);margin:20px 7px 7px}
+h2:first-child{margin-top:10px}
+.stop{display:flex;width:100%;align-items:center;gap:11px;text-align:left;font-size:14px;line-height:1.23;font-weight:600;border-radius:9px;padding:8px;margin:2px 0}
+.stop img{display:block;background:#bdccc1;width:65px;aspect-ratio:1.61;object-fit:cover;border-radius:5px;flex-shrink:0}
+.stop:hover{background:#e0e6dafc}
+.stop[aria-current]{background:var(--ink);color:var(--paper)}
+#noResults{margin:12px 10px}
+article{min-width:0;overflow:auto;padding:clamp(15px,2.2vh,32px) var(--margin) 20px}
+.content{max-width:min(1680px,max(640px,calc((100dvh - 332px)*1.852)));margin:auto}
+.toolbar{justify-content:space-between;margin-bottom:clamp(12px,1.8vh,24px)}
+.where{font-size:13px;line-height:1.2;color:var(--quiet);gap:9px;font-weight:560}
+.where i{width:5px;height:5px;border-radius:50%;background:#c18547}
+h1{font:500 clamp(25px,2.35vw,42px)/1.17 Georgia,serif;letter-spacing:-.025em;margin:5px 0 0}
+.actions{gap:8px;flex-shrink:0}
+.sequence{font-size:15px;font-variant-numeric:tabular-nums;color:var(--quiet);margin-right:6px;gap:6px}
+.sequence b{font-weight:650;color:var(--dark)}
+.square{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;border:1px solid #b9c9bd}
+.square:hover:not(:disabled){background:#e0e9db}
+.view{position:relative;isolation:isolate}
+.comparison{
+  --split:42%;position:relative;margin:auto;aspect-ratio:1500/810;overflow:hidden;
+  width:100%;border-radius:15px;
+  background:linear-gradient(180deg,#c8dce1 10%,#b1c5b9 55%,#829675 90%);
+  box-shadow:0 2px 5px #163b3118;user-select:none
+}
+.comparison>img,.comparison input{position:absolute;inset:0;width:100%;height:100%;display:block}
+.comparison>img{object-fit:cover;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.comparison input{opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y;z-index:3}
+.comparison:has(:focus-visible){outline:4px solid #cd7b31;outline-offset:3px}
+.divider{
+  position:absolute;top:0;bottom:0;left:var(--split);width:3px;transform:translateX(-50%);
+  background:#fffdf2;box-shadow:0 1px 6px #1c312e59;display:flex;align-items:center;justify-content:center
+}
+.divider svg{background:var(--paper);padding:8px;border-radius:50%;height:45px;width:45px;box-shadow:0 2px 10px #122d2844;flex:none}
+.stamp{position:absolute;top:16px;left:16px;font-weight:640;font-size:14px;color:white;background:#102c28ce;padding:5px 13px;border-radius:6px}
+#was{background:#363a38c9}
+#now{left:auto;right:16px}
+footer{justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin-top:15px}
+.selector{gap:2px;background:#e9ede1;padding:4px;border-radius:11px}
+.selector button{font-size:14px;font-weight:600;padding:8px 15px;border-radius:8px}
+.selector button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.selector button:hover:not([aria-pressed="true"]){background:#f9f9ef}
+.refs{font-size:14px;color:#295b50;gap:8px 22px;flex-wrap:wrap}
+.refs a{display:inline-flex;align-items:center;gap:5px;text-decoration:none;white-space:nowrap}
+.refs a:hover{text-decoration:underline}
+.refs svg{width:17px}
+#caption{font-size:clamp(15px,1.13vw,19px);line-height:1.48;color:#2a4741;max-width:85ch;margin:16px 0 7px}
+#hint{font-size:13px;color:var(--quiet);margin:4px 0}
+dialog{color:var(--ink);background:var(--paper);border:none;max-width:min(92vw,560px);padding:26px 30px;border-radius:16px}
+dialog::backdrop{background:#102820a6;backdrop-filter:blur(3px)}
+dialog h2{font:normal 29px Georgia,serif;margin:6px 28px 18px 0;text-transform:none;letter-spacing:-.02em;color:var(--ink)}
+dialog p{margin:14px 0}
+dialog .close{float:right}
+dl{font-size:13px;border-top:1px solid var(--line);padding-top:12px;color:var(--quiet);margin-bottom:4px}
+dt,dd{display:inline;margin:0}
+#openList,#shutList{display:none}
+
+@media(min-width:881px) and (max-height:790px){
+  header{min-height:58px;padding-top:8px;padding-bottom:8px}
+  main{height:calc(100dvh - 58px)}
+  .content{max-width:max(620px,calc((100dvh - 246px)*1.852))}
+  article{padding-top:12px;padding-bottom:10px}
+  h1{font-size:clamp(24px,2.2vw,32px);margin-top:3px}
+  footer,#caption{margin-top:10px}
+  #hint{display:none}
+  .toolbar{margin-bottom:10px}
+}
+@media(max-width:1100px){
+  :root{--nav:250px;--margin:18px}
+  .stop{font-size:13px}
+  .stop img{width:57px}
+  .sequence{margin-right:0}
+  .refs,.selector button{font-size:13px}
+}
+@media(max-width:880px){
+  body{min-height:100dvh}
+  header{min-height:62px;gap:4px;padding:10px 15px}
+  .place{display:none}
+  main{display:block;height:auto}
+  .content{max-width:none}
+  aside{display:none;position:fixed;inset:0 auto 0 0;width:min(92vw,340px);z-index:10;box-shadow:0 0 0 100vw #112b2699}
+  body.open aside{display:flex}
+  #openList,#shutList{display:flex;align-items:center;gap:6px}
+  #openList{font-size:14px;font-weight:650}
+  #shutList{padding:20px 20px 0;justify-content:space-between}
+  #shutList svg{margin-left:auto}
+  .stop img{width:75px}
+  .stop{font-size:15px}
+  .comparison{width:100%;border-radius:12px}
+  #caption{margin-top:12px}
+  .where{font-size:13px}
+  .toolbar{gap:10px}
+  article{overflow:visible}
+  footer{margin-top:14px}
+}
+@media(max-width:630px){
+  .logo{font-size:18px;gap:7px}
+  .logo svg{width:28px;height:34px}
+  .quiet{font-size:0;display:grid;place-items:center;border:1px solid #ffffff7a;border-radius:50%;width:32px;height:32px;padding:0;margin:0}
+  .quiet::before{content:"?";font-size:19px;font-weight:600}
+  header .pill{padding:9px 12px;font-size:13px;white-space:nowrap;gap:6px}
+  header .pill svg{width:15px;height:16px}
+  .toolbar{flex-wrap:wrap;align-items:flex-start;gap:5px}
+  .left{display:contents}.toolbar>div:first-of-type{display:contents}
+  .where{order:0;font-size:12px}
+  .actions{order:1}
+  .sequence{font-size:13px}
+  h1{width:100%;order:2;font-size:26px;line-height:1.1;margin:7px 0 3px}
+  .square{width:32px;height:32px}
+  footer{justify-content:center}
+  #caption{font-size:16px;margin-top:18px}
+  .selector{flex:1}
+  .selector button{flex:1;font-size:14px}
+  .refs{justify-content:center;gap:7px 15px}
+  .stamp{font-size:11px;left:9px;top:8px;padding:4px 8px}
+  #now{right:9px}
+  .divider svg{width:34px;height:34px}
+  .comparison{border-radius:8px}
+  #hint{display:none}
+  dialog{padding:19px}
+}
+@media(max-width:450px){
+  header{padding-inline:12px}
+  #openList{font-size:0;gap:0;width:32px;height:32px;justify-content:center}
+  header>div{gap:7px}
+}
+@media(max-width:350px){
+  .logo svg{display:none}
+  .selector button{padding-inline:7px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7.5 6H18v10.5"/></symbol>
+  <symbol id="nextIcon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="listIcon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/></symbol>
+  <symbol id="xIcon" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+ </defs>
+</svg>
+<header>
+ <div>
+  <span class="logo"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+   <rect x="1" y="1" width="42" height="42" rx="12" stroke="#7f9c89"/>
+   <path d="M9 16Q19 10 35 12M10 20Q21 19 34 24M11 31Q24 26 33 29" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+  </svg>Чусовой</span>
+  <span class="place">Старый город</span>
+ </div>
+ <div>
+  <button type="button" id="openList" aria-label="Места" aria-controls="directory"><svg aria-hidden="true"><use href="#listIcon"/></svg>Места</button>
+  <button class="quiet" id="method" aria-label="Как сверяли карту">Как сверяли</button>
+  <a id="map" class="pill" href="Чусовой.html" title="Перейти к этому месту на карте">Открыть в 3D <svg aria-hidden="true"><use href="#out"/></svg></a>
+ </div>
+</header>
+<main>
+ <aside id="directory">
+  <button id="shutList">Места Старого города<svg aria-hidden="true"><use href="#xIcon"/></svg></button>
+  <div class="searchBox"><label>
+   <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="6.75"/><path d="m14 14 6.4 6.4"/></svg>
+   <input id="query" type="search" autocomplete="off" placeholder="Улица, дом, место" aria-label="Найти место">
+  </label></div>
+  <nav id="places" aria-label="Точки обзора"></nav>
+  <p id="noResults" role="status" hidden>Совпадений нет. Попробуйте ввести название улицы.</p>
+ </aside>
+ <article>
+  <div class="content">
+   <div class="toolbar">
+    <div><div class="where"><span id="chapter"></span><i></i><span>До и после</span></div>
+     <h1 id="title" aria-live="polite"></h1></div>
+    <div class="actions">
+     <div class="sequence"><b id="index"></b> / <span id="total"></span></div>
+     <button id="prev" aria-label="Предыдущее место" class="square"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#nextIcon"/></svg></button>
+     <button id="next" aria-label="Следующее место" class="square"><svg aria-hidden="true"><use href="#nextIcon"/></svg></button>
+    </div>
+   </div>
+   <div class="view">
+    <div id="frame" class="comparison">
+     <img id="after" alt="Новая версия карты" draggable="false">
+     <img id="before" alt="Прежняя версия карты" draggable="false">
+     <input type="range" min="0" max="100" step="1" value="42" id="scrub" aria-label="Положение границы между прежним и новым видом">
+     <span id="was" class="stamp">Было</span>
+     <span id="now" class="stamp">Стало</span>
+     <span id="bar" class="divider"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span>
+    </div>
+   </div>
+   <footer>
+    <div class="selector" role="group" aria-label="Сравнение версий">
+     <button id="showBefore" aria-pressed="false">Было</button>
+     <button id="both" aria-pressed="true">Сравнить</button>
+     <button id="showAfter" aria-pressed="false">Стало</button>
+    </div>
+    <div class="refs">
+     <a target="_blank" rel="noopener noreferrer" id="source"><span id="sourceName"></span><svg aria-hidden="true"><use href="#out"/></svg></a>
+     <a target="_blank" rel="noopener noreferrer" id="sky">Снимок сверху<svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+   </footer>
+   <p id="caption"></p>
+   <p id="hint">Потяните разделитель, чтобы сравнить версии. Клавиши ← и → меняют место.</p>
+  </div>
+ </article>
+</main>
+
+<dialog id="info" aria-labelledby="about">
+ <form method="dialog"><button class="square close" aria-label="Закрыть"><svg aria-hidden="true"><use href="#xIcon"/></svg></button></form>
+ <h2 id="about">Как сверяли Старый город</h2>
+ <p>Слева прежняя сборка, справа обновлённая. В обоих кадрах камера стоит в одной точке, на одинаковой высоте над местным рельефом.</p>
+ <p>Фасады, проезды и перекрёстки привязаны к улицам по спутниковым снимкам и панорамам. Ссылки под кадром ведут к ближайшему обзору с улицы и к виду сверху. Дата съёмки на сервисе может меняться.</p>
+ <p>Тротуар от Ленина до АЗС показан по <a href="https://zakupki.kontur.ru/IS81240300" target="_blank" rel="noopener noreferrer">заданию на проектирование</a>. Его трасса в модели приблизительная. Расположение дворовых машин, клумб и скамеек восстановлено по доступному месту.</p>
+ <p>Кнопка «Открыть в 3D» ведёт в браузерную карту. В приложении «Чусовой» нажмите <b>M</b>, выберите «Старый город пешком» и найдите название кадра.</p>
+ <dl><dt>Данные карты</dt><dd> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · Copernicus DEM · ESA WorldCover</dd></dl>
+</dialog>
+<script>
+'use strict';
+const slides=/*SLIDES*/;
+const $=id=>document.getElementById(id);
+const clean=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+const list=$('places'),query=$('query'),drawer=$('directory'),frame=$('frame');
+const mobile=matchMedia('(max-width:880px)');
+const pad=i=>String(i).padStart(2,'0');
+let current=-1,open=false,visible=slides.map((_,i)=>i);
+function showList(value){
+  open=value&&mobile.matches;
+  document.body.classList.toggle('open',open);
+  $('openList').setAttribute('aria-expanded',String(open));
+  document.querySelector('article').inert=open;
+  if(open){query.focus({preventScroll:true});reveal();}
+}
+function reveal(){
+  const b=list.querySelector('[aria-current]');
+  if(!b)return;
+  const r=b.getBoundingClientRect(),lim=list.getBoundingClientRect();
+  if(r.top<lim.top+6||r.bottom>lim.bottom-6)list.scrollTop+=r.top-lim.top-lim.height*.3;
+}
+function filter(){
+  const keys=clean(query.value).split(' ').filter(v=>v&&v!=='ул'&&v!=='дом');
+  visible=[];
+  const items=document.createDocumentFragment();
+  let chapter;
+  slides.forEach((s,i)=>{
+    if(keys.some(k=>!s.key.includes(k)))return;
+    visible.push(i);
+    if(chapter!==s.group){
+      const label=document.createElement('h2');
+      chapter=label.textContent=s.group;
+      items.append(label);
+    }
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='stop';btn.dataset.index=i;
+    const photo=document.createElement('img');
+    photo.loading='lazy';photo.decoding='async';photo.alt='';photo.src=s.after;
+    btn.append(photo,document.createTextNode(s.title));
+    if(i===current)btn.setAttribute('aria-current','location');
+    btn.onclick=()=>choose(i);
+    items.append(btn);
+  });
+  list.replaceChildren(items);
+  $('noResults').hidden=visible.length>0;
+  list.scrollTop=0;
+}
+function choose(index){
+  if(index<0||index>=slides.length)return;
+  if(index!==current)location.hash=slides[index].tag;
+  if(open){showList(false);$('openList').focus({preventScroll:true});}
+}
+function step(dir){
+  const numbers=visible.includes(current)&&visible.length>1?visible:slides.map((_,i)=>i);
+  choose(numbers[(numbers.indexOf(current)+dir+numbers.length)%numbers.length]);
+}
+function display(){
+  const index=Math.max(0,slides.findIndex(s=>s.tag===location.hash.slice(1)));
+  current=index;
+  const s=slides[current];
+  document.title=s.title+' · Чусовой';
+  $('index').textContent=pad(current+1);
+  $('chapter').textContent=s.group;
+  $('title').textContent=s.title;
+  $('caption').textContent=s.caption;
+  $('map').href=s.view;
+  $('sourceName').textContent='Панорама · '+s.provider;
+  $('sky').href=s.satellite;
+  $('source').href=s.panorama;
+  for(const key of ['before','after']){
+    const img=$(key);
+    img.src=s[key];img.alt=s.title+(key==='before'?' до обновления':' после обновления');
+  }
+  if(!visible.includes(index)){query.value='';filter();}
+  for(const button of list.querySelectorAll('button')){
+    if(+button.dataset.index===current)button.setAttribute('aria-current','location');
+    else button.removeAttribute('aria-current');
+  }
+  reveal();
+}
+function compare(v){
+  $('scrub').value=v;
+  frame.style.setProperty('--split',v+'%');
+  $('was').hidden=v<21;
+  $('now').hidden=v>79;
+  $('bar').hidden=v===100||v===0;
+  $('showAfter').setAttribute('aria-pressed',String(v===0));
+  $('showBefore').setAttribute('aria-pressed',String(v===100));
+  $('both').setAttribute('aria-pressed',String(v>0&&v<100));
+  $('scrub').setAttribute('aria-valuetext','Было '+v+'%, стало '+(100-v)+'%');
+}
+for(const s of slides)s.key=clean([s.title,s.group,s.caption].join(' '));
+$('total').textContent=pad(slides.length);
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('scrub').oninput=e=>compare(+e.target.value);
+$('showAfter').onclick=()=>compare(0);
+$('showBefore').onclick=()=>compare(100);
+$('both').onclick=()=>compare(50);
+$('method').onclick=()=>$('info').showModal();
+$('openList').onclick=()=>showList(true);
+$('shutList').onclick=()=>showList(false);
+document.addEventListener('pointerdown',e=>{if(open&&!drawer.contains(e.target))showList(false);});
+mobile.addEventListener('change',()=>showList(false));
+query.oninput=filter;
+document.addEventListener('keydown',e=>{
+  if($('info').open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='Escape'&&open){showList(false);return;}
+  if(e.target===query){
+    if(e.key==='Enter'&&visible.length)choose(visible[0]);
+    return;
+  }
+  if(e.target===$('scrub'))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();
+    step(e.key==='ArrowRight'?1:-1);
+  }
+});
+window.addEventListener('hashchange',display);
+filter();display();compare(42);
+</script>
+</body>
+</html>

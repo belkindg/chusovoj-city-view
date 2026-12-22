@@ -230,7 +230,7 @@ struct Guide{
     for(int i=0;i<int(places.size());i++){
       auto& p=places[i];bool byTitle=true,found=true;
       // Категории указателя отмечены в поисковом поле каждого места.
-      if(q==L"леса и скалы"&&p.search.find(q)==wstring::npos)continue;
+      if((q==L"леса и скалы"||q==L"старый город пешком")&&p.search.find(q)==wstring::npos)continue;
       if((q==L"расцвет"||q==L"расцвет поселков")&&!(p.mask&historicEast))continue;
       if((q==L"школы"||q==L"детсады"||q==L"поселки")&&p.search.find(q+L" чусового")==wstring::npos)continue;
       for(const auto& word:parts) {
@@ -243,6 +243,9 @@ struct Guide{
       if(!q.empty()&&p.simple==q&&(p.mask&historicEast))score++;
       if((q==L"100"&&p.simple.starts_with(L"сосновая 100"))||
          (q==L"архиповка"&&p.simple.starts_with(L"архиповка скалы")))score=105;
+      if((q==L"дкж"&&p.simple==L"перекресток у дкж")||
+         ((q==L"механическая"||q==L"механическая ленина"||q==L"ленина механическая")&&p.simple==L"ленина и механическая")||
+         (q==L"дворы старого города"&&p.simple==L"двор у октябрьской 6"))score=110;
       matches.emplace_back(-score,i);
     }
     if(!parts.empty())std::sort(matches.begin(),matches.end());

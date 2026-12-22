@@ -281,19 +281,19 @@ function frunzeGarden(c,f,st) {
     for(let j=0;j<730;j++){
       const u=rand()*18.8-4.51,d=4.88+rand()*6.86;
       const lateral=(u-topU)*run-(d-topD)*incline;
-      if(Math.abs(lateral)<.918)continue;
+      if(Math.abs(lateral)<.918||d>9.47-.091*u)continue;
       weeds(b,c,f,u,d,.111+rand()*.43,rand);
     }
     for(let j=0;j<193;j++){
       const u=rand()*17.926-4.307,d=5.05+rand()*4.947;
       const a=(u-topU)*run-(d-topD)*incline;
-      if(Math.abs(a)<1.26)continue;
+      if(Math.abs(a)<1.26||d>9.18-.097*u)continue;
       const w=Math.min(Math.abs(a)-.83,.391+rand()*.452);
       const h=(1.024+rand()*.503)*w;
       tuft(b,alongGround(c,f,u,d,-.162),h,w,shades[j%7],rand);
     }
     for(const [u,d,h,r] of [[-2.659,5.88,2.097,1.089],[-2.091,7.56,1.743,1.083],
-      [-1.157,8.61,1.447,.977],[12.19,4.38,3.869,2.048],[11.19,6.782,2.832,1.532],[9.386,6.5,1.52,1.421]]){
+      [-1.157,8.32,1.447,.94],[12.19,4.38,3.869,2.048],[11.19,6.782,2.832,1.532],[9.386,6.5,1.52,1.421]]){
       for(let i=0;i<5;i++){
         const a=u+.43*Math.cos(i*4),v=d+.416*Math.sin(i*4);
         const root=alongGround(c,f,a,v,-.157);
