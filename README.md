@@ -22,11 +22,11 @@
 
 <table>
   <tr>
-    <td width="20%" align="center" valign="top"><h3>8 894</h3>здания</td>
-    <td width="20%" align="center" valign="top"><h3>4 793</h3>места и адреса</td>
-    <td width="20%" align="center" valign="top"><h3>7,1 млн</h3>деревьев</td>
-    <td width="20%" align="center" valign="top"><h3>13</h3>линий автобуса</td>
-    <td width="20%" align="center" valign="top"><h3>20 км</h3>дальность обзора</td>
+    <td width="200" align="center" valign="top"><h3>8 894</h3>здания</td>
+    <td width="200" align="center" valign="top"><h3>4 793</h3>места и адреса</td>
+    <td width="200" align="center" valign="top"><h3>7,1 млн</h3>деревьев</td>
+    <td width="200" align="center" valign="top"><h3>13</h3>линий автобуса</td>
+    <td width="200" align="center" valign="top"><h3>20 км</h3>дальность обзора</td>
   </tr>
 </table>
 
