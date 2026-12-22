@@ -80,13 +80,6 @@ npm run build    # собрать Чусовой.html
 
 Программа для Windows собирается из этой же карты: [как собрать](desktop/README.md#сборка).
 
-```mermaid
-flowchart LR
-  A["OpenStreetMap, рельеф,<br>снимки, панорамы"] -->|tools| B[Данные города] --> C["src<br>Three.js"]
-  C -->|npm run build| D[Чусовой.html]
-  C -->|desktop| E["Чусовой.exe<br>и установщик"]
-```
-
 | Папка | Что в ней |
 | --- | --- |
 | [`src`](src) | карта: здания, улицы, завод, леса, интерфейс |
