@@ -30,6 +30,8 @@ function relief(mode) {
     data.set([p,p,p,255],4*(y*n+x));
   }
   const map=new THREE.DataTexture(data,n,n);
+  // Keep the same cladding, corrugations and slate in the native texture pack.
+  map.userData.masonry='timber-'+mode;
   map.wrapS=map.wrapT=THREE.RepeatWrapping;
   map.generateMipmaps=true;
   map.magFilter=THREE.LinearFilter;

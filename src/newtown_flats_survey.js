@@ -50,7 +50,6 @@ const archive={
   231495839:{lower:'#c2b8a2',wall:redBrick,pipe:true},
   231495855:{lower:'#c4b394',pipe:true},
   231553803:{wall:'#b6755d'},
-  231553841:{wall:'#b5aa87'},
   231553851:{wall:gray},
   231553820:{wall:'#8e8a85',oldFrames:true},
   231553829:{wall:'#a49388'},

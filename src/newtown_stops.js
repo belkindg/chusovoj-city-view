@@ -7,13 +7,17 @@ import {streetBoards} from './newtown_stops_boards.js';
 import {crossings} from './newtown_stops_road.js';
 import {stop,glazing,platformBounds} from './newtown_stops_shelters.js';
 import {streetWires} from './newtown_stops_lines.js';
-import {komBank,stopWalks} from './newtown_stops_walks.js';
+import {shopForecourt} from './komm_shops.js';
+import {birchAlley} from './komm_alley.js';
+import {mallGrades} from './komm_boulevard.js';
+import {komBank,stopWalks,alleyApproach} from './newtown_stops_walks.js';
 
 export const stopReplacements=new Set(['403184917','402354453']);
 
 // Stops: id, road centre x/z, heading from east, road half-width, shelter
 // offset, model, lettering, length, bay depth, start and end along the road.
 // Crossings: x, z, heading, carriageway width, walking width, optional form.
+const alleyCrossing=[-572.47,1834.22,-108.03];
 const aprons=layout.stops.map(([id,x,z,h,half,off,kind,,len,bay,l,r])=>{
   const {nx,nz}=roadFrame(x,z,h);
   return {x,z,nx,nz,half,off,len,bay,l,r,platform:platformBounds(id,off,kind,len,l,r)};
@@ -39,6 +43,7 @@ export function stopGrades(ground){
       }};
   });
   grades.push(komBank(layout.stops.find(([id])=>id===5)));
+  grades.push(komBank([null,...alleyCrossing],1.117),...mallGrades(ground));
   return grades;
 }
 
@@ -64,6 +69,9 @@ export function newtownStops(cellAt,lamps=[]){
     stop(c,f,entry,boards.sign,glass.pane);
     stopWalks(c,f,id,boards.sign);
   }
+  shopForecourt(cellAt(-412,2260));
+  birchAlley(cellAt);
+  alleyApproach(cellAt(...alleyCrossing),roadFrame(...alleyCrossing));
   crossings(cellAt,layout.crossings,boards.sign);
   streetWires(cellAt,lamps,layout.lines);
   boards.finish();

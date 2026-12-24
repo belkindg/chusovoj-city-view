@@ -22,10 +22,10 @@ export function faceTile(batch,frame,a,b,y,t,d,[x,z,w,h],color=white,flip=false,
   batch.quad(p(a,y,d),p(b,y,d),p(b,t,d),p(a,t,d),color,[[r,low],[l,low],[l,high],[r,high]]);
 }
 
-export function newtownPane(batch,frame,a,b,y,t,d,seed,kind='room'){
+export function newtownPane(batch,frame,a,b,y,t,d,seed,kind='room',tint){
   const [start,count]=kinds[kind];
   const key=Math.imul((seed|0)^0xf359,0x45d9f3b)>>>0;
-  faceTile(batch,frame,a,b,y,t,d,glassSlot(start+(key>>>8)%count),highlights[(key>>>3)&7],!!(key&1));
+  faceTile(batch,frame,a,b,y,t,d,glassSlot(start+(key>>>8)%count),tint??highlights[(key>>>3)&7],!!(key&1));
 }
 
 let shared;

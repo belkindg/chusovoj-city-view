@@ -6,11 +6,20 @@ struct Understory {
   u32 offset[8]{},first[8]{};
   int lastX=-999999,lastZ=-999999;
   vector<Tree> rows[7];
+  vector<int> pathCells;
   static constexpr int radius=82, side=2*radius+1;
   void populate(int X,int Z,const Terrain& ground,const ForestSurvey& forest){
     for(auto& row:rows)row.clear();
     lastX=X;lastZ=Z;
     int x0=X*7,z0=Z*7;
+    if(pathCells.empty()){
+      Embedded f(685);
+      f.read(pathCells,100000);
+      ensure(!f.remaining,"Understory paths");
+    }
+    // As in forest_detail.js, the key addresses a seed, not a 6 m survey cell.
+    // Seeds are traversed in order, so advance one cursor per visible patch.
+    auto path=std::lower_bound(pathCells.begin(),pathCells.end(),(z0-radius)*16384+x0-radius);
     for(int j=z0-radius;j<=z0+radius;j++)for(int i=x0-radius;i<=x0+radius;i++){
       int d=(j-z0)*(j-z0)+(i-x0)*(i-x0);
       if(d>radius*radius)continue;
@@ -42,6 +51,9 @@ struct Understory {
         type=u<.14f?6:u<.17f?1:u<.20f?2:u<.232f?3:-1;
       }
       if(type<0||(type==6&&d>33*33))continue;
+      int key=j*16384+i;
+      while(path!=pathCells.end()&&*path<key)++path;
+      if(path!=pathCells.end()&&*path==key)continue;
       float v=.70f+.44f*rng();
       float y=ground.at(at.x,at.z);
       if(type==1){

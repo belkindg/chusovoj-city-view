@@ -14,5 +14,6 @@ import * as colony from './ne_colony.js';
 import * as corner from './nw_scene.js';
 import * as woods from './forest_scene.js';
 import * as ridge from './ridge.js';
-export const areas={homes, center, pit, rail, roads, pol, central, vse, station, mine, cement, power, colony, corner, woods, ridge};
+import * as ant from './west_ant.js';
+export const areas={homes, center, pit, rail, roads, pol, central, vse, station, mine, cement, power, colony, corner, woods, ridge, ant};
 

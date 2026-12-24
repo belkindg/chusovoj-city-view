@@ -24,7 +24,9 @@ const roofs = [
   {site:'Ленина, 50',x:-42.4,z:-1642.2,y:50.66,h:12.42,braces:1.8,angle:50,rows:2},
 ];
 
+import { westMasts, westRoofs, westCabinet } from './west_lines.js';
 const towers = [
+  ...westMasts,
   // Опоры с различимыми на панорамах или снимках сверху основаниями.
   {site:'Механическая',x:947.75,z:-88.9,h:27.7,angle:12,red:true,basket:true,pair:true,dishes:2},
   {site:'За мастерскими у парка',x:788.31,z:3314.82,h:25.4,angle:8,frame:true,base:.82,tip:.48,basket:true,pair:true,dishes:2},
@@ -292,13 +294,14 @@ const relay={site:'Телецентр',x:1691.4,z:-3612.7};
 export function mobileMesh(ground,scene,Triangles,collision) {
   const material=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
   const details=[];
-  for(const s of [...roofs,...towers,relay]){
+  for(const s of [...roofs,...towers,...westRoofs(ground),relay]){
     const {x,z,site}=s, at=ground.heightAt;
     const b=new Triangles(), d=new Triangles();
     const c={s,b,d,at,collision,x,z,y:s.y??at(x,z),a:(s.angle??0)*Math.PI/180};
     if(s===relay)broadcast(c);
     else{
       foot(c);
+      westCabinet(c);
       if(s.frame)truss(c);else pole(c);
       head(c);
     }

@@ -1,6 +1,7 @@
 // Six-metre forest survey. The PNG holds indexed observations, never satellite
 // pixels. The large RGBA view is created on demand only, outside the frame loop.
 import survey from './woodland_index.json';
+import localGround from './local_ground.json';
 import key from './woodland_key.json';
 import shots from './woodland_scenes.json';
 import blocks from './woodland_stands.json';
@@ -9,7 +10,12 @@ import notes from './woodland_notes.json';
 const palettes=[key.cover,key.closure,key.canopy,key.history];
 const packed=hex=>(0xff000000|parseInt(hex.slice(0,2),16)|(parseInt(hex.slice(2,4),16)<<8)|(parseInt(hex.slice(4,6),16)<<16))>>>0;
 const paint=palettes.map(list=>Uint32Array.from(list,packed));
-const {width,height,x:x0,z:z0,step}=survey;
+import western from './west_survey.json';
+import borderEdits from './west_border.json';
+import newPlots from './west_planting.json';
+import westScenes from './west_scenes.json';
+export const forestGrid={width:survey.width+western.width,height:western.height,x:western.x,z:western.z,step:survey.step};
+const {width,height,x:x0,z:z0,step}=forestGrid;
 const wood=[1,2,3,4,5,6,22,24,25,26];
 const timber=new Uint8Array(32),fixed=new Uint8Array(32);
 for(const k of wood)timber[k]=1;
@@ -25,28 +31,42 @@ function color(mode,r,g,b){
 }
 
 let load,rgba;
+async function copySheet(out,tile,left) {
+  const image=new Image();
+  image.src=tile.map;
+  await image.decode();
+  if(image.naturalWidth!==tile.width||image.naturalHeight!==tile.height)throw Error('Размер лесной съёмки');
+  const canvas=document.createElement('canvas');
+  canvas.width=tile.width;canvas.height=192;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  for(let j=0;j<tile.height;j+=canvas.height){
+    const h=Math.min(tile.height-j,canvas.height);
+    ctx.drawImage(image,0,j,tile.width,h,0,0,tile.width,h);
+    const raw=ctx.getImageData(0,0,tile.width,h).data;
+    for(let k=0;k<h;k++)out.set(raw.subarray(k*tile.width*4,(k+1)*tile.width*4),((j+k)*width+left)*4);
+  }
+  canvas.width=canvas.height=0;
+}
 export function loadSurvey(){
-  if(!load)load=new Promise((resolve,reject)=>{
-    const image=new Image();
-    image.onload=()=>{
-      try{
-        const canvas=document.createElement('canvas');
-        canvas.width=width;canvas.height=height;
-        const ctx=canvas.getContext('2d',{willReadFrequently:true});
-        ctx.drawImage(image,0,0);
-        rgba=ctx.getImageData(0,0,width,height).data;
-        canvas.width=canvas.height=0;
-        resolve(rgba);
-      }catch(e){reject(e)}
-    };
-    image.onerror=()=>reject(Error('Лесной слой не прочитан'));
-    image.src=survey.map;
-  });
+  if(!load)load=(async()=>{
+    const out=new Uint8Array(width*height*4);
+    await copySheet(out,western,0);
+    await copySheet(out,survey,western.width);
+    for(const [start,count,kind] of localGround.runs.concat(borderEdits.runs,newPlots.runs)){
+      for(let k=start;k<start+count;k++){
+        const i=4*(Math.floor(k/survey.width)*width+western.width+k%survey.width);
+        out[i]=kind;out[i+1]=out[i+2]=0;
+      }
+    }
+    rgba=out;
+    return rgba;
+  })();
   return load;
 }
 // The id raster retains holes and narrow boundaries that disappear at overview scale.
 let ids,loadingIds;
 function loadIds(){
+  const {width,height}=survey;
   if(!loadingIds)loadingIds=new Promise((resolve,reject)=>{
     const image=new Image();
     image.onload=()=>{
@@ -127,6 +147,7 @@ export function forestInspector($,big,view,mapData,redraw,travel,origin){
   const ha=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1});
   let selected=0,outline=null,priorView=null;
   function standId(){
+    const {width,height,x:x0}=survey;
     if(!point||!ids)return 0;
     const i=Math.round((point.x-x0)/step),j=Math.round((point.z-z0)/step);
     return i<0||j<0||i>=width||j>=height?0:ids[j*width+i];
@@ -137,6 +158,7 @@ export function forestInspector($,big,view,mapData,redraw,travel,origin){
     priorView=null;unit.setAttribute('aria-pressed','false');
   }
   function showStand(id,keepPoint=false){
+    const x0=survey.x;
     const s=blocks.stands[id-1],t=mapData();
     if(!s||!t||mode<0)return;
     if(!priorView)priorView={cx:view.cx,cz:view.cz,scale:view.scale};
@@ -145,7 +167,7 @@ export function forestInspector($,big,view,mapData,redraw,travel,origin){
     const [left,top,w,h]=s.box;
     view.cx=x0+step*(left+(w-1)/2);
     view.cz=z0+step*(top+(h-1)/2);
-    view.scale=Math.min(60,Math.max(1,Math.min((t.width-55)/(w*step),(t.height-135)/(h*step))/t.fit));
+    view.scale=Math.min(160,Math.max(1,Math.min((t.width-55)/(w*step),(t.height-135)/(h*step))/t.fit));
     outline=new Path2D();
     for(const ring of s.rings){
       outline.moveTo(x0+ring[0]*step,z0+ring[1]*step);
@@ -204,7 +226,12 @@ export function forestInspector($,big,view,mapData,redraw,travel,origin){
     image.dataId=photo;
     image.onload=()=>{if(scene===image)ready()};
     image.onerror=()=>{if(scene===image)stamp.textContent='Снимок не прочитан'};
-    scene=image;image.src=ref.image;
+    scene=image;
+    const west=image.west=new Image();
+    west.onload=()=>{if(scene===image)redraw()};
+    west.onerror=image.onerror;
+    west.src=westScenes[photo].image;
+    image.src=ref.image;
   }
   function slide(e){
     const r=big.getBoundingClientRect();setSplit((e.clientX-r.left)/r.width);redraw();
@@ -255,7 +282,9 @@ export function forestInspector($,big,view,mapData,redraw,travel,origin){
         ctx.clip();ctx.setTransform(transform);
       }
       ctx.imageSmoothingEnabled=true;ctx.globalAlpha=1;
-      ctx.drawImage(scene,x0-step/2,z0-step/2,width*step,height*step);
+      ctx.drawImage(scene,survey.x-step/2,z0-step/2,survey.width*step,survey.height*step);
+      if(scene.west.complete&&scene.west.naturalWidth)
+        ctx.drawImage(scene.west,x0-step/2,z0-step/2,western.width*step,western.height*step);
     }
     ctx.restore();
     if(outline){

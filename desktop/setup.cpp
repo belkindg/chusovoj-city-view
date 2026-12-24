@@ -33,9 +33,9 @@ static const wchar_t* EXE=L"Чусовой.exe";
 static const wchar_t* DATA=L"Чусовой — данные";
 static const wchar_t* REMOVER=L"Удалить.exe";
 static const wchar_t* KEY=L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Chusovoy";
-static const wchar_t* VERSION=L"1.0.0";
+static const wchar_t* VERSION=L"1.1.0";
 static const wchar_t* FILES[]={L"guide.bin",L"land.bin",L"hills.bin",L"town.bin",L"extras.bin",L"paths.bin",
-  L"forest.bin",L"raster.raw",L"textures.raw",L"addtex.raw",L"plan.raw",L"peak.raw",L"motion.raw",
+  L"forest.bin",L"raster.raw",L"textures.raw",L"addtex.raw",L"plan.raw",L"peak.raw",L"west.raw",L"motion.raw",
   L"interior.bin",L"verge.bin"};
 static const u32 BLOCK=32u<<20;
 static const u64 MAGIC=0x3150555445534843ull;
@@ -239,7 +239,7 @@ static DWORD WINAPI installer(void*){
   }
   ULARGE_INTEGER room{};
   if(!job.stop&&GetDiskFreeSpaceExW(job.dir.c_str(),&room,nullptr,nullptr)&&room.QuadPart<job.pack.total+(256u<<20))
-    explain(L"На диске мало места. Нужно около 7 ГБ.");
+    explain(L"На диске мало места. Для установки освободите 12 ГБ.");
   for(size_t i=0;i<items.size()&&!job.stop;i++){
     HANDLE f=CreateFileW((full(i)+L".part").c_str(),GENERIC_WRITE,0,nullptr,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
     job.out.push_back(f);LARGE_INTEGER n;n.QuadPart=items[i].size;
@@ -336,7 +336,7 @@ static int install(bool silent){
     if(job.dir.empty())job.dir=known(FOLDERID_UserProgramFiles)+L"\\"+APP;
     for(;;){
       int r=ask(L"Установить Чусовой?",L"Трёхмерная карта города для Windows.\n\nПапка: "+job.dir+L"\nМесто на диске: "+gigabytes(job.pack.total)+L" ГБ"
-        +L"\nВидеокарта: Direct3D 11, от 6 ГБ памяти",L"Установить",L"Другая папка…",nullptr);
+        +L"\nВидеокарта с Direct3D 11, рекомендуется 8 ГБ видеопамяти",L"Установить",L"Другая папка…",nullptr);
       if(r==100)break;if(r!=101)return 1;choose(job.dir);
     }
   }

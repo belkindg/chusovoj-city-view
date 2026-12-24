@@ -6,6 +6,7 @@ import { gradedRailGround } from './plant_site.js';
 import { addParkedVehicle, addVehicle, drawVehicle, groundedVehicleFrame, vehicleFrame } from './vehicles.js';
 import layout from './earthworks.json';
 import routes from './quarry_routes.json';
+import faces from './quarry_faces.json';
 
 export const earthworkBuildingIds = new Set(layout.replacedBuildings);
 
@@ -416,6 +417,59 @@ function limestoneFaces(batch, ground, route) {
   }
 }
 
+// Each digitised bench is broken into short sections. Anchor their edges
+// inside the terrain so a pinched or eroded face cannot float over a ramp.
+function outcrops(batch, ground, lines, stone) {
+  const beds = (stone ? ['#b6aa99','#c6bdaf','#a89d90','#d0bfa7','#b6a898','#cabfb0'] :
+    ['#9d8e7b','#ab9c89','#908372','#b2a189','#968877','#ab9980']).map(color);
+  let seed=9217;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  for(const line of lines){
+    let prev=null;
+    for(let i=0;i<line.length*2-1;++i){
+      const a=line[i>>1], b=line[(i+1)>>1], u=i%2?.29+.42*random():0;
+      const x=a[0]+(b[0]-a[0])*u, z=a[1]+(b[1]-a[1])*u;
+      if(!stone&&x<3430&&z<2735){prev=null;continue;}
+      const dx=ground(x+2.65,z)-ground(x-2.65,z),dz=ground(x,z+2.65)-ground(x,z-2.65);
+      const run=Math.hypot(dx,dz);
+      if(run<2.75){prev=null;continue;}
+      const nx=dx/run,nz=dz/run;
+      const strength=(i===0||i===line.length*2-2||!prev)?0:Math.pow(random(),.65);
+      const point=(dist,height)=>{
+        const X=x+nx*dist,Z=z+nz*dist;
+        return [X,ground(X,Z)+height*strength-.14,Z];
+      };
+      const section=[
+        point(-4.1,0),
+        point(-3.7+random()*1.55,.62+random()*.91),
+        point(-1.88+random()*1.38,1.17+random()*1.2),
+        point(-.26+random()*1.01,.61+random()*1.05),
+        point(1.01+random()*1.29,.82+random()*.87),
+        point(3.27,0)
+      ];
+      if(prev){
+        for(let j=1;j<section.length;++j){
+          const mid=(j+Math.floor(6*random()))%6;
+          batch.face(prev[j-1],section[j-1],prev[j],beds[mid]);
+          batch.face(prev[j],section[j-1],section[j],beds[(mid+1)%6]);
+        }
+        if(random()<.34){
+          const q=point(-4.4,.04),size=.27+random()*.75;
+          const p=[q[0],q[1]+size*.81,q[2]];
+          const ring=[];
+          for(let k=0;k<5;k++){
+            const angle=k*1.257,rad=size*(.6+random()*.8);
+            const X=q[0]+rad*Math.cos(angle),Z=q[2]+rad*Math.sin(angle);
+            ring.push([X,ground(X,Z)-.09,Z]);
+          }
+          for(let k=0;k<5;k++)batch.face(ring[k],ring[(k+1)%5],p,beds[k]);
+        }
+      }
+      prev=section;
+    }
+  }
+}
+
 function hopper(batch, p, width, depth, height, fill) {
   const rim = (w, d, y) => [[-w, -d], [w, -d], [w, d], [-w, d]]
     .map(([s, t]) => [p[0] + s / 2, p[1] + y, p[2] + t / 2]);
@@ -508,9 +562,27 @@ function shovel(batch, ground, at, heading) {
       beam(batch, p(s, q - 0.58, 1.29), p(s, q + 0.58, 1.29), 0.11, 0.17, steel);
     }
   }
+  beam(batch, p(-2.44, 0, 1.17), p(2.35, 0, 1.17), 3.7, .62, steel);
+  beam(batch, p(-2.12, 0, 1.48), p(1.87, 0, 1.48), 3.44, .36, rubber);
   beam(batch, p(-3, 0, 2.9), p(1.7, 0, 2.9), 4.5, 2.8, cream);
+  beam(batch, p(-3.04,0,1.91),p(1.73,0,1.91),4.57,.39,orange);
+  for(const side of [-1,1]){
+    const q = side*2.27;
+    for(let j=0;j<6;j++){
+      const h=2.57+j*.16;
+      beam(batch,p(-2.58,q,h),p(-.49,q,h),.083,.085,steel);
+    }
+    beam(batch,p(-2.9,q,4.31),p(1.58,q,4.31),.102,.138,steel);
+    beam(batch,p(-2.9,q,5.06),p(.07,q,5.06),.065,.071,steel);
+    for(const s of [-2.9,-1.42,.07])beam(batch,p(s,q,4.31),p(s,q,5.06),.063,.068,steel);
+    beam(batch,p(9.59,side*.33,3.25),p(9.88,side*.76,2.12),.28,.31,rust);
+  }
+  beam(batch,p(9.68,-.85,2.41),p(9.68,.85,2.41),.27,.33,steel);
   beam(batch, p(0.5, 1.63, 4.25), p(1.91, 1.63, 4.25), 1.45, 1.9, orange);
-  beam(batch, p(1.78, 1.63, 4.76), p(1.99, 1.63, 4.76), 1.19, 0.67, color('#33464d'));
+  const glazing=color('#33464d');
+  beam(batch, p(1.78, 1.63, 4.76), p(1.99, 1.63, 4.76), 1.19, 0.67, glazing);
+  beam(batch,p(.67,2.364,4.76),p(1.81,2.364,4.76),.05,.67,glazing);
+  beam(batch,p(.45,1.63,5.25),p(2.04,1.63,5.25),1.57,.11,cream);
   truss(batch, p(0.75, 0, 3), p(7.2, 0, 11.5), 0.95, 1.02, cream, 2.1, 0.14);
   beam(batch, p(3.4, 0, 6.4), p(9.7, 0, 3.2), 0.72, 0.74, rust);
   beam(batch, p(7.2, 0, 11.5), p(9.7, 0, 3.2), 0.07, 0.07, rubber);
@@ -648,6 +720,7 @@ function quarry(batch, ground, details, collision) {
   const haul = track(routes.whiteStone.haul.points, ground);
   brokenLimestone(batch, ground, spec.debris, haul);
   limestoneFaces(batch, ground, haul);
+  outcrops(batch, ground, faces.white, true);
   spec.belts.forEach(item => belt(batch, ground, item, item.cover ? 2.35 : 1.45));
   for (const item of spec.stocks) rockPile(batch, ground, item, limestone);
   for (const item of spec.spoil) rockPile(batch, ground, item, limestone);
@@ -709,6 +782,11 @@ function kamgesDsk(batch, ground, details) {
 function kamgesMine(batch, ground, details) {
   const spec = layout.kamges.mine;
   const brokenRock = color('#a99b85');
+  outcrops(batch,ground,faces.kamges,false);
+  brokenLimestone(batch,ground,[
+    [3588,3121,11,7,1.45,34],[3847,2969,14,6,1.37,28],[3951,4178,13,9,1.62,32],
+    [3522,3056,24,12,1.81,45],[3736,3201,16,14,1.93,32],[3964,4400,19,11,1.48,29]
+  ],track(routes.kamges.haul.points,ground));
   for (const pile of spec.spoil) rockPile(batch, ground, pile, brokenRock);
   for (const [x, z, heading] of spec.shovels) shovel(batch, ground, [x, z], heading);
   for (const [x, z, heading] of spec.trucks) {

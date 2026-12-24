@@ -4,6 +4,9 @@ import { block } from './architecture.js';
 import { beam } from './plant.js';
 import { paint, tone } from './newtown_forms.js';
 import { plot, corners, footing, grass, beds, greenhouse, planks, lumber } from './city_allotments_garden.js';
+import { allotmentHouses } from './city_allotments_sites.js';
+import { allotmentCabin } from './city_allotments_rows.js';
+export { cityAllotmentsExtras } from './city_allotments_rows.js';
 
 const lots={
   '425902280':[-2763.97,2401.89,33,turnout],
@@ -16,8 +19,10 @@ const lots={
   '232840732':[-1786.87,2167.65,5,brokenSlab],
   '425915070':[-2606.26,3572.45,-40.6,buildSite]
 };
-export const cityAllotmentsIds=new Set(Object.keys(lots));
-export const cityAllotmentsOpen=cityAllotmentsIds;
+// Только старые площадки требуют обхода сплошной коллизии. У домиков
+// в СНТ обычный замкнутый контур по стенам, калитки остаются в оградах.
+export const cityAllotmentsOpen=new Set(Object.keys(lots));
+export const cityAllotmentsIds=new Set([...cityAllotmentsOpen,...allotmentHouses.keys()]);
 
 export function cityAllotmentsPrepare(data){
   // One generated spruce obscured the greenhouse near the river.
@@ -229,6 +234,8 @@ function buildSite(s){
 }
 
 export function cityAllotmentsModel(c,key,ring){
+  const hut=allotmentHouses.get(key);
+  if(hut)return allotmentCabin(c,...hut);
   const [x,z,angle,draw]=lots[key];
   draw(plot(c,x,z,angle));
 }

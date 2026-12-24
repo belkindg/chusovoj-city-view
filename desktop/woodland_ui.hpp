@@ -77,7 +77,11 @@ void forestLayer(const MapView& m){
     target->DrawBitmap(forest.image,&rect,.90f,m.scale*forest.step<4?D2D1_BITMAP_INTERPOLATION_MODE_LINEAR:D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR,nullptr);
   if(forest.photo>=0){
     if(forest.compare)ui.clip({m.area.x,m.area.y,m.area.w*forest.split,m.area.h});
-    target->DrawBitmap(forest.scene,&rect,1,D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,nullptr);
+    float join=p.x+m.scale*forest.westColumns*forest.step;
+    D2D1_RECT_F west={p.x,p.z,join,rect.bottom};
+    D2D1_RECT_F city={join,p.z,rect.right,p.z+m.scale*forest.cityRows*forest.step};
+    target->DrawBitmap(forest.westScene,&west,1,D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,nullptr);
+    target->DrawBitmap(forest.scene,&city,1,D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,nullptr);
     if(forest.compare){
       ui.pop();
       float x=m.area.x+m.area.w*forest.split;

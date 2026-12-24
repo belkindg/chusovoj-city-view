@@ -1,7 +1,8 @@
 import * as T from 'three';
-import {loadSurvey,vegetation} from './woodland.js';
-import index from './woodland_index.json';
+import {loadSurvey,vegetation,forestGrid as index} from './woodland.js';
 import bearings from './woodland_rows.json';
+import footpaths from './woodland_footpaths.json';
+import roadside from './west_verges.json';
 import {forestFloorShapes} from './understory.mjs';
 
 let finished=false;
@@ -58,7 +59,12 @@ export function forestSoil(material){
             soil=mix(soil,mix(cut,moss,grow),.8)*(.78+.44*swath);
           }else if(cl==10||cl==11){
             float row=.5+.5*cos(dir.y*5.+.27*w);
-            soil*=.67+.67*(.53*forestNoise(dir*vec2(.013,.23))+.31*w+.16*row*(1.-smoothstep(82.,212.,dist2)));
+            if(metres.x< -4300.){
+              float swath=forestNoise(dir*vec2(.019,.082)+vec2(m,w)*.42);
+              float crop=.42*w+.38*m+.20*swath;
+              float r=(.12*(row-.5)+.19*(swath-.5))*(1.-smoothstep(38.,163.,dist2));
+              soil*=.83+.34*crop+r;
+            }else soil*=.67+.67*(.53*forestNoise(dir*vec2(.013,.23))+.31*w+.16*row*(1.-smoothstep(82.,212.,dist2)));
           }else if(cl==8||cl==9||cl==12||cl==14||cl==23||cl==27||cl==29){
             vec3 grass=mix(vec3(.395,.323,.069),vec3(.11,.227,.039),stratum);
             soil=mix(soil,grass,cl==29?.27:.57)*(.73+.54*stratum);
@@ -66,7 +72,17 @@ export function forestSoil(material){
             vec3 floorColor=mix(vec3(.125,.067,.037),vec3(.081,.171,.029),smoothstep(.29,.72,n*.55+m*.45));
             soil=mix(soil,floorColor,.64*(1.-smoothstep(14.,184.,dist2)))*(.71+.645*stratum);
           }
-          if(cl>0&&cl!=20&&cl!=19&&cl!=30){
+          if(metres.x< -4300.||cl>0&&cl!=20&&cl!=19&&cl!=30){
+            // Fade the cover-specific colour back to the shared vertex tint
+            // at a class change. Small meadows can be one sample across.
+            if(metres.x< -4300.&&cl>0&&cl!=20&&cl!=19&&cl!=30){
+              vec2 part=fract(st*forestGrid.zw)-.5;
+              vec2 delta=sign(part)/forestGrid.zw;
+              int cx=int(texture2D(forestLand,st+vec2(delta.x,0.)).r*255.+.5);
+              int cz=int(texture2D(forestLand,st+vec2(0.,delta.y)).r*255.+.5);
+              float edge=max(cx==cl?0.:abs(part.x),cz==cl?0.:abs(part.y));
+              soil=mix(soil,diffuseColor.rgb,smoothstep(.02,.50,edge));
+            }
             soil*=1.+(fine-.5)*1.11*(1.-smoothstep(15.,165.,dist2));
             diffuseColor.rgb=mix(diffuseColor.rgb,soil,1.-smoothstep(524.,1450.,dist2));
           }
@@ -103,6 +119,22 @@ export function groundGrowth(scene,ground,season){
   const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true});
   const instance=new T.Object3D(),paint=new T.Color(),shapes=forestFloorShapes().map(shape);
   const fixed=[0,15,16,17,19,20,21,28,29,30];
+  // Rows [j,i,...] identify only 2.7 m seeds whose plants touch the surveyed
+  // paths, entrances and plots. Keep the adjacent plants and 6 m survey intact.
+  const clear=new Set();
+  // Keep the shared tree exclusion, but allow grass only on the mapped
+  // margins outside the actual street, path and driveway footprints.
+  const margins=new Map();
+  const packed=Uint8Array.from(atob(roadside.tiles),c=>c.charCodeAt(0));
+  const input=new DataView(packed.buffer);
+  for(let i=0;i<roadside.count;i++)margins.set(input.getInt32(i*132,true),i*132+4);
+  function vergeAt(x,z){
+    const i=Math.floor(x*2),j=Math.floor(z*2),start=margins.get((j>>5)*8192+(i>>5));
+    if(!start)return false;
+    const bit=(j&31)*32+(i&31);
+    return packed[start+(bit>>3)]&(1<<(bit&7));
+  }
+  for(const [j,...row] of footpaths)for(const i of row)clear.add(j*16384+i);
   scene.add(group);
   let lastX=1e9,lastZ=1e9,meshes;
   return (east,south,y)=>{
@@ -128,9 +160,11 @@ export function groundGrowth(scene,ground,season){
       const rng=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)>>>8)/16777216;
       let x=(i+.045+.91*rng())*2.7,z=(j+.045+.91*rng())*2.7;
       const a=vegetation(x,z),k=a&31;
-      if(fixed.includes(k))continue;
+      const shoulder=x< -7300&&(k===15||k===19||k===29)&&vergeAt(x,z);
+      if(!shoulder&&fixed.includes(k))continue;
       let type=-1,u=rng(),size=.57+.95*rng();
-      if(k===7||k===18){
+      if(shoulder){type=4;size*=.64}
+      else if(k===7||k===18){
         const wood=(a>>5)?(k===7?.26:.07):0;
         type=u<wood*.72?0:u<wood?1:u<wood+.18?4:u<wood+.26?3:-1;
         if(k===18&&u>.55&&u<.78){type=u<.69?5:2;size*=1.24}
@@ -144,7 +178,7 @@ export function groundGrowth(scene,ground,season){
       }else if(k===5||k===6||k===13){
         type=u<.127?3:u<.234?5:u<.33?4:u<.45?6:-1;
       }else if(d<32*32)type=u<.14?6:u<.17?1:u<.20?2:u<.232?3:-1;
-      if(type<0||type===6&&d>1089)continue;
+      if(type<0||type===6&&d>1089||clear.has(j*16384+i))continue;
       const b=meshes[type],g=ground.heightAt(x,z);
       if(type===1&&(Math.abs(ground.heightAt(x+1,z)-g)>.125||Math.abs(ground.heightAt(x,z+1)-g)>.125))continue;
       if(b.count>=b.instanceMatrix.count)continue;

@@ -128,7 +128,7 @@ button.glass kbd { margin-left: 4px; }
   box-shadow: 0 5px 24px #112c2b28;
   font-size: 12px; line-height: 1.3;
 }
-.building-title { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+.building-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 6px; margin-bottom: 4px; }
 .building-title strong { font-size: 14px; }
 .building-title span, #building-style { color: var(--muted); font-size: 11px; }
 .building-title span { overflow-wrap:anywhere; min-width:0; }
@@ -591,4 +591,16 @@ body.bus-active .controls,body.on-bus :is(#building-card,#plant-tooltip,#toggle-
 #forest-stamp{position:absolute;bottom:52px;left:11px;border-radius:5px;background:#fffceded;color:var(--ink);font:600 12px/1.45 'Segoe UI',sans-serif;padding:4px 8px;pointer-events:none;max-width:87%}
 .woodland .map-walks{z-index:2}
 @media(max-width:1080px){#forest-scenes button,#forest-modes button,#forest-inspect{font-size:12px;padding:6px 7px}}
+
+
+.river-comparison {
+  width:min(1540px, 96vw); height:95dvh; max-width:96vw; overflow:hidden;
+  background:#10382f; color:#faf7ed;
+}
+.river-comparison[open] {display:flex; flex-direction:column}
+.river-comparison button {
+  flex:none; align-self:flex-start; border:0; background:transparent;
+  color:inherit; padding:9px 17px; font-size:13px;
+}
+.river-comparison iframe {display:block; border:0; width:100%; flex:1; min-height:0}
 

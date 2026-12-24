@@ -1,6 +1,7 @@
 // East of the centre. The outline starts at the surveyed OSM corner. Edge
 // numbers identify the stair side, including the short blocks turned across
 // the row. Adjacent houses often have their entrances facing one another.
+import { refineTchaikovsky } from './tchaikovsky.js';
 import { yunostiShop } from './newtown_yunosti_turn_shop.js';
 import addresses from './east_addresses.json';
 
@@ -370,3 +371,4 @@ function service(key,[name,count,eave,paint,fronts]){
   return item;
 }
 eastHouses.push(...Object.entries(amenities).map(([k,v])=>service(k,v)));
+refineTchaikovsky(eastHouses);

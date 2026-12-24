@@ -1,6 +1,7 @@
 """Pack the icon, shared forest survey and LiAZ network into Win32 resources."""
 from pathlib import Path
-import math,struct,base64,json,subprocess
+import math,struct,base64,json,subprocess,io
+from PIL import Image
 output=Path(__file__).resolve().parents[1]/'.build/dec19-desktop'
 output.mkdir(parents=True,exist_ok=True)
 def pixel(x,y):
@@ -43,8 +44,16 @@ def write_text(f,s):
 # Share the browser's lossless survey grid, palettes and place names.
 layer=asset('woodland_index')
 survey=asset('woodland_key')
+west=asset('west_survey')
+xshift=west['width']
+grid=(xshift+layer['width'],west['height'])
+assert west['step']==layer['step'] and west['z']==layer['z']
+assert abs(west['x']+xshift*west['step']-layer['x'])<.01
+def raster(item):
+    return Image.open(io.BytesIO(base64.b64decode(item['map'].split(',',1)[1],validate=True)))
 with (output/'wood.raw').open('wb') as f:
-    f.write(struct.pack('<4sIIfff',b'FOR1',layer['width'],layer['height'],layer['x'],layer['z'],layer['step']))
+    f.write(struct.pack('<4sIIfffIII',b'FOR3',*grid,west['x'],west['z'],west['step'],
+                        xshift,layer['width'],layer['height']))
     for title in ['names','mixtures','modes']:
         write_number(f,len(survey[title]))
         for s in survey[title]:write_text(f,s)
@@ -70,32 +79,108 @@ with (output/'wood.raw').open('wb') as f:
     rows=asset('woodland_rows');write_number(f,len(rows))
     for x,z,t in rows:f.write(struct.pack('<ffff',x,z,math.cos(math.radians(t)),math.sin(math.radians(t))))
     woods=asset('woodland_stands')
-    (output/'massifs.png').write_bytes(base64.b64decode(woods['map'].split(',',1)[1],validate=True))
+    ids=Image.new('L',grid)
+    ids.paste(raster(woods),(xshift,0))
+    ids.save(output/'massifs.png',compress_level=3)
+    del ids
     write_number(f,len(woods['stands']))
     for i,(item,note) in enumerate(zip(woods['stands'],asset('woodland_notes'),strict=True)):
         assert item['id']==i+1
+        item['box'][0]+=xshift
+        item['center'][0]+=xshift
         f.write(struct.pack('<6IfII',*item['box'],*item['center'],item['ha'],item['closure'],item['median']))
         write_text(f,note)
         write_number(f,len(item['rings']))
         for ring in item['rings']:
             assert len(ring)%2==0
             write_number(f,len(ring)//2)
+            ring[::2]=[x+xshift for x in ring[::2]]
             f.write(struct.pack('<%dH'%len(ring),*ring))
     seasons=asset('woodland_scenes')
     assert len(seasons)==4
+    for i,other in enumerate(asset('west_scenes')):
+        assert other['date']==seasons[i]['date']
+        (output/f'west{i}.jpg').write_bytes(base64.b64decode(other['image'].split(',',1)[1],validate=True))
     for i,shot in enumerate(seasons):
         write_text(f,shot['date'])
         (output/f'sentinel{i}.jpg').write_bytes(base64.b64decode(shot['image'].split(',',1)[1],validate=True))
-    f.write(base64.b64decode(layer['map'].split(',',1)[1],validate=True))
+    local = asset('local_ground')
+    westEdge=asset('west_border')
+    local['runs'].extend(westEdge['runs'])
+    local['young'].update(westEdge['young'])
+    surveyed=asset('west_planting')
+    local['runs'].extend(surveyed['runs'])
+    local['young'].update(surveyed['young'])
+    # Split runs at the old line ends before translating flat sample indices.
+    runs=[]
+    for start,count,kind in local['runs']:
+        while count:
+            row,col=divmod(start,layer['width'])
+            take=min(count,layer['width']-col)
+            runs.append((row*grid[0]+xshift+col,take,kind))
+            start+=take
+            count-=take
+    write_number(f,len(runs))
+    for row in runs:f.write(struct.pack('<III',*row))
+    joined=Image.new('RGB',grid)
+    joined.paste(raster(west))
+    joined.paste(raster(layer),(xshift,0))
+    joined.save(f,'PNG',compress_level=4)
+    del joined
 # Tile origins and short canopy placements, decoded only around the viewer.
 with (output/'regrowth.raw').open('wb') as f:
-    tiles=asset('woodland_regrowth')
+    tiles=[(x,z,local['young'].get(f'{x},{z}',rows)) for x,z,rows in asset('woodland_regrowth')]
+    tiles=[tile for tile in tiles if tile[2]]
     write_number(f,len(tiles))
     for x,z,rows in tiles:
         sample=base64.b64decode(rows,validate=True)
         assert len(sample)%3==0 and 0<len(sample)<=3072
         f.write(struct.pack('<HHH',x,z,len(sample)//3))
         f.write(sample)
+# The same sparse set of 2.7 m understory seeds as in forest_detail.js.
+with (output/'footpaths.raw').open('wb') as f:
+    cells=[j*16384+i for j,*row in asset('woodland_footpaths') for i in row]
+    assert cells==sorted(set(cells))
+    write_number(f,len(cells))
+    f.write(struct.pack('<%di'%len(cells),*cells))
+# Half-metre strips distinguish the grass from the graded carriageway.
+with (output/'west_verges.raw').open('wb') as f:
+    verges=asset('west_verges')
+    mask=base64.b64decode(verges['tiles'])
+    assert len(mask)==132*verges['count']
+    write_number(f,verges['count'])
+    f.write(mask)
+# Grass is sampled at 32 cm. Use the edges of the actual ribbons rather
+# than the coarser understory cells, which would clear the adjoining verge.
+strips=[]
+def trim_grass(width, points):
+    for (x,z),(u,v) in zip(points,points[1:]):
+        dx,dz=u-x,v-z
+        length=math.hypot(dx,dz)
+        if length<.001:continue
+        strips.append(((x+u)/2,(z+v)/2,dx/length,dz/length,length/2+.17,width/2+.16))
+
+for site in asset('cemeteries_plan'):
+    for width,_,coords in site['paths']:
+        trim_grass(width,list(zip(coords[::2],coords[1::2])))
+for width,_,coords in asset('arkhipovka')['roads']:
+    trim_grass(width,list(zip(coords[::2],coords[1::2])))
+for width,points in asset('stantsionnaya')['trails']:
+    trim_grass(width,points)
+# Paving and the short approach to each plinth in cemeteries_court.js.
+norm=math.hypot(.925,.38)
+def axis(x,z,u):
+    return (x+.925*u/norm,z-.38*u/norm)
+def court(x,z,left,right,width):
+    trim_grass(width,[axis(x,z,left),axis(x,z,right)])
+court(1353.6,-1702.5,-8.52,5.48,13.90)
+court(1353.6,-1702.5,-10.2,-8.52,2.8)
+court(1296.5,-3619,-3.4,3.4,11.06)
+trim_grass(2.6,[axis(1296.5,-3619,3.4),(1307.2,-3623.4)])
+with (output/'grass_paths.raw').open('wb') as f:
+    write_number(f,len(strips))
+    for s in strips:f.write(struct.pack('<6f',*s))
+
 # Same route paths, destinations, model parts and control points in both viewers.
 from PIL import Image
 import io
@@ -151,9 +236,16 @@ with (output/'liaz.raw').open('wb') as f:
 682 RCDATA "sentinel3.jpg"
 683 RCDATA "massifs.png"
 684 RCDATA "regrowth.raw"
+685 RCDATA "footpaths.raw"
+686 RCDATA "grass_paths.raw"
+687 RCDATA "west0.jpg"
+688 RCDATA "west1.jpg"
+689 RCDATA "west2.jpg"
+690 RCDATA "west3.jpg"
+691 RCDATA "west_verges.raw"
 1 VERSIONINFO
-  FILEVERSION 1,0,0,0
-  PRODUCTVERSION 1,0,0,0
+  FILEVERSION 1,1,0,0
+  PRODUCTVERSION 1,1,0,0
   FILEOS 0x40004
   FILETYPE 1
 BEGIN
@@ -163,8 +255,8 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "Чусовой · Трёхмерная карта"
       VALUE "ProductName", "Чусовой"
-      VALUE "FileVersion", "1.0.0"
-      VALUE "ProductVersion", "1.0"
+      VALUE "FileVersion", "1.1.0"
+      VALUE "ProductVersion", "1.1.0"
       VALUE "OriginalFilename", "Чусовой.exe"
     END
   END

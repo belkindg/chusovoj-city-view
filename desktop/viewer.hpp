@@ -11,7 +11,7 @@ enum Action {
   AntiAlias,Perf,Season,ParkOld,Park90,ParkNew,ShopOld,ShopLenta,ShopNew,Photo,Gallery,
   BuildingSource,BuildingPano,ExitRoom, MapZoomClick, DistrictWalk, DistrictAlbum, YunostiWalk, YunostiAlbum, SchoolList, PreschoolList, EducationAlbum, SettlementList, SettlementAlbum, PeakList, PeakAlbum, FiveAlbum, ValleyAlbum, ForestList, ForestAlbum, SwapEast,
   Inspect, InspectAll, InspectUnlock, InspectMode, InspectFly, InspectSite, SurveyAlbum, SurveyDate, SurveySplit, SurveyStand,
-  BusList, BusAct, BusSeat, BusMute, BusLine, BusBack, BusStop, BusLinesPage, BusStopsPage, OldWalk, StreetAlbum
+  BusList, BusAct, BusSeat, BusMute, BusLine, BusBack, BusStop, BusLinesPage, BusStopsPage, OldWalk, StreetAlbum, RiverAlbum, CityAlbum, WestAlbum, WestList, GorodkiList
 };
 struct Hit{Area box;Action what;int id=-1;};
 struct MapView{
@@ -20,7 +20,7 @@ struct MapView{
   Point from(Point pixel)const{return {at.x+(pixel.x-area.cx())/scale,at.z+(pixel.z-area.cy())/scale};}
   void zoom(float factor,Point anchor){
     auto before=from(anchor);
-    scale=clamp(scale*factor,.008f,2.8f);
+    scale=clamp(scale*factor,.004f,2.8f);
     at=at+before-from(anchor);
   }
 };
@@ -43,11 +43,13 @@ struct Viewer{
   int drag=0;Point pointer{-100,-100},lastMouse{},origin{};
   int current=0,facing=-1,savedPlace=0;
   int cursor=0,scroll=0,selected=0,rows=6;
-  wstring typed,street,notice,path,districtAlbum,yunostiAlbum,educationAlbum,settlementAlbum,peakAlbum,fiveAlbum,valleyAlbum,forestAlbum,streetAlbum;
+  wstring typed,street,notice,path,districtAlbum,yunostiAlbum,educationAlbum,settlementAlbum,peakAlbum,fiveAlbum,valleyAlbum,forestAlbum,streetAlbum,riverAlbum,cityAlbum,westAlbum;
   static constexpr auto oldTitle=L"Старый город пешком";
   static constexpr auto districtTitle=L"Новый город пешком";
   static constexpr auto yunostiTitle=L"Юности пешком";
   bool oldAvailable=false,districtAvailable=false,yunostiAvailable=false,educationAvailable=false,settlementAvailable=false,peakAvailable=false;
+  static constexpr auto westTitle=L"Запад";
+  static constexpr auto gorodkiTitle=L"Окрестности Городков";
   static constexpr auto forestTitle=L"Леса и скалы";
   static constexpr auto settlementTitle=L"Прежний вид";
   static constexpr auto peakTitle=L"Расцвет";
@@ -295,6 +297,10 @@ struct Viewer{
       cam.eye.y+=(foot+lift-cam.eye.y)*(1-expf(-dt*20));
     }
   }
+  bool westQuery() const {
+    const auto q=normalise(typed);
+    return q==L"запад"||q==L"деревни запада"||q==L"окрестности городков";
+  }
   bool valleyQuery() const {
     const auto q=normalise(typed);
     return q==L"долина усьвы"||q==L"северо запад"||q==L"северозапад";
@@ -304,6 +310,11 @@ struct Viewer{
     if((typed==settlementTitle||typed==peakTitle)&&!results.empty()){
       large.at={12500,-5570};
       large.scale=max(.022f,min((large.area.w-92)/8670.f,(large.area.h-170)/7100.f));
+    }else if(westQuery()&&!results.empty()){
+      const bool around=normalise(typed)==L"окрестности городков";
+      large.at=around?Point{-40100,13450}:Point{-29250,8450};
+      large.scale=clamp(min((large.area.w-86)/(around?26800.f:49700.f),
+                            (large.area.h-152)/(around?20900.f:31300.f)),.004f,.22f);
     }else if(typed==forestTitle&&!results.empty()){
       large.at={4940,1330};
       large.scale=clamp(min((large.area.w-102)/28950.f,(large.area.h-172)/10700.f),.022f,.22f);
@@ -448,8 +459,10 @@ struct Viewer{
       case Inspect:forestToggle();break;
       case SurveyStand:inspectStand(h.id);break;
       case InspectAll:
-        forest.selected=0;large.at={4940,-2346};
-        large.scale=max(.008f,min((large.area.w-30)/29146.f,(large.area.h-40)/17640.f));break;
+        forest.selected=0;
+        large.at={(guide.terrain.minX+guide.terrain.maxX)*.5f,(guide.terrain.minZ+guide.terrain.maxZ)*.5f};
+        large.scale=max(.004f,min((large.area.w-30)/(guide.terrain.maxX-guide.terrain.minX),
+          (large.area.h-40)/(guide.terrain.maxZ-guide.terrain.minZ)));break;
       case InspectMode:forest.chooseMap(clamp(h.id,0,3));break;
       case SurveyDate:forest.choosePhoto(clamp(h.id,0,3));break;
       case SurveySplit:forest.comparison();break;
@@ -464,10 +477,10 @@ struct Viewer{
       case Search:usingSearch=true;selectAllText=false;cursor=int(typed.size());break;
       case Clear:typed.clear();cursor=0;selectAllText=false;refreshSearch();break;
       case MapIn:large.scale=min(2.8f,large.scale*1.6f);break;
-      case MapOut:large.scale=max(.008f,large.scale/1.6f);break;
+      case MapOut:large.scale=max(.004f,large.scale/1.6f);break;
       case MapCenter:large.at=xz(cam.eye);large.scale=.26f;break;
-      case ForestList:case PeakList:case SettlementList:case SchoolList:case PreschoolList:{
-        const auto title=h.what==ForestList?forestTitle:h.what==PeakList?peakTitle:h.what==SettlementList?settlementTitle:h.what==SchoolList?schoolsTitle:preschoolTitle;
+      case GorodkiList:case WestList:case ForestList:case PeakList:case SettlementList:case SchoolList:case PreschoolList:{
+        const auto title=h.what==GorodkiList?gorodkiTitle:h.what==WestList?westTitle:h.what==ForestList?forestTitle:h.what==PeakList?peakTitle:h.what==SettlementList?settlementTitle:h.what==SchoolList?schoolsTitle:preschoolTitle;
         typed=typed==title?L"":title;
         cursor=int(typed.size());selectAllText=!typed.empty();refreshSearch();break;
       }
@@ -484,6 +497,9 @@ struct Viewer{
       case OldWalk:
         typed=typed==oldTitle?L"":oldTitle;cursor=int(typed.size());selectAllText=!typed.empty();refreshSearch();break;
       case StreetAlbum:jumpLink(streetAlbum);break;
+      case RiverAlbum:jumpLink(riverAlbum);break;
+      case CityAlbum:jumpLink(cityAlbum);break;
+      case WestAlbum:jumpLink(westAlbum);break;
       case DistrictWalk:
         typed=districtTitle;cursor=int(typed.size());selectAllText=true;refreshSearch();break;
       case DistrictAlbum:jumpLink(districtAlbum);break;
@@ -618,43 +634,57 @@ struct Viewer{
     ui.center(units<1000?num(units)+L" м":num(units/1000)+L" км",{x-5,y-22,width+10,16},11,ink);
     ui.line(x,y,x+width,y,ink,1.5f);ui.line(x,y,x,y-4,ink,1.5f);ui.line(x+width,y,x+width,y-4,ink,1.5f);
   }
-  void settlementPins(const MapView& m,bool valley=false,bool forest=false){
+  void settlementPins(const MapView& m,bool valley=false,bool forest=false,bool west=false){
+    const bool around=west&&normalise(typed)==L"окрестности городков";
+    auto visible=[&](const Spot& s){
+      if(s.areaPin.empty()||((s.mask&eastMask)&&!(s.mask&mapEra())))return false;
+      if(west)return s.surveyView.starts_with(L"west_")&&(!around||s.search.find(L"окрестности городков")!=wstring::npos);
+      if(forest!=(s.search.find(L"леса и скалы")!=wstring::npos))return false;
+      return forest||(!s.surveyView.starts_with(L"west_")&&valley==(s.x<-3150));
+    };
     Area r=m.area;
-    vector<Area> labels;
+    struct Pin { int index; Point tip; Area box; };
+    vector<Pin> pins;
     for(int i=0;i<guide.priority;i++){
-      const auto& s=guide.places[i];
-      if(s.areaPin.empty()||forest!=(s.search.find(L"леса и скалы")!=wstring::npos)||
-        (!forest&&valley!=(s.x<-3150))||((s.mask&eastMask)&&!(s.mask&mapEra())))continue;
+      const auto& s=guide.places[i];if(!visible(s))continue;
       auto p=m.to({s.x,s.z});
-      if(!r.inset(5).has(p.x,p.z))continue;
-      float w=min(r.w-12,22.f+s.areaPin.size()*7.45f);
-      for(float d:{-25.f,25.f,-55.f,55.f,-85.f,85.f,-115.f,115.f,-145.f}){
-        Area box{clamp(p.x-w*.5f,r.x+6,r.right()-w-6),clamp(p.z+d-12,r.y+6,r.bottom()-30),w,24};
-        if((box.x<r.x+145&&box.bottom()>r.bottom()-52)||(box.right()>r.right()-56&&box.y<r.y+136))continue;
-        if(forest){
-          const float bottomBar=r.w<744?120.f:77.f;
-          const float above=r.w<418?92.f:51.f;
-          auto eye=m.to(xz(cam.eye));
-          if(box.bottom()>r.bottom()-bottomBar || (box.x<r.x+254&&box.y<r.y+above) ||
-             box.inset(-18).has(eye.x,eye.z))continue;
+      if(r.inset(5).has(p.x,p.z))pins.push_back({i,p,{}});
+    }
+    auto eye=m.to(xz(cam.eye));
+    for(auto& pin:pins){
+      auto p=pin.tip;
+      float w=min(r.w-12,22.f+guide.places[pin.index].areaPin.size()*7.45f),best=1e9f;
+      // Where several villages line up, allow a caption on either side.
+      for(float d:{-25.f,25.f,-55.f,55.f,-85.f,85.f,-115.f,115.f,-145.f,145.f}){
+        if(d*d>=best)continue;
+        for(int k=0;k<=(west?14:0);k++){
+          float dx=24.f*((k+1)/2)*(k%2?-1:1);
+          Area box{clamp(p.x+dx-w*.5f,r.x+6,r.right()-w-6),clamp(p.z+d-12,r.y+6,r.bottom()-30),w,24};
+          float cost=(p-Point{box.cx(),box.cy()}).sq();
+          if(cost>=best)continue;
+          if((box.x<r.x+145&&box.bottom()>r.bottom()-52)||(box.right()>r.right()-56&&box.y<r.y+136))continue;
+          if(forest||west){
+            const float bottomBar=r.w<744?120.f:77.f;
+            const float above=r.w<418?92.f:51.f;
+            if((west&&box.right()>r.right()-93&&box.y<r.y+176)||box.bottom()>r.bottom()-bottomBar||
+               (box.x<r.x+254&&box.y<r.y+above)||box.inset(-18).has(eye.x,eye.z))continue;
+          }
+          bool clear=true;
+          for(const auto& other:pins){
+            auto b=other.box;
+            if(box.inset(-6).has(other.tip.x,other.tip.z)||(b.w>0&&other.index!=pin.index&&
+               fabsf(box.cx()-b.cx())<(w+b.w)*.5f+5&&fabsf(box.cy()-b.cy())<28)){clear=false;break;}
+          }
+          if(clear){best=cost;pin.box=box;}
         }
-        bool clear=true;
-        for(auto b:labels)if(fabsf(box.cx()-b.cx())<(w+b.w)*.5f+5&&fabsf(box.cy()-b.cy())<28){clear=false;break;}
-        for(int j=0;j<guide.priority&&clear;j++){
-          const auto& a=guide.places[j];
-          if(a.areaPin.empty()||forest!=(a.search.find(L"леса и скалы")!=wstring::npos)||
-            ((a.mask&eastMask)&&!(a.mask&mapEra())))continue;
-          auto q=m.to({a.x,a.z});
-          if(box.inset(-5).has(q.x,q.z))clear=false;
-        }
-        if(!clear)continue;
-        labels.push_back(box);
-        ui.line(p.x,p.z,box.cx(),box.cy(),teal,1.5f);
-        ui.spot(p.x,p.z,6,cream);ui.spot(p.x,p.z,4,teal);
-        hits.push_back({{p.x-7,p.z-7,14,14},Choose,i});
-        button(box,s.areaPin,Choose,!results.empty()&&i==results[selected]?2:1,i,13);
-        break;
       }
+    }
+    // Draw the entire set of leader lines behind all labels.
+    for(auto [i,p,box]:pins)if(box.w>0)ui.line(p.x,p.z,box.cx(),box.cy(),teal,1.35f);
+    for(auto [i,p,box]:pins){
+      ui.spot(p.x,p.z,6,cream);ui.spot(p.x,p.z,4,teal);
+      hits.push_back({{p.x-7,p.z-7,14,14},Choose,i});
+      if(box.w>0)button(box,guide.places[i].areaPin,Choose,!results.empty()&&i==results[selected]?2:1,i,13);
     }
   }
   void mapDraw(const MapView& m,bool big){
@@ -663,6 +693,19 @@ struct Viewer{
     auto a=m.from({r.x,r.y}),b=m.from({r.right(),r.bottom()});
     auto px=ui.plan->GetPixelSize();const float s=px.width==8100?5.f/18.f:.30f;
     Point zero{guide.terrain.minX,guide.terrain.minZ};
+    if(ui.west.get()){
+      auto size=ui.west->GetPixelSize();
+      if(a.x<zero.x+size.width*4.5f){
+        auto clipWest=[&](Point p){return Point{clamp((p.x-zero.x)/4.5f,0.f,float(size.width)),clamp((p.z-zero.z)/4.5f,0.f,float(size.height))};};
+        auto l=clipWest(a),u=clipWest(b);
+        if(u.x>l.x&&u.z>l.z){
+          Point p=m.to(zero+l*4.5f),q=m.to(zero+u*4.5f);
+          D2D1_RECT_F src={l.x,l.z,u.x,u.z},dst={p.x,p.z,q.x,q.z};
+          ((ID2D1RenderTarget*)ui.dc.get())->DrawBitmap(ui.west,&dst,1,D2D1_BITMAP_INTERPOLATION_MODE_LINEAR,&src);
+        }
+      }
+      zero.x+=size.width*4.5f;
+    }
     auto limit=[&](Point p){return Point{clamp(p.x,0.f,float(px.width)),clamp(p.z,0.f,float(px.height))};};
     auto f=limit((a-zero)*s),t=limit((b-zero)*s);
     auto top=m.to(f*(1/s)+zero),bottom=m.to(t*(1/s)+zero);
@@ -683,8 +726,8 @@ struct Viewer{
     if(!big||forest.mode<0)busPlan(m);
     auto player=m.to(xz(cam.eye));
     if(big&&forest.mode>=0)forestLayer(m);
-    else if(big&&(typed==settlementTitle||typed==peakTitle||typed==forestTitle)&&m.scale<.15f&&!results.empty()){
-      settlementPins(m,false,typed==forestTitle);
+    else if(big&&(typed==settlementTitle||typed==peakTitle||typed==forestTitle||westQuery())&&m.scale<.15f&&!results.empty()){
+      settlementPins(m,false,typed==forestTitle,westQuery());
     }else if(big){
       int active=results.empty()?-1:results[selected];
       const bool valley=valleyQuery();
@@ -693,7 +736,7 @@ struct Viewer{
       if(showValley&&valley)active=-1;
       for(int i=0;i<guide.priority;i++){
         const auto& s=guide.places[i];auto p=m.to({s.x,s.z});
-        if(showValley&&s.x<-3150&&!s.areaPin.empty())continue;
+        if(showValley&&s.x<-3150&&!s.areaPin.empty()&&!s.surveyView.starts_with(L"west_"))continue;
         if(((s.mask&eastMask)&&!(s.mask&era))||!r.inset(8).has(p.x,p.z)||i==active||(p-player).sq()<16*16)continue;
         Area pin={p.x-8,p.z-8,16,16};
         hits.push_back({pin,Choose,i});
@@ -854,6 +897,9 @@ struct Viewer{
     button({x,y,39,37},L"+",MapIn,1,-1,20);button({x,y+40,39,37},L"−",MapOut,1,-1,20);
     button({x-93,m.bottom()-49,132,36},L"Моё положение",MapCenter,0,-1,13);
     if(forest.mode>=0){forestPanel(m,list);return;}
+    const bool around=normalise(typed)==L"окрестности городков";
+    button({x-37,y+83,76,35},westTitle,WestList,westQuery()&&!around?2:1,-1,13);
+    button({x-37,y+123,76,35},L"Городки",GorodkiList,around?2:1,-1,13);
     // Leave 128 px for the longest scale bar plus a gap at the lower left.
     const bool stacked=m.w<(oldAvailable?930:744);
     const float credits=m.bottom()-(stacked?116:73);
@@ -884,7 +930,21 @@ struct Viewer{
       key.starts_with(L"заозер")||key==L"усьва"||key==L"вильва";
     const bool forest=typed==forestTitle||(!typed.empty()&&!results.empty()&&
       guide.places[results[selected]].search.find(L"леса и скалы")!=wstring::npos);
-    if(!typed.empty()&&!results.empty()&&m.w>290&&!streetAlbum.empty()&&
+    const bool riverChoice=key.find(L"станционн")!=wstring::npos||key.find(L"архипов")!=wstring::npos||
+      key.find(L"бараки")!=wstring::npos||key.find(L"седова")!=wstring::npos||
+      key.find(L"коммунистич")!=wstring::npos||key.find(L"кладбищ")!=wstring::npos||
+      key.find(L"чехов")!=wstring::npos||key.find(L"библиотек")!=wstring::npos||
+      key.find(L"братская могила")!=wstring::npos||key==L"сок чусовой"||key==L"лион"||
+      key.find(L"аллея молодежи")!=wstring::npos||key.find(L"мурал")!=wstring::npos;
+    const bool western=!typed.empty()&&!results.empty()&&guide.places[results[selected]].surveyView.starts_with(L"west_");
+    if(western&&m.w>290&&!westAlbum.empty()){
+      button({m.x+11,y,191,36},L"Поездка на запад ↗",WestAlbum,1,-1,13);
+    }else if(!western&&!typed.empty()&&!results.empty()&&m.w>290&&!cityAlbum.empty()&&
+       !guide.places[results[selected]].surveyView.empty()){
+      button({m.x+11,y,198,36},L"Виды до и после ↗",CityAlbum,1,-1,13);
+    }else if(riverChoice&&!results.empty()&&m.w>290&&!riverAlbum.empty()){
+      button({m.x+11,y,198,36},L"Виды до и после ↗",RiverAlbum,1,-1,13);
+    }else if(!typed.empty()&&!results.empty()&&m.w>290&&!streetAlbum.empty()&&
        guide.places[results[selected]].search.find(L"улицы старого города")!=wstring::npos){
       button({m.x+11,y,231,36},L"Старый город до и после ↗",StreetAlbum,1,-1,13);
     }else if(!typed.empty()&&!results.empty()&&m.w>290&&
@@ -1096,6 +1156,12 @@ struct Viewer{
     if(GetFileAttributesW(educationAlbum.c_str())==INVALID_FILE_ATTRIBUTES)educationAlbum.clear();
     streetAlbum=path+L"\\Чусовой — Механическая и дворы.html";
     if(GetFileAttributesW(streetAlbum.c_str())==INVALID_FILE_ATTRIBUTES)streetAlbum.clear();
+    riverAlbum=path+L"\\Чусовой — Станционная и Архиповка.html";
+    if(GetFileAttributesW(riverAlbum.c_str())==INVALID_FILE_ATTRIBUTES)riverAlbum.clear();
+    cityAlbum=path+L"\\Чусовой — восемь прогулок.html";
+    if(GetFileAttributesW(cityAlbum.c_str())==INVALID_FILE_ATTRIBUTES)cityAlbum.clear();
+    westAlbum=path+L"\\Чусовой — на запад.html";
+    if(GetFileAttributesW(westAlbum.c_str())==INVALID_FILE_ATTRIBUTES)westAlbum.clear();
     oldAvailable=std::any_of(guide.places.begin(),guide.places.end(),[](const Spot& s){return s.search.find(L"улицы старого города")!=wstring::npos;});
     districtAvailable=std::any_of(guide.places.begin(),guide.places.end(),[](const Spot& s){return s.title==districtTitle;});
     districtAlbum=path+L"\\Новый город — улицы, дворы и дома.html";

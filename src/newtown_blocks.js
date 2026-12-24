@@ -16,7 +16,7 @@ import { cityBackwaterIds, cityBackwaterModel } from './city_backwater.js';
 import { citySouthendOpen } from './city_southend.js';
 import { citySouthendIds, citySouthendModel } from './city_southend.js';
 import { cityAllotmentsOpen } from './city_allotments.js';
-import { cityAllotmentsIds, cityAllotmentsModel } from './city_allotments.js';
+import { cityAllotmentsIds, cityAllotmentsModel, cityAllotmentsExtras } from './city_allotments.js';
 import { cityRenewIds, cityRenewModel } from './city_renew.js';
 import { citySideyardsOpen } from './city_sideyards.js';
 import { citySideyardsIds, citySideyardsModel } from './city_sideyards.js';
@@ -133,12 +133,15 @@ import { roadFinishes, yardFinish } from './newtown_streets_surface.js';
 import { northYards } from './newtown_northyards.js';
 import { busSites } from './bus_sites.js';
 import { mechanicalStreet } from './mechanical.js';
+import { frenchStreet } from './french.js';
+import { frenchBuilding } from './french_buildings.js';
 import { oldCourtyards } from './old_courtyards.js';
 import { oldApproaches } from './old_approaches.js';
 import { southYards } from './newtown_southyards.js';
 import { newtownParking } from './newtown_parking.js';
 import { newtownSquare } from './newtown_square.js';
 import { yunostiEastModel, yunostiEastExtras } from './newtown_yunosti_east.js';
+import { lysvaStreet } from './lys_north.js';
 import { newtownStops, stopReplacements } from './newtown_stops.js';
 import catalogue from './newtown_blocks.json';
 
@@ -163,6 +166,9 @@ export function neighbourhood(group,ground,{Triangles,polygon,collision,lamps=[]
   }
   function add(key,rings){
     if(stopReplacements.has(key)||key==='229819435')return true; // переезд у ДКЖ
+    if(key==='230568326'||key==='230586286'){
+      frenchBuilding(cellAt(...rings[0][0]),key,rings[0]);return true;
+    }
     if (foxBaseIds.has(key)){foxBaseModel(cellAt(...rings[0][0]),key,rings[0]);return true;}
     if (foxShopIds.has(key)){foxShopModel(cellAt(...rings[0][0]),key,rings[0]);return true;}
     if (foxTraktIds.has(key)){foxTraktModel(cellAt(...rings[0][0]),key,rings[0]);return true;}
@@ -257,10 +263,12 @@ export function neighbourhood(group,ground,{Triangles,polygon,collision,lamps=[]
     oldCourtyards(site,lamps);
     oldApproaches(site);
     mechanicalStreet(site);
+    frenchStreet(site);
     busSites(site);
     newtownParking(site);
     newtownSquare(site);
     newtownStops(site,lamps);
+    lysvaStreet(site);
     yunostiEastExtras(site);
     foxStreet(cellAt);
     foxLanes(cellAt);
@@ -274,6 +282,7 @@ export function neighbourhood(group,ground,{Triangles,polygon,collision,lamps=[]
     cityMillExtras(cellAt);
     cityFarmsExtras(cellAt);
     cityKamaExtras(cellAt);
+    cityAllotmentsExtras(cellAt);
     cityClinicExtras(cellAt);
     cityFlatsExtras(cellAt);
     for(const [key,cell] of cells){
@@ -282,6 +291,9 @@ export function neighbourhood(group,ground,{Triangles,polygon,collision,lamps=[]
         if(!cell[k].position.length)continue;
         yardFinish(cell[k],k);
         const mesh=cell[k].mesh(mat);
+        // Detail closures can keep the cell alive after its geometry has
+        // been packed. The mesh now owns independent typed buffers.
+        cell[k].position=[];cell[k].colors=[];cell[k].uv=[];
         mesh.name='Новый город · '+key+' · '+k;
         mesh.castShadow=k!=='paving'&&k!=='asphalt'&&k!=='sand'&&k!=='rubber';
         city.add(mesh);

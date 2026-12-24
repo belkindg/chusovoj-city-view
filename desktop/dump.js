@@ -42,7 +42,8 @@ class Buffer {
 async function relief(data,exported){
   const g=exported.ground, {size:[nx,nz],min,step}=data.terrain;
   const packets=new Buffer('raster');
-  await packets.add(new Uint32Array([1+g.patches.length]));
+  const w=g.west;
+  await packets.add(new Uint32Array([1+g.patches.length+w.patches.length]));
   async function grid(size,origin,s,scale,cells,height,rgb){
     if(height.length!==size[0]*size[1]||rgb.length!==height.length*3)throw Error('Недостаточно данных рельефа '+[size,origin,height.length,rgb.length]);
     await packets.add(new Uint32Array(size));
@@ -51,11 +52,12 @@ async function relief(data,exported){
     await packets.add(Float32Array.from(height,m=>m*scale));
     await packets.add(rgb);
   }
-  await grid([nx,nz],min,step,.1,[0,0,nx-1,nz-1],g.heights,g.colors);
-  for(const p of g.patches)await grid(p.size,p.min,p.step,.01,p.cells,p.heights,
+  await grid(w.size,w.min,step,.1,[0,0,w.size[0]-1,w.size[1]-1],w.heights,w.colors);
+  for(const p of w.patches)await grid(p.size,p.min,p.step,.01,p.cells,p.heights,p.colors);
+  for(const p of g.patches)await grid(p.size,p.min,p.step,.01,p.cells.map((n,i)=>i%2?n:n+w.join),p.heights,
     p.sub?exported.plotColours(p,g.colors,nx):p.colors??exported.decode(p.color));
   await packets.flush();
-  console.log('elevation tiles',g.patches.length);
+  console.log('elevation tiles',g.patches.length+w.patches.length);
 }
 async function nature(data,e){
   const out=new Buffer('trees');let count=0;
@@ -137,6 +139,14 @@ async function plan(data,drawMap){
   drawMap(canvas,{x:x+(4700+1510)/scale,z:z+(150+1360)/scale,studio:true,heading:0,era:'historic'},scale);
   if(canvas.width!==3020||canvas.height!==2720)throw new Error('Unexpected settlement map resolution');
   await write('peak',await new Promise(resolve=>canvas.toBlob(resolve,'image/png')));
+  // Keep the original pixel grid for the city and historical inset. The
+  // western bitmap ends exactly on its left edge at x = -9628.65.
+  const west=data.west.surface, width=west.join*4,height=(west.size[1]-1)*4;
+  canvas.style.width=width+'px';canvas.style.height=height+'px';
+  drawMap(canvas,{x:x-width*2.25,z:z+height*2.25,studio:true,heading:0,era:'modern'},4/18);
+  if(canvas.width!==width||canvas.height!==height)throw Error('Размер плана западной части');
+  await write('west',await new Promise(resolve=>canvas.toBlob(resolve,'image/png')));
+  console.log('west',canvas.width,canvas.height);
   canvas.remove();
 }
 const lut=Uint8Array.from({length:65537},(_,i)=>{
@@ -223,7 +233,7 @@ async function emit(mesh,mat,first,end,phase,which) {
   const pane=mat.name==='kosm10-glazing',light=mat.userData.plotLight;
   // Only the input stream uses the spare high byte. The native packer replaces
   // it with surface flags after choosing a draw distance for the triangle.
-  const silhouette=mesh.userData.mast?1<<24:0;
+  const silhouette=mesh.userData.mast?1<<24:mesh.userData.cliffFace?2<<24:0;
   // A reflector has its own planar camera. The other custom shaders cover
   // glass and water. The wallpaper keeps its original warm fill in shade.
   let flags=(mat.isMeshBasicMaterial?1:0)|(mat.side===THREE.DoubleSide?2:0)|(mesh.isReflector?128:pane?16384:mat.isShaderMaterial?4:0)

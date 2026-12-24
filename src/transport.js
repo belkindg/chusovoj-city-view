@@ -3,10 +3,12 @@ import { beam, shell } from './plant.js';
 import { hallDetails, wallText } from './plant_halls.js';
 import { track } from './plant_shops.js';
 import { splitPlantRails } from './plant_site.js';
+import { westernBridge } from './west_roads_bridge.js';
+import { kalinoRail } from './west_rail.js';
 import { railwayPower } from './rail_power.js';
 import { riverSeat } from './mostovaya.js';
 import { stationRail, isStationFootbridge } from './chusovskaya.js';
-import { platformTop } from './station_plan.js';
+import { chusovskayaPlatform } from './station_platform.js';
 import { skalnyIsland } from './skalny_pit_station.js';
 import { crossingIndex, crossingRoadProfile, drawCrossingRoad } from './earthworks.js';
 import lyamino from './lyamino.json';
@@ -324,6 +326,7 @@ function approachSteps(batch, axis, ground, station, side, edge) {
 }
 
 function roadSurface(batch, asphaltBatch, lines, axis, spec, ground) {
+  if(spec.west)return westernBridge(batch,asphaltBatch,lines,axis,spec,ground);
   const half = spec.width / 2, road = spec.main ? 3.5 : 3.72, profile = axis.stations;
   skin(asphaltBatch, axis, profile, [[-half, 0.179], [-road, 0.242], [0, 0.285], [road, 0.242], [half, 0.179]],
     [C.gravel, C.asphalt, C.asphalt, C.gravel]);
@@ -465,15 +468,15 @@ function inRing(ring, x, z) {
   return inSide;
 }
 
-function stationPlatform(batch, spec, axis, ground) {
+function stationPlatform(batch, spec, axis, ground, scene, Triangles) {
+  if (spec.name==='Чусовская') return chusovskayaPlatform(batch,spec,ground,scene,Triangles);
   const ring = [];
   for (let i = 0; i < spec.edge.length; i += 2) ring.push([spec.edge[i], spec.edge[i + 1]]);
-  const hall=spec.name==='Чусовская'&&spec.along[0]<0;
   const skalny = spec.name==='Скальный' && ring.length===14;
-  const height = hall ? ()=>platformTop : (x, z) => Math.max(ground(x, z) + 0.09, axis.point(axis.project([x, z]).s)[1] + spec.floor);
+  const height = (x, z) => Math.max(ground(x, z) + 0.09, axis.point(axis.project([x, z]).s)[1] + spec.floor);
   const p = ring.map(([x, z]) => [x, height(x, z), z]);
   const vertices = ring.map(([x, z]) => new THREE.Vector2(x, z));
-  const asphalt = paint(spec.name === 'Чусовская' ? '#a4a59c' : '#8e9084');
+  const asphalt = paint('#8e9084');
   const triangles = THREE.ShapeUtils.triangulateShape(vertices, []);
   for (const [a, b, c] of triangles) {
     batch.face(p[a], p[b], p[c], asphalt);
@@ -483,10 +486,6 @@ function stationPlatform(batch, spec, axis, ground) {
     const foot = ([x, y, z]) => [x, Math.min(y - 0.04, ground(x, z) - 0.06), z];
     batch.quad(a, b, foot(b), foot(a), C.concrete);
     beam(batch, up(a, -0.036), up(b, -0.036), 0.095, 0.081, C.white);
-    if(hall && b[0]>a[0] && (b[0]-a[0])>60){
-      const stripe=([x,y,z])=>[x+.296,y+.009,z-.404];
-      beam(batch,stripe(a),stripe(b),.14,.014,paint('#e9bf49'));
-    }
   }
   const [x, z] = spec.at, [u, v] = spec.along, y = height(x, z);
   const P = (s, q, h) => [x + u * s - v * q, y + h, z + v * s + u * q];
@@ -836,12 +835,14 @@ export function renderTransport(data, scene, ground, Triangles, asphaltMaterial,
     runningRails(rail, axis, spec, details);
     if (spec.bridge) {
       bridgeRail(formation, axis, spec, ground);
-      walking.push(deckWalking(axis, spec.bridge === 'chusovaya' ? 2.95 : spec.bridge === 'vilva' ? 2.52 : 1.98, 0.153, spec.bridge==='chusovaya', spec.bridge==='river'));
+      walking.push(deckWalking(axis, spec.bridge === 'chusovaya' ? 2.95 : spec.bridge === 'vilva' ? 2.52 : 1.98, 0.153, spec.bridge==='chusovaya'||spec.way==='121042549', spec.bridge==='river'));
     }
   }
-  railwayPower(overhead, specs, axes, alignment, skipped, urbanDecks, ground, obstructed);
+  const clearWest=kalinoRail(structure, details, ground, walking, data.westRail, specs, axes);
+  railwayPower(overhead, specs, axes, alignment, skipped, urbanDecks, ground,
+    clearWest ? (x,z)=>obstructed(x,z)||clearWest(x,z) : obstructed);
   for (const platform of data.platforms) walking.push(stationPlatform(structure, platform, axes[platform.track],
-    platform.name==='Чусовская'?crossingGround:ground));
+    platform.name==='Чусовская'?crossingGround:ground,scene,Triangles));
   if (!crossings) for (const crossing of data.crossings) levelCrossing(structure, crossing, ground);
   else {
     const approaches = new Triangles(), decks = new Triangles();

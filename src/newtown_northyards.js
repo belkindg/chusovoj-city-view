@@ -1,4 +1,7 @@
 import data from './newtown_northyards.json';
+import {align6Yard} from './komm_6_yard.js';
+import {alignKosmoYards,kosmoSteps} from './kosmo_yards.js';
+export {kosmoGrades} from './kosmo_yards.js';
 import {sportsCourt,openPitch} from './newtown_northyards_sport.js';
 import {playForm} from './newtown_northyards_play.js';
 import {smallForms,border} from './newtown_northyards_yard.js';
@@ -29,6 +32,13 @@ export const northYardGrade = {
   }
 };
 
+align6Yard(data);
+alignKosmoYards(data);
+// У 6/5 здесь пешеходный подход к библиотеке Чехова с клумбой и пандусом.
+// Удаляем из схемы двора и сам карман, и его бордюр.
+data.groups=data.groups.filter(([type,x,z])=>!(type==='car'&&x===-385.32&&z===1867.43));
+data.patches=data.patches.filter(([type,xy])=>!(type==='bay'&&xy[0]===-381.62&&xy[1]===1868.11));
+data.rim=data.rim.filter(([x,z])=>!(x===-381.62&&z===1868.12));
 export const northTrees=data.trees;
 const cleared=new Set(data.cleared.map(([x,z])=>x+','+z));
 export function northKeepTree(x,z){
@@ -38,6 +48,7 @@ export function northKeepTree(x,z){
 const playKinds=new Set(['tube','tower','truck','swing','ladder','bar','circle','boat','sandbox','board']);
 export function northYards(cellAt){
   yardGround(cellAt,data);
+  kosmoSteps(cellAt);
   sportsCourt(cellAt,court,courtHeight);
   openPitch(cellAt);
   for(const [type,p,q,n] of data.rows)border(cellAt(...p),type,p,q,n);

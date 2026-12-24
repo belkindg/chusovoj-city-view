@@ -105,7 +105,11 @@ export function registryGate(c,f,m){
 export function lionShop(c,f,s,top){
   // Коммунистическая, 12А. The short flight descends along the wall.
   // Keep the front handrail out of the approach to the stairs.
-  const b=c.b,w=f.length,u=w*.496,y=.689;
+  const b=c.b,w=f.length,u=w*s.door;
+  const rise=Math.max(.689,...[u-1.786,u,u+1.786].flatMap(x=>[.18,2.251].map(z=>{
+    const [X,Y,Z]=f.point(x,0,z);
+    return c.at(X,Z)-Y+.153;
+  })));
   const roof=paint('#9f4242'),stone=paint('#917e6c'),frame=paint('#71463b');
   const t=top+.257,g=t+1.23,depth=1.41,r=1.495;
   for(const x of [u-r,u+r]){
@@ -122,14 +126,26 @@ export function lionShop(c,f,s,top){
   for(let j=0;j<24;j++)b.face(f.point(u-1.362,top+.577,1.604),p(j),p(j+1),trim);
   letters(c,f,u-1.356,top+.572,1.627,.491,.239,'8 – 23','#8c3c43','round','#733d3e');
   for(const x of [1.014,4.568])beam(b,f.point(x,s.height-.059,.064),f.point(x,s.height+.654,.064),.042,.049,metal);
-  block(b,f,.583,4.921,s.height+.074,s.height+.682,-.016,.149,paint('#443333'));
+  block(b,f,.583,4.921,s.height+.074,s.height+.682,-.016,.149,paint('#392c2c'));
+  for(const v of [1.22,3.916]){
+    beam(b,f.point(v,s.height+.577,.083),f.point(v,s.height+.915,.444),.029,.029,metal);
+    block(b,f,v-.138,v+.138,s.height+.842,s.height+.925,.368,.558,metal);
+  }
+  for(const x of [w*.614,w*.762,w*.891]){
+    block(b,f,x-.087,x+.087,s.height-.124,s.height+.505,-4.876,-4.701,metal);
+    block(b,f,x-.138,x+.138,s.height+.457,s.height+.547,-4.913,-4.654,basaltTone);
+  }
   letters(c,f,2.752,s.height+.374,.183,3.882,.376,'COFFEE  HOUSE','#f1eadb');
-  for(const x of [w*.23,w*.611,w*.764,w*.902])light(c,f,x,1.158,1.064,1.419,1,Math.floor(x),frame,.054);
+  for(const x of [w*.231,w*.61,w*.759,w*.901])light(c,f,x,1.158,.967,1.419,1,Math.floor(x),frame,.054,true);
   block(b,f,.412,3.365,.73,2.545,-.014,.074,paint('#645345'));
-  letters(c,f,1.883,2.188,.102,2.727,.381,'АВТО    СПЕКТР','#ffbf55','slant');
+  letters(c,f,1.883,2.262,.102,2.67,.335,'АВТО    СПЕКТР','#ffbf55','slant');
   letters(c,f,1.898,1.662,.103,2.627,.272,'ВСЁ ДЛЯ РЕМОНТА','#f1e3c3');
   letters(c,f,1.891,1.219,.104,2.648,.341,'АВТОМОБИЛЯ','#f7eec7');
-  entry(c,f,u,y,1.769,2.188,'#8a5b39',.097,false,false,true);
+  const y=entry(c,f,u,rise,1.391,2.148,'#986136',.097,false,false,true);
+  for(const x of [u-.437,u-.144,u+.15,u+.439]){
+    block(b,f,x-.038,x+.038,t-.262,t+.082,1.504,1.61,trim);
+  }
+  for(const v of [2.764,2.958])beam(b,f.point(u+1.036,v,.021),f.point(u+1.036,v,1.427),.034,.041,frame);
   board(c,f,u-1.204,2.067,.074,.415);
   // Turn the wall frame through 90° so that both the tread geometry and
   // the height lookup start at the left end of the landing.
@@ -140,9 +156,11 @@ export function lionShop(c,f,s,top){
   beam(b,f.point(u-1.773,y+.878,2.18),f.point(u+1.766,y+.878,2.18),.054,.052,frame);
   beam(b,f.point(u+1.767,y+.883,2.18),f.point(u+1.767,y+.882,.092),.046,.041,frame);
   block(b,f,u-1.781,u+1.782,-.361,y-.035,2.242,2.282,stone);
-  for(let i=1;i<9;i++){
-    const t=u-1.78+i*.397;
-    beam(b,f.point(t,.04,2.283),f.point(t+.049,y-.045,2.283),.031,.026,basaltTone);
+  for(let i=1;i<10;i++){
+    const t=u-1.78+i*.356,x=t+.084*Math.sin(i*5);
+    beam(b,f.point(t,-.05,2.283),f.point(x,y*.47,2.283),.029,.023,basaltTone);
+    beam(b,f.point(x,y*.47,2.283),f.point(t-.122,y-.063,2.283),.027,.022,basaltTone);
+    if(i<9)beam(b,f.point(x,y*.47,2.283),f.point(t+.368,y*.55,2.283),.024,.019,basaltTone);
   }
   const rect=[[u-4.973,.017],[u+2.132,.017],[u+2.132,2.461],[u-4.973,2.461]];
   pad(c,rect.map(([x,d])=>xz(f.point(x,0,d))),'#a69c8e',.064);

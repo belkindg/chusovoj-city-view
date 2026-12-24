@@ -1,0 +1,975 @@
+[
+ {
+  "tag":"villages1tim",
+  "title":"Тимкино",
+  "subtitle":"Поворот дороги у леса",
+  "aliases":[],
+  "pose":[
+   -39411.7,
+   6385.8,
+   1.7,
+   303,
+   3,
+   55
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.234920%2C57.136202&zoom=18&basemap=satellite",
+  "caption":"Усадьбы у изгиба грунтовой дороги. За ними проходит лесная кромка по речке Усолке."
+ },
+ {
+  "tag":"villages1timair",
+  "title":"Тимкино сверху",
+  "subtitle":"Поля и поворот на Андрюково",
+  "aliases":[],
+  "pose":[
+   -39320.0,
+   6562.0,
+   79,
+   326,
+   -31,
+   46
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.233338%2C57.137765&zoom=18&basemap=satellite",
+  "caption":"На обочине длинный двор, огороды через дорогу и отдельный дом у южной развилки."
+ },
+ {
+  "tag":"villages1timfarm",
+  "title":"Хоздвор Тимкино",
+  "subtitle":"У старой развилки",
+  "aliases":[],
+  "pose":[
+   -39056.2,
+   6512.3,
+   33.44,
+   211,
+   -16,
+   47
+  ],
+  "source":"https://livingatlas.arcgis.com/wayback/#active=11952&mapCenter=57.1414,58.2329,18",
+  "caption":"Между селом и дорогой стоял хозяйственный корпус с боковым крылом. За ним видны изгороди и ещё две постройки."
+ },
+ {
+  "tag":"villages1timhouse",
+  "title":"У длинного дома в Тимкино",
+  "subtitle":"Поворот у усадьбы",
+  "aliases":[],
+  "pose":[
+   -39408.77,
+   6378.89,
+   2.22,
+   274,
+   3,
+   57
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.234982%2C57.136252&zoom=18&basemap=satellite",
+  "caption":"Часть дома обращена к проезду окнами, хозяйственная половина выходит к огородам. За ними дорога к Андрюково."
+ },
+ {
+  "tag":"villages1and",
+  "title":"Андрюково",
+  "subtitle":"От развилки к старой части",
+  "aliases":[],
+  "pose":[
+   -39473.0,
+   5939.0,
+   2.11,
+   111,
+   4,
+   56
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.238931%2C57.135157&zoom=18&basemap=satellite",
+  "caption":"У поворота улица огибает дома двумя ветвями. За нижним рядом видны поля, лес и излучина Усолки."
+ },
+ {
+  "tag":"villages1andair",
+  "title":"Андрюково сверху",
+  "subtitle":"По берегу Усолки",
+  "aliases":[],
+  "pose":[
+   -39379.0,
+   6082.0,
+   127,
+   313,
+   -23,
+   45
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.237648%2C57.136759&zoom=18&basemap=satellite",
+  "caption":"Усадьбы вытянуты вдоль холма от развилки на востоке до старого западного ряда."
+ },
+ {
+  "tag":"villages1andwest",
+  "title":"Голубята",
+  "subtitle":"Западный край Андрюково",
+  "aliases":[],
+  "pose":[
+   -39877.0,
+   5742.0,
+   1.7,
+   268,
+   2,
+   51
+  ],
+  "source":"https://mapo40.narod.ru/map1/index067.html",
+  "caption":"На старых картах у западных дворов встречается отдельное название Голубята."
+ },
+ {
+  "tag":"villages1andapiary",
+  "title":"У западных дворов Андрюково",
+  "subtitle":"Вид на Голубята",
+  "aliases":[],
+  "pose":[
+   -39965.8,
+   5771.9,
+   21,
+   298,
+   -18,
+   53
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.240432%2C57.126757&zoom=18&basemap=satellite",
+  "caption":"Длинный западный двор разделён на сад, избу под красной крышей и парники. На склоне стоят ульи."
+ },
+ {
+  "tag":"villages1andgable",
+  "title":"Два кровельных ската в Голубятах",
+  "subtitle":"Дом и крытый двор",
+  "aliases":[],
+  "pose":[
+   -39923.0,
+   5749.0,
+   3.72,
+   146,
+   -3,
+   51
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.240637%2C57.127487&zoom=18&basemap=satellite",
+  "caption":"У дома тёмный конёк и красная односкатная пристройка, под ней въезд во двор."
+ },
+ {
+  "tag":"villages1andblue",
+  "title":"Голубята у парников",
+  "subtitle":"Синяя кровля и светлая веранда",
+  "aliases":[],
+  "pose":[
+   -39931.0,
+   5744.0,
+   4.4,
+   208,
+   -3,
+   51
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.240682%2C57.127350&zoom=18&basemap=satellite",
+  "caption":"Выступы ошитой веранды огибают два фасада. На запад от неё идут огороды и парники."
+ },
+ {
+  "tag":"villages1andfield",
+  "title":"Андрюково у поворота к Тимкино",
+  "subtitle":"Старые дворы у полевых дорог",
+  "aliases":[],
+  "pose":[
+   -39397.88,
+   5924.72,
+   27.41,
+   241,
+   -19,
+   48
+  ],
+  "source":"https://livingatlas.arcgis.com/wayback/#active=645&mapCenter=57.135,58.239,18",
+  "caption":"У красной кровли сходятся два просёлка. За поворотом восстановлены старые дворы, заметные на архивных снимках."
+ },
+ {
+  "tag":"villages1andcross",
+  "title":"Нижний проезд Андрюково",
+  "subtitle":"Дома у развилки",
+  "aliases":[],
+  "pose":[
+   -39563.52,
+   5855.0,
+   1.8,
+   318,
+   3,
+   58
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.239686%2C57.133614&zoom=18&basemap=satellite",
+  "caption":"Нижняя дорога отходит от главной петлёй. Между банями и огородами на склоне два ряда домов."
+ },
+ {
+  "tag":"villages1sh",
+  "title":"Шушпанка",
+  "subtitle":"Верхняя улица",
+  "aliases":[
+   "Глухая Шушпанка",
+   "Верхняя улица, Шушпанка"
+  ],
+  "pose":[
+   -28334.0,
+   2731.2,
+   1.7,
+   247,
+   1,
+   57
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.267730%2C57.325029&zoom=18&basemap=satellite",
+  "caption":"Верхняя улица пересекает склон наискосок. На её южной стороне видна усадьба с красной крышей."
+ },
+ {
+  "tag":"villages1shair",
+  "title":"Шушпанка сверху",
+  "subtitle":"С западной стороны",
+  "aliases":[],
+  "pose":[
+   -28539.0,
+   2881.0,
+   95,
+   48,
+   -26,
+   44
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.266385%2C57.321534&zoom=18&basemap=satellite",
+  "caption":"У развилки начинается Верхняя улица, вторая дорога огибает деревню со стороны трассы."
+ },
+ {
+  "tag":"villages1shfarm",
+  "title":"Старая ферма на Верхней",
+  "subtitle":"Шушпанка, северный съезд",
+  "aliases":[],
+  "pose":[
+   -28500.67,
+   2624.71,
+   44.82,
+   37,
+   -27,
+   57
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.268686%2C57.322188&zoom=18&basemap=satellite",
+  "caption":"На зимнем снимке 2005 года у северной дороги видны два ряда секций старого корпуса. На более поздних кадрах от него осталась только светлая площадка."
+ },
+ {
+  "tag":"villages1te",
+  "title":"Тёмная",
+  "subtitle":"По Медовой улице",
+  "aliases":[
+   "Темная",
+   "Медовая улица в Тёмной"
+  ],
+  "pose":[
+   -21641.5,
+   -205.2,
+   1.7,
+   227,
+   3,
+   52
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.294092%2C57.439107&zoom=18&basemap=satellite",
+  "caption":"Дома по обеим сторонам просёлка, за ними теплицы, грядки и сады. Внизу у поворота виден дом под синей крышей."
+ },
+ {
+  "tag":"villages1teair",
+  "title":"Тёмная сверху",
+  "subtitle":"Медовая, Кедровая и Родниковая",
+  "aliases":[],
+  "pose":[
+   -21489.0,
+   -137.0,
+   112,
+   302,
+   -26,
+   46
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.293480%2C57.441706&zoom=18&basemap=satellite",
+  "caption":"Три параллельные улицы развернуты по склону. За Родниковой протекает Боярка."
+ },
+ {
+  "tag":"villages1tehoney",
+  "title":"Медовая улица",
+  "subtitle":"Тёмная у синей крыши",
+  "aliases":[],
+  "pose":[
+   -21705.7,
+   -135.6,
+   6.56,
+   32,
+   -5,
+   51
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.293467%2C57.438012&zoom=18&basemap=satellite",
+  "caption":"Короткий ряд домов с длинными крытыми дворами выходит на тихую грунтовую улицу."
+ },
+ {
+  "tag":"villages1mo",
+  "title":"Мохнутино",
+  "subtitle":"Улица Куликова",
+  "aliases":[],
+  "pose":[
+   -22517.6,
+   881.0,
+   1.7,
+   95,
+   2,
+   55
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.284341%2C57.424173&zoom=18&basemap=satellite",
+  "caption":"Несколько жилых дворов у изгиба дороги. За красными крышами деревня спускается к Боярке."
+ },
+ {
+  "tag":"villages1moair",
+  "title":"Мохнутино сверху",
+  "subtitle":"Дорога и усадьбы",
+  "aliases":[],
+  "pose":[
+   -22386.0,
+   983.0,
+   60,
+   319,
+   -26,
+   54
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.283425%2C57.426416&zoom=18&basemap=satellite",
+  "caption":"Участки по обеим сторонам дороги. За ближними дворами видна отдельная усадьба на склоне."
+ },
+ {
+  "tag":"villages1molower",
+  "title":"Мохнутино у нижнего проезда",
+  "subtitle":"Старые дворы",
+  "aliases":[],
+  "pose":[
+   -22482.26,
+   927.73,
+   3.16,
+   225,
+   1,
+   49
+  ],
+  "source":"https://livingatlas.arcgis.com/wayback/#active=11952&mapCenter=57.4242,58.2837,18",
+  "caption":"Вторая колея огибает огороды внизу склона. Крыши двух старых дворов хорошо видны на зимнем снимке 2005 года."
+ },
+ {
+  "tag":"villages1bo",
+  "title":"Борисово",
+  "subtitle":"Трактовая у Шеинского переулка",
+  "aliases":[
+   "Борисово на Чусовой"
+  ],
+  "pose":[
+   -19133.89,
+   801.76,
+   1.87,
+   21.7,
+   4.13,
+   48
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.285052%2C57.481850&zoom=18&basemap=satellite",
+  "caption":"У поворота высокого берега дорога проходит мимо красной крыши. Между рекой и лесом помещается один ряд усадеб."
+ },
+ {
+  "tag":"villages1boair",
+  "title":"Борисово сверху",
+  "subtitle":"Два ряда у реки",
+  "aliases":[],
+  "pose":[
+   -19645.0,
+   1177.0,
+   176,
+   48,
+   -20,
+   42
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.281683%2C57.473138&zoom=18&basemap=satellite",
+  "caption":"В западной части дворы спускаются от Полевой к Трактовой. Восточная улица тянется вдоль Чусовой."
+ },
+ {
+  "tag":"villages1bolane",
+  "title":"Зелёная улица",
+  "subtitle":"Внутри Борисово",
+  "aliases":[],
+  "pose":[
+   -19663.0,
+   780.6,
+   1.7,
+   88,
+   3,
+   53
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.285242%2C57.472831&zoom=18&basemap=satellite",
+  "caption":"Между оградами узкая грунтовая дорога. Поперечные проезды выходят к Трактовой."
+ },
+ {
+  "tag":"villages1boupper",
+  "title":"Дома Верхней улицы",
+  "subtitle":"Борисово, у развилки",
+  "aliases":[],
+  "pose":[
+   -19957.83,
+   780.48,
+   1.96,
+   335,
+   1,
+   51
+  ],
+  "source":"https://uralstalker.com/pdf/2018/1804.pdf#page=42",
+  "caption":"У трёх похожих срубов входы в торцах. Синие наличники сделаны по фотографии Борисово из «Уральского следопыта» за 2018 год. Точный адрес дома на снимке неизвестен."
+ },
+ {
+  "tag":"villages1bogreen",
+  "title":"Между Верхней и Зелёной",
+  "subtitle":"Борисово, у полей",
+  "aliases":[],
+  "pose":[
+   -19812.78,
+   751.3,
+   13.43,
+   124,
+   -14,
+   47
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.285505%2C57.470278&zoom=18&basemap=satellite",
+  "caption":"За поворотом Зелёной видны восстановленные дворы у огородов. За ними прямая грунтовка выходит к реке."
+ },
+ {
+  "tag":"villages1boshiban",
+  "title":"Шибановский переулок",
+  "subtitle":"Борисово, спуск к Трактовой",
+  "aliases":[],
+  "pose":[
+   -19056.73,
+   662.33,
+   1.83,
+   170,
+   2,
+   52
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.286304%2C57.483166&zoom=18&basemap=satellite",
+  "caption":"За длинным срубом с крыльцом виден дом под синей крышей. За поворотом переулок выходит на Трактовую."
+ },
+ {
+  "tag":"villages1ku",
+  "title":"Кучино",
+  "subtitle":"Поворот на Набережную улицу",
+  "aliases":[],
+  "pose":[
+   -22098.88,
+   2347.77,
+   2.43,
+   291,
+   2,
+   54
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.271172%2C57.431310&zoom=18&basemap=satellite",
+  "caption":"В северной части деревни у Боярки от Дорожной отходят Дачная и Набережная улицы."
+ },
+ {
+  "tag":"villages1kuair",
+  "title":"Кучино сверху",
+  "subtitle":"Боярка и Чусовая",
+  "aliases":[],
+  "pose":[
+   -22292.0,
+   3689.0,
+   199,
+   17,
+   -22,
+   44
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.259131%2C57.428018&zoom=18&basemap=satellite",
+  "caption":"Вдоль Дорожной улицы деревня вытянулась от полей и огородов до берега Чусовой."
+ },
+ {
+  "tag":"villages1kutaiga",
+  "title":"Таёжная улица",
+  "subtitle":"Кучино у опушки",
+  "aliases":[],
+  "pose":[
+   -22255.28,
+   3039.28,
+   3.38,
+   306,
+   0,
+   50
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.264964%2C57.428644&zoom=18&basemap=satellite",
+  "caption":"Ряд домов спускается вдоль короткой улицы к лесу. На другой стороне начинается территория музея."
+ },
+ {
+  "tag":"villages1kufap",
+  "title":"ФАП в Кучино",
+  "subtitle":"Калитка и пандус",
+  "aliases":[
+   "Фельдшерско-акушерский пункт, Кучино"
+  ],
+  "pose":[
+   -22234.32,
+   2331.54,
+   1.48,
+   201,
+   -1.2,
+   47
+  ],
+  "source":"https://bezbarierov.permkrai.ru/node/20908",
+  "caption":"У крыльца вдоль фасада идёт металлический пандус. Скамейка стоит справа от калитки. Место медпункта приблизительно определено по снимкам двора."
+ },
+ {
+  "tag":"villages1kupond",
+  "title":"Пруд на Набережной",
+  "subtitle":"Кучино, между Дачной и Набережной",
+  "aliases":[],
+  "pose":[
+   -22070.82,
+   2341.64,
+   14.32,
+   56,
+   -17,
+   54
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.271227%2C57.431789&zoom=18&basemap=satellite",
+  "caption":"Две округлые части пруда соединены узкой перемычкой. Светлая дорожка повторяет изгибы берега."
+ },
+ {
+  "tag":"villages1kucorner",
+  "title":"На углу Дорожной и Таёжной",
+  "subtitle":"Двухэтажные дома у поворота",
+  "aliases":[],
+  "pose":[
+   -22040.36,
+   3074.19,
+   16.6,
+   291,
+   -14,
+   53
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.264651%2C57.432308&zoom=18&basemap=satellite",
+  "caption":"Напротив красных крыш Дорожной стоят длинный светлый дом на Таёжной и ряд небольших гаражей."
+ },
+ {
+  "tag":"villages1kubank",
+  "title":"Крайние дворы Кучино",
+  "subtitle":"У Чусовой",
+  "aliases":[],
+  "pose":[
+   -22427.28,
+   3832.89,
+   17.13,
+   61,
+   -12,
+   53
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.257839%2C57.425712&zoom=18&basemap=satellite",
+  "caption":"К синей кровле ведёт дорожка с двумя поворотами. Длинная постройка у воды ещё видна на снимке 2005 года."
+ },
+ {
+  "tag":"villages1goreast",
+  "title":"Горная Шушпанка",
+  "subtitle":"Восточная группа домов",
+  "aliases":[
+   "Шушпанка восточная"
+  ],
+  "pose":[
+   -27420.9,
+   1901.4,
+   6.44,
+   328,
+   -7,
+   49
+  ],
+  "source":"https://mapo40.narod.ru/map1/index067.html",
+  "caption":"От второго съезда с трассы просёлок поднимается к отдельной группе дворов."
+ },
+ {
+  "tag":"villages1gorlower",
+  "title":"Горная Шушпанка у развилки",
+  "subtitle":"Старые дворы",
+  "aliases":[],
+  "pose":[
+   -27258.57,
+   2034.2,
+   34.6,
+   329,
+   -23,
+   56
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.273988%2C57.343360&zoom=18&basemap=satellite",
+  "caption":"На развилке сохранили дворы, которые ещё видны на летнем снимке 2016 года. Западный проезд огибает деревню по линии колеи на снегу в феврале 2005-го."
+ },
+ {
+  "tag":"villages1kus",
+  "title":"Экопоселение Кушма",
+  "subtitle":"У выезда из берёзовой рощи",
+  "aliases":[
+   "Кушма",
+   "ДПК Кушма"
+  ],
+  "pose":[
+   -47685.0,
+   5371.0,
+   1.7,
+   156,
+   1,
+   53
+  ],
+  "source":"https://kushma.ru/about/",
+  "caption":"Гравийные дороги выходят на южный склон. На границах участков в Кушме высаживают живые изгороди."
+ },
+ {
+  "tag":"villages1kusair",
+  "title":"Поляна Кушмы",
+  "subtitle":"Сады и участки над Прямочной",
+  "aliases":[],
+  "pose":[
+   -47289.0,
+   5846.0,
+   161,
+   307,
+   -23,
+   48
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.239766%2C57.001928&zoom=18&basemap=satellite",
+  "caption":"На поляне видны сады, грядки и небольшие группы домов. Часть участков скрыта среди берёз севернее поляны."
+ },
+ {
+  "tag":"villages1kussouth",
+  "title":"Южный склон Кушмы",
+  "subtitle":"Сады за общей поляной",
+  "aliases":[],
+  "pose":[
+   -47563.0,
+   5609.0,
+   1.7,
+   168,
+   0,
+   55
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.241894%2C56.997258&zoom=18&basemap=satellite",
+  "caption":"Между домами оставлены луга, по краям участков посажены ряды деревьев."
+ },
+ {
+  "tag":"villages1kuship",
+  "title":"Кушма у зелёной крыши",
+  "subtitle":"Дом на южном склоне",
+  "aliases":[],
+  "pose":[
+   -47563.91,
+   5684.72,
+   2.08,
+   46,
+   3,
+   48
+  ],
+  "source":"https://kushma.ru/about/",
+  "caption":"Светлая обшивка, угловое остекление и две трубы восстановлены по фотографиям Кушмы. Выше дома тянется берёзовая роща."
+ },
+ {
+  "tag":"villages1gla",
+  "title":"Глазуново",
+  "subtitle":"Дорога среди полей",
+  "aliases":[],
+  "pose":[
+   -39944.0,
+   7139.0,
+   2.61,
+   156,
+   2,
+   51
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.228158%2C57.127129&zoom=18&basemap=satellite",
+  "caption":"Дворы по обе стороны дороги. За ними склон к Усолке и длинные лесополосы."
+ },
+ {
+  "tag":"villages1glaair",
+  "title":"Глазуново сверху",
+  "subtitle":"Перелески у Усолки",
+  "aliases":[],
+  "pose":[
+   -40082.0,
+   7288.0,
+   114,
+   46,
+   -39,
+   54
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.226820%2C57.124776&zoom=18&basemap=satellite",
+  "caption":"Небольшой ряд усадеб. К югу, у рощи, стоит дом с красной крышей."
+ },
+ {
+  "tag":"villages1glafirst",
+  "title":"У ворот в Глазуново",
+  "subtitle":"Северный двор",
+  "aliases":[],
+  "pose":[
+   -39957.0,
+   7123.7,
+   2.22,
+   334,
+   4,
+   47
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.228295%2C57.126907&zoom=18&basemap=satellite",
+  "caption":"На одной стороне проезда стоит изба со светлым скатом кровли и пристройками во дворе."
+ },
+ {
+  "tag":"villages1glafarm",
+  "title":"Глазуново у старой фермы",
+  "subtitle":"Рыжая кровля у лесополосы",
+  "aliases":[],
+  "pose":[
+   -39924.43,
+   7168.33,
+   27.8,
+   128,
+   -14,
+   47
+  ],
+  "source":"https://livingatlas.arcgis.com/wayback/#active=645&mapCenter=57.1285,58.2274,18",
+  "caption":"Длинный хозяйственный корпус с боковым пристроем восстановлен по архивным снимкам. Рядом шла грунтовка к деревне."
+ },
+ {
+  "tag":"villages1glagrove",
+  "title":"За лесополосой в Глазуново",
+  "subtitle":"Южный двор",
+  "aliases":[],
+  "pose":[
+   -39967.93,
+   7314.18,
+   2.31,
+   104,
+   3,
+   54
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.226585%2C57.126721&zoom=18&basemap=satellite",
+  "caption":"У дальней поляны дом под красным железом, огород и сруб на другой стороне дороги."
+ },
+ {
+  "tag":"villages1bra",
+  "title":"Брагино",
+  "subtitle":"Тропа у лесной полосы",
+  "aliases":[],
+  "pose":[
+   -38171.0,
+   9220.0,
+   2.7,
+   132,
+   1,
+   49
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.209476%2C57.157351&zoom=18&basemap=satellite",
+  "caption":"К восточным дворам ведёт просёлок между берёзами. Огород закрыт рядом молодых деревьев."
+ },
+ {
+  "tag":"villages1braair",
+  "title":"Брагино сверху",
+  "subtitle":"Поля у леса",
+  "aliases":[],
+  "pose":[
+   -38098.0,
+   9340.0,
+   74,
+   319,
+   -30,
+   51
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.208398%2C57.158595&zoom=18&basemap=satellite",
+  "caption":"Просёлок со стороны полей поворачивает к нескольким дворам на краю лесной полосы."
+ },
+ {
+  "tag":"villages1brarow",
+  "title":"Крытый двор Брагино",
+  "subtitle":"Длинная изба на восточном берегу",
+  "aliases":[],
+  "pose":[
+   -38285.0,
+   9240.0,
+   2.81,
+   53,
+   1,
+   48
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.209296%2C57.155407&zoom=18&basemap=satellite",
+  "caption":"С южной стороны над домом и хозяйственными воротами тянется один длинный скат кровли."
+ },
+ {
+  "tag":"villages1braznovaya",
+  "title":"Новая",
+  "subtitle":"Западные дворы Брагино",
+  "aliases":[
+   "Брагино, Новая",
+   "Брагино у Усолки"
+  ],
+  "pose":[
+   -38865.8,
+   9425.41,
+   20.7,
+   39,
+   -17,
+   49
+  ],
+  "source":"https://mapo40.narod.ru/map1/index067.html",
+  "caption":"Название «Новая» подписано на карте 1987 года у дороги вдоль Усолки. Нынешний двор закрыт с севера ровным рядом деревьев."
+ },
+ {
+  "tag":"villages1braz",
+  "title":"Брагино на западном берегу",
+  "subtitle":"Усадьбы у Усолки",
+  "aliases":[
+   "Брагино запад",
+   "Брагино западная часть"
+  ],
+  "pose":[
+   -38938.71,
+   9149.44,
+   24.6,
+   48,
+   -12,
+   48
+  ],
+  "source":"https://mapo40.narod.ru/map1/index067.html",
+  "caption":"Просёлок проходит у тёмных кровель, поворачивает у огородов и спускается к речке."
+ },
+ {
+  "tag":"villages1brazcottage",
+  "title":"Брагино у леса",
+  "subtitle":"Дом под синим железом",
+  "aliases":[],
+  "pose":[
+   -38966.0,
+   9087.4,
+   2.64,
+   47,
+   1,
+   56
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.210666%2C57.143799&zoom=18&basemap=satellite",
+  "caption":"За длинным домом разбиты грядки, а у стены леса кончается первый переулок."
+ },
+ {
+  "tag":"villages1brazbend",
+  "title":"Старый двор у Усолки",
+  "subtitle":"Брагино на берегу",
+  "aliases":[],
+  "pose":[
+   -38671.29,
+   9460.62,
+   8.87,
+   123,
+   -7,
+   48
+  ],
+  "source":"https://livingatlas.arcgis.com/wayback/#active=645&mapCenter=57.1496,58.2071,18",
+  "caption":"За дальними огородами сохранились следы двора у поворота реки. Очертания прежней постройки видны на архивных снимках."
+ },
+ {
+  "tag":"villages1sich",
+  "title":"Сычи",
+  "subtitle":"Бывшая деревня над Усолкой",
+  "aliases":[],
+  "pose":[
+   -38487.89,
+   5002.87,
+   3.68,
+   310,
+   -2,
+   48
+  ],
+  "source":"https://livingatlas.arcgis.com/wayback/#active=239&mapCenter=57.15157,58.24756,18",
+  "caption":"Одинокий двор у опушки восстановлен по снимку от 22 августа 2016 года. Светлая крыша избы примыкает к меньшему хозяйственному объёму."
+ },
+ {
+  "tag":"villages1glade",
+  "title":"Поляна за Шушпанкой",
+  "subtitle":"Двор у дальней дороги",
+  "aliases":[],
+  "pose":[
+   -27375.0,
+   135.0,
+   34.3,
+   24,
+   -17,
+   48
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.291038%2C57.341375&zoom=18&basemap=satellite",
+  "caption":"У края леса стоят длинные постройки. Между ними видны ряды заготовленного леса, а вдоль опушки идёт колея."
+ },
+ {
+  "tag":"villages1stopveranda",
+  "title":"Дом у поворота на Тимкино",
+  "subtitle":"Веранда со стороны трассы",
+  "aliases":[],
+  "pose":[
+   -37461.0,
+   8068.0,
+   1.7,
+   195,
+   1,
+   33
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=pano&pano=vwsv56A9J0K-54upDaXdag&heading=182.99&pitch=2&fov=44",
+  "caption":"С шоссе хорошо видно длинную веранду с деревянными раскосами. За домом отходит боковой проезд со стоянкой."
+ },
+ {
+  "tag":"villages1yardlogs",
+  "title":"Склад леса у дороги на Тимкино",
+  "subtitle":"Штабели между полями",
+  "aliases":[],
+  "pose":[
+   -38080.0,
+   7365.0,
+   59,
+   320,
+   -26,
+   51
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=map&center=58.226129%2C57.158902&zoom=18&basemap=satellite",
+  "caption":"Вдоль опушки лежат ряды брёвен. Петля за сторожками восстановлена по съёмке 2016 года."
+ },
+ {
+  "tag":"villages1oil",
+  "title":"Бабушка пермской нефти",
+  "subtitle":"Стела у поворота на Верхнечусовские Городки",
+  "aliases":[
+   "Памятник первой нефти",
+   "Пермская нефть",
+   "Стела нефтяникам",
+   "Капля нефти"
+  ],
+  "pose":[
+   -39125.6,
+   8767.5,
+   1.7,
+   0.5,
+   0,
+   42
+  ],
+  "source":"https://bskportal.ru/history/pamjatnik-babushka-permskoj-nefti",
+  "caption":"На пьедестале капля нефти в металлических дугах. Памятный знак поставили в 2009 году, к 80-летию открытия нефти у Верхнечусовских Городков."
+ },
+ {
+  "tag":"villages1oilroad",
+  "title":"Поворот на Верхнечусовские Городки",
+  "subtitle":"На шоссе Пермь — Чусовой",
+  "aliases":[],
+  "pose":[
+   -39141.9,
+   8704.5,
+   2.9,
+   162.6,
+   5,
+   28
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=pano&pano=L6TJZENhQqkNUg6mc5VymA&heading=162.58&pitch=5&fov=34",
+  "caption":"На развилке хорошо видна стела с чёрной каплей нефти. За ней уходит дорога на Верхнечусовские Городки."
+ },
+ {
+  "tag":"villages1azspumps",
+  "title":"АЗС у Мохнутино",
+  "subtitle":"Заезд со стороны шоссе",
+  "aliases":[
+   "АЗС Мохнутино",
+   "Поворот на Мохнутино"
+  ],
+  "pose":[
+   -22245.8,
+   629.9,
+   2.7,
+   307.4,
+   1,
+   29
+  ],
+  "source":"https://www.google.com/maps/@?api=1&map_action=pano&pano=QzLa9gVBB6bRBuVEJ3iarQ&heading=299.98&pitch=3&fov=56",
+  "caption":"Красно-белая заправка у поворота на Мохнутино. Под навесом между островками оставлен проезд."
+ }
+]

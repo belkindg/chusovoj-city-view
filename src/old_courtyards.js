@@ -4,6 +4,7 @@
 import layout from './old_courtyards.json';
 import { atCut, fitTop, fitRim } from './old_banks.js';
 import avenue from './mechanical.json';
+import frenchPlan from './french_plan.json';
 import approaches from './old_approaches.json';
 import paving from './old_paving.json';
 import { paint, tone } from './newtown_forms.js';
@@ -24,7 +25,7 @@ const defaults = {
 };
 const limit=(x,z)=>Math.floor(x/12)*8192+Math.floor(z/12);
 const gaps=new Map();
-for(const r of [...layout.drops,...avenue.drops,...approaches.drops]){
+for(const r of [...layout.drops,...avenue.drops,...frenchPlan.drops,...approaches.drops]){
   const [x,z]=r;
   for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
     const k=limit(x+i*12,z+j*12);

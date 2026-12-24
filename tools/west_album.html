@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>На запад от Чусового · Путеводитель по 3D-карте</title>
+<style>
+:root{color-scheme:light;--paper:#faf8ef;--fog:#f1f0e6;--ink:#173a33;--soft:#526861;--pine:#195546;--rule:#d3d9ca;--gold:#efb555;--hover:#e9eddf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI",Arial,sans-serif}
+body,main,aside,.content{min-height:0;min-width:0}
+button,input,select,a{color:inherit;font:inherit}
+button,a,select{cursor:pointer}
+button{padding:0;border:0;background:none}
+a{text-underline-offset:4px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d38b27;outline-offset:-1px}
+main{display:grid;height:100dvh;grid-template-columns:clamp(260px,23vw,370px) 1fr}
+aside{background:var(--fog);border-right:1px solid var(--rule);display:flex;flex-direction:column}
+.brand{display:flex;gap:13px;align-items:center;padding:20px 20px 16px}
+.emblem{background:var(--pine);color:var(--paper);width:45px;height:45px;flex:none;border-radius:50%;display:grid;place-items:center}
+.brand b{display:block;font:normal clamp(21px,1.65vw,28px)/1.1 Georgia,serif;letter-spacing:-.7px}
+.eyebrow,.brand small{font-size:11px;font-weight:650;letter-spacing:.1em;text-transform:uppercase}
+.brand small{color:var(--soft);font-size:10px;white-space:nowrap}
+.filters{display:grid;gap:8px;padding:0 16px 14px;border-bottom:1px solid var(--rule)}
+.find{position:relative}
+.find svg{position:absolute;left:12px;top:11px;pointer-events:none}
+input,select{border:1px solid #c2ccbe;border-radius:9px;width:100%;height:41px;padding:0 11px;background:#fdfcf6;color:var(--ink)}
+input{padding-left:39px}
+select{font-size:14px}
+#places{flex:1;overflow:auto;scrollbar-color:#bdcab8 transparent;scrollbar-width:thin;padding:0 10px 14px}
+#places button{display:flex;gap:11px;align-items:center;margin:1px 0;padding:10px 9px;border-radius:8px;width:100%;text-align:left}
+#places h2{font-size:12px;color:var(--soft);font-weight:600;letter-spacing:.02em;padding:14px 10px 6px;margin:0}
+#places button .n{display:block;flex:none;font-size:12px;font-variant-numeric:tabular-nums;width:27px;text-align:center;color:var(--soft)}
+#places button .txt{font-weight:600;line-height:1.2}
+#places button small{display:block;line-height:1.3;font-weight:400;font-size:12px;opacity:.83;margin-top:4px}
+#places button:hover{background:#e2e7d9}
+#places button[aria-current=true]{background:var(--pine);color:white}
+#places button[aria-current=true] .n{color:#ffdc99}
+#empty{padding:22px 9px;color:var(--soft)}
+.content{display:flex;flex-direction:column}
+header{display:flex;gap:12px;align-items:center;min-height:62px;padding:10px clamp(14px,2.25vw,38px)}
+.eyebrow{margin-right:auto}
+.nav{display:flex;gap:8px;align-items:center;white-space:nowrap;margin-left:auto}
+.nav button,.popup,.close{display:grid;place-items:center;border:1px solid var(--rule);width:38px;height:38px;border-radius:50%}
+.nav button:hover,.popup:hover{background:var(--hover)}
+.nav .num{font-size:14px;font-variant-numeric:tabular-nums;min-width:75px;text-align:center}
+.nav .num strong{font-size:16px}
+#picture{display:grid;place-items:center;position:relative;min-height:0;flex:1;background:#142b26;overflow:hidden;isolation:isolate;cursor:zoom-in}
+#backdrop{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(17px);opacity:.48;z-index:-1}
+#hero{position:absolute;width:100%;height:100%;object-fit:contain}
+#picture .kind,.expand{position:absolute;align-items:center;display:flex;gap:8px;bottom:15px;left:17px;border-radius:8px;background:#112e28e6;color:#fffdf3;padding:8px 13px;font-size:13px}
+.dot{background:var(--gold);width:7px;height:7px;border-radius:50%}
+.expand{left:auto;right:17px;padding:9px}
+.description{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,22%,318px);gap:clamp(16px,2.4vw,43px);padding:clamp(14px,2.5vh,30px) clamp(18px,2.3vw,40px)}
+h1{font:normal clamp(23px,2.1vw,37px)/1.08 Georgia,serif;letter-spacing:-.45px;margin:0;text-wrap:balance}
+#caption{margin:8px 0 17px;font-size:clamp(14px,1.06vw,17px);max-width:78ch;text-wrap:pretty}
+.actions{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;font-size:14px}
+#map{display:inline-flex;align-items:center;gap:18px;background:var(--pine);border-radius:9px;padding:12px 18px;text-decoration:none;font-weight:600;color:white}
+#map:hover{background:#103f33}
+#source{color:var(--pine)}
+.where{align-self:center;min-width:0}
+#locator{display:block;border:1px solid #c3cdbc;aspect-ratio:1.52;max-width:min(100%,29vh);margin:auto;position:relative;border-radius:10px;width:100%;background:#e4e6d9;overflow:hidden}
+#locator img{position:absolute;inset:0;width:100%;height:100%}
+#pin{width:14px;height:14px;border-radius:50%;box-shadow:0 2px 4px #152b2b66;background:#bc472b;border:3px solid #fff5e0;position:absolute;transform:translate(-50%,-50%)}
+#geo{font-size:12px;color:var(--soft);display:block;text-align:center;margin:6px 0;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;padding:9px clamp(18px,2.3vw,40px);color:var(--soft);font-size:12px}
+footer button{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+dialog{max-width:min(92vw,650px);max-height:90dvh;padding:28px;border:none;border-radius:15px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0b241f9c}
+dialog h2{margin:0;font:26px Georgia,serif}
+dialog .close{float:right;font-size:24px}
+#sources .close{position:sticky;top:0;background:var(--paper);width:34px;border-radius:50%}
+#sources h2{margin-right:38px}
+#sources h3{font-weight:600;margin:24px 0 8px}
+#sources p{line-height:1.52;margin:9px 0}
+#references{padding-bottom:10px;border-bottom:1px solid #16423538}
+#references a{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;gap:15px;text-decoration:none}
+#references a:hover{text-decoration:underline;text-underline-offset:3px}
+#references a small{color:#586b5d;text-align:right;flex-shrink:0;max-width:34%}
+#references a small:after{content:' ↗'}
+#sources a{color:var(--pine)}
+#sources p,#references a{font-size:15px}
+#turn-open{font-size:13px;color:var(--pine);font-weight:650;white-space:nowrap}
+#turn-start{color:var(--pine);border:1px solid #88a299;padding:10px 14px;border-radius:9px;font-weight:600}
+#roundview{width:96vw;height:94dvh;max-width:1920px;max-height:none;overflow:hidden;padding:0;background:#132e28;color:#fffcef}
+#roundview[open]{display:flex;flex-direction:column}
+#turn-bar,#turn-info,.turn-controls{display:flex;align-items:center;gap:10px}
+#turn-bar,#turn-info{padding:12px 18px;flex-wrap:wrap}
+#turn-bar label{font-size:14px;opacity:.8}
+#turn-spot{min-width:0;max-width:calc(100% - 56px);color:var(--ink);background:var(--paper);border:none;padding:8px 12px;border-radius:7px}
+#roundview .close{margin-left:auto;line-height:1;width:34px;height:34px;border-radius:50%}
+#turn-original{background:#f3bf69;color:#1a342d;border-radius:8px;padding:9px 15px;font-weight:600;text-decoration:none}
+#turn-info{justify-content:space-between;font-size:14px}
+#turn-read{font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
+#turn-hint{opacity:.8}
+#turn-lens{width:100%;flex:1;min-height:0;position:relative;overflow:hidden;isolation:isolate;touch-action:none;cursor:grab;user-select:none;background:#122923}
+#turn-lens:active{cursor:grabbing}
+#turn-cube{position:absolute;top:50%;left:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+#turn-cube img{position:absolute;left:-512px;top:-512px;width:1024px;height:1024px;max-width:none;backface-visibility:hidden;pointer-events:none}
+.turn-controls{gap:5px}
+.turn-controls button{min-width:36px;padding:7px 10px;min-height:36px;background:#36554d;border-radius:7px;font-weight:600}
+#roundview .close:hover,.turn-controls button:hover{background:#517268}
+@media(max-width:1040px){
+  #turn-hint,#turn-bar label{display:none}
+  #turn-bar,#turn-info{padding:8px 10px;gap:8px}
+  #roundview{width:100vw;max-width:100vw;height:100dvh;border-radius:0}
+}
+@media(max-width:720px){
+  #turn-open+span{display:none}
+  #turn-original{order:3;flex-basis:100%;text-align:center}
+  #turn-info{justify-content:center}
+  #turn-3d{margin-left:auto}
+  #turn-spot{flex:1}
+}
+#sheet{max-width:min(94vw,1290px);padding:19px}
+#sheet h2{margin:7px 44px 14px 0}
+#atlas{position:relative;width:clamp(925px,99vh,min(88vw,1230px))}
+#atlas img{width:100%;display:block;border-radius:8px}
+#atlas button{position:absolute;transform:translate(-50%,-50%);height:23px;border-radius:7px;background:#fffdf1;border:1px solid #6a8274;color:#174537;white-space:nowrap;font-size:12px;font-weight:600;padding:0 7px}
+#atlas button:hover,#atlas button[aria-current=true]{background:#174c40;color:white;z-index:3}
+#atlas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#menu,#close-list{display:none}
+#yards,#all-places{color:var(--pine);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#all-places{display:none}
+#court{width:min(95vw,1310px);max-width:none;max-height:96dvh;padding:18px 22px}
+#court h2{margin:6px 55px 5px 0}
+#legend{display:flex;align-items:center;gap:8px 18px;font-size:14px;flex-wrap:wrap;margin:12px 0}
+#legend span:before{content:'';display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-1px;margin-right:6px;background:#6b5a48}
+#legend .homes:before{background:#215848}
+#legend #restored:before{background:#d64510}
+#court-area{position:relative}
+#layout{width:100%;height:clamp(200px,62dvh,850px);display:block;border-radius:9px;background:#edf0dc;touch-action:none;cursor:grab}
+#layout:active{cursor:grabbing}
+#court-tools{position:absolute;top:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:end;max-width:94%}
+#court-tools button{background:var(--paper);box-shadow:0 2px 8px #2531242b;border-radius:8px;padding:9px 12px;font-weight:600;min-width:37px}
+#court-tools #arch-next{background:#833016;color:#fff9ec}
+#court-tools button:hover,#court-tools #arch-next:hover{background:#164235;color:white}
+#court-foot{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:12px;font-size:14px}
+#court-foot{flex-wrap:wrap}
+#yard-hint{flex:1 1 320px}
+#court-foot a,#compare{color:#155142;font-weight:600;white-space:nowrap}
+#compare{padding:8px 12px;background:#e6ebdb;border-radius:7px}
+#compare:enabled:hover{background:#d7dfc4}
+#comparison:not([hidden]){display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;justify-content:space-between;font-size:14px;padding-top:9px}
+#comparison label:not([hidden]){display:flex;gap:7px;align-items:center}
+#divider{width:min(205px,45vw);height:23px;padding:0;accent-color:#175141}
+#esri{font-size:13px}
+#court-area.busy #layout{cursor:progress}
+@media(max-width:1040px){#all-places{display:inline}#court{padding:12px}#court h2{font-size:22px}#court-foot{flex-wrap:wrap}}
+@media(max-width:600px){#layout{height:51dvh}#court,#court-tools button,#legend,#court-foot{font-size:12px}#court-tools button{padding:9px 8px}}
+body.full main{display:block}
+body.full aside,body.full .description,body.full footer,body.full .eyebrow{display:none}
+body.full header{position:absolute;z-index:3;right:12px;top:12px;border-radius:32px;background:#142b26cc;color:white;padding:6px 8px;min-height:44px}
+body.full .nav button:hover{background:var(--pine)}
+body.full #picture{height:100dvh;cursor:zoom-out}
+body.full #menu{display:none}
+@media(max-height:695px){.brand{padding:12px}.filters{padding-bottom:8px;gap:4px}input,select{height:38px}header{min-height:49px;padding-block:5px}
+  .description{padding-block:13px}#caption{font-size:14px;line-height:1.35;margin:6px 0 11px}#map{padding:10px 14px}footer{padding-block:6px}}
+@media(max-width:1040px){.description{grid-template-columns:1fr}.where{display:none}}
+@media(max-width:824px){main{display:block}aside{display:none;position:fixed;inset:0 auto 0 0;z-index:5;width:min(390px,100vw);box-shadow:0 0 0 100vmax #16271f73}
+  body.list aside{display:flex}.content{height:100dvh}#picture{min-height:32vh}#menu{display:inline-flex;align-items:center;gap:7px;font-weight:600}#close-list{display:block;margin-left:auto;font-size:28px}.eyebrow{display:none}header{min-height:54px;padding:8px 12px}.nav{gap:4px}footer{font-size:11px}.description{padding:16px}
+  #caption{margin:9px 0 13px}.actions{gap:12px;font-size:13px}#map{padding:11px 12px}.brand{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<main>
+ <aside aria-label="Места">
+  <div class="brand">
+   <div class="emblem" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.25">
+    <path d="M3 8 Q10 11 25 4 M3 14 Q12 10 27 15 M4 24 Q19 21 24 25 M3 20 Q11 15 24 19"/></svg>
+   </div>
+   <div><b>На запад</b><small>Городки и земли вдоль Чусовой</small></div>
+   <button id="close-list" aria-label="Закрыть список">×</button>
+  </div>
+  <div class="filters">
+   <div class="find">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+     <circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+    <input type="search" id="query" placeholder="Деревня, улица, место" aria-label="Поиск места">
+   </div>
+   <select id="select" aria-label="Показать раздел"><option value="-1">Все места</option></select>
+  </div>
+  <nav id="places" aria-label="Точки обзора"></nav>
+ </aside>
+ <div class="content">
+  <header>
+   <button id="menu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5H22 M2 12H22 M2 19H22"/></svg>Места</button>
+   <span class="eyebrow" id="section"></span>
+   <div class="nav" aria-label="Просмотр">
+    <button id="prev" title="Назад (←)" aria-label="Предыдущий вид"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12H3 M11 4L3 12L11 20"/></svg></button>
+    <span class="num"><strong id="number"></strong> / <span id="total"></span></span>
+    <button id="next" title="Дальше (→)" aria-label="Следующий вид"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12H21 M13 4L21 12L13 20"/></svg></button>
+   </div>
+  </header>
+  <button id="picture" aria-label="Развернуть вид" aria-pressed="false">
+   <span id="backdrop"></span>
+   <img id="hero" alt="">
+   <span class="kind"><span class="dot"></span><span id="kind"></span></span>
+   <span class="expand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10V3H10M14 3H21V10M21 14V21H14M10 21H3V14"/></svg></span>
+  </button>
+  <div class="description">
+   <div>
+    <h1 id="title" aria-live="polite"></h1>
+    <p id="caption"></p>
+    <div class="actions">
+     <a id="map" href="Чусовой.html">Открыть в 3D <span aria-hidden="true">↗</span></a>
+     <button id="turn-start" aria-haspopup="dialog" hidden>Вращать вид 360°</button>
+     <button id="yards" aria-haspopup="dialog">План дворов</button>
+     <button id="all-places" aria-haspopup="dialog">Карта</button>
+     <a id="source" target="_blank" rel="noopener noreferrer">Источник ↗</a>
+    </div>
+   </div>
+   <div class="where">
+    <button id="locator" aria-label="Выбрать место на схеме" title="Показать все места на карте"><img id="base" alt="Положение на карте"><span id="pin"></span></button>
+    <span id="geo"></span>
+   </div>
+  </div>
+  <footer><button id="turn-open" aria-haspopup="dialog" hidden>Панорамы 360°</button><span>Чусовой · Виды из 3D-карты</span><button id="how" aria-haspopup="dialog">Снимки и реконструкция</button></footer>
+ </div>
+</main>
+<dialog id="roundview" aria-label="Круговые виды из модели">
+ <div id="turn-bar">
+  <label for="turn-spot">Модель · 360°</label><select id="turn-spot" aria-label="Точка обзора"></select>
+  <a id="turn-3d">В 3D ↗</a>
+  <button class="close" aria-label="Закрыть круговой вид">×</button>
+ </div>
+ <div id="turn-lens" role="group" tabindex="0" aria-label="Для поворота используйте стрелки или перетаскивайте панораму. Плюс и минус меняют масштаб.">
+  <div id="turn-cube" aria-hidden="true"></div>
+ </div>
+ <div id="turn-info">
+  <div class="turn-controls">
+   <button id="turn-out" aria-label="Отдалить">−</button>
+   <button id="turn-in" aria-label="Приблизить">+</button>
+   <button id="turn-home" title="Вернуться к начальному ракурсу">Сброс</button>
+   <output id="turn-read"></output>
+  </div>
+  <span id="turn-hint">Тяните мышью или нажимайте стрелки</span>
+  <a id="turn-original" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a>
+ </div>
+</dialog>
+<dialog id="sheet" aria-label="Положение на карте">
+ <button class="close" aria-label="Закрыть">×</button><h2>Городки и окрестности Чусового</h2>
+ <div id="atlas"><img id="wide" alt="Карта выбранной части Чусовского округа"><svg id="leads"></svg></div>
+ <p id="location"></p><small>Данные карты © OpenStreetMap contributors · Copernicus DEM · ESA WorldCover</small>
+</dialog>
+<dialog id="court" aria-labelledby="court-name">
+ <button class="close" aria-label="Закрыть">×</button>
+ <h2 id="court-name"></h2>
+ <div id="legend"><span class="homes">Жилые дома</span><span>Другие постройки</span><span id="restored">Восстановлены по архиву</span></div>
+ <div id="court-area">
+  <canvas id="layout" aria-label="План дворов. Нажмите на карту, чтобы выбрать место"></canvas>
+  <div id="court-tools">
+    <button id="arch-next">По архиву →</button>
+    <button id="entire">Весь план</button>
+    <button id="farther" aria-label="Отдалить">−</button><button id="closer" aria-label="Приблизить">+</button>
+  </div>
+ </div>
+ <div id="comparison" hidden>
+   <label id="swipe">Снимок<input type="range" id="divider" min="0" max="100" value="50" aria-label="Граница между снимком и планом">План</label>
+   <span id="compare-status" aria-live="polite"></span><a id="esri" target="_blank" rel="noreferrer"></a>
+ </div>
+ <div id="court-foot">
+   <div id="yard-hint" aria-live="polite"></div>
+   <button id="compare" hidden title="Загрузить снимок этой постройки из архива Esri"></button>
+   <a id="yard-front" hidden href="Чусовой.html">К постройке в 3D ↗</a>
+   <a id="yard-open" href="Чусовой.html">В 3D с высоты ↗</a>
+ </div>
+</dialog>
+<dialog id="sources" aria-labelledby="source-place">
+ <button class="close" aria-label="Закрыть">×</button>
+ <h2 id="source-place"></h2>
+ <div id="references"></div>
+ <h3>О реконструкции</h3>
+ <p>Кадры сделаны в настольной версии «Чусового». Путеводитель начинается в Верхнечусовских Городках. Откройте план под кадром, чтобы рассмотреть постройки, дорогу и соседние дворы.</p>
+ <p>Для улиц и домов использовали контуры и адреса OpenStreetMap, снимки местности, панорамы и фотографии. Ссылку под кадром можно открыть при подключении к интернету. У некоторых построек видна только крыша. Высоту, облицовку, детали двора и положение входа в таких случаях подбирали по соседним домам.</p>
+ <p>Красно-оранжевым на плане отмечены постройки, которые видны на прежних снимках, в том числе в <a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noopener">архиве Esri</a>. Мы вернули различимые дома и хозяйственные строения рядом с сохранившейся застройкой. Дома из разных лет можно увидеть одновременно. Выберите постройку на плане. Внизу появится подсказка для поиска в настольной карте. Номер обозначает место в подборке. Кнопка с датой загружает спутниковый снимок через интернет. Сдвигайте границу, чтобы сравнить снимок и план. Дата относится к съёмке в центре выбранной постройки. На стыке двух снимков соседние дворы могут быть сняты в другой день.</p>
+ <p>Лес, вырубки и поля восстановлены по спутниковым данным. Положение отдельных деревьев, густота и состав древостоя приближённые.</p>
+ <p>Кнопка «Открыть в 3D» переносит в выбранную точку браузерной карты. В настольной версии нажмите M и введите название места. Кнопка «Городки» показывает ближайшие посёлки и деревни. Кнопка «Запад» открывает весь список.</p>
+ <small>© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Copernicus DEM · Sentinel-2 · ESA WorldCover · UMD Global Forest Change · Meta / WRI / Vantor</small>
+</dialog>
+<script>
+"use strict";
+const {chapters,views,origin,outline,base,mpp,size:[cols,rows],plans,photos,cubes}=/*MAP_DATA*/;
+const $=id=>document.getElementById(id);
+const words=s=>String(s).toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9]+/g,' ').trim();
+const short=n=>String(n+1).padStart(2,'0');
+const needle=views.map(v=>words([v.title,v.subtitle,v.aliases,v.caption,chapters[v.group],v.yards,
+  v.yards==='Верхнечусовские Городки'?'в-ч-городки вч городки':'',
+  plans[v.yards]?.blocks.some(b=>b[0]===2)?'архив дворы':''].join(' ')));
+const label={'uralstalker.com':'Уральский следопыт','www.openstreetmap.org':'OpenStreetMap','www.google.com':'Google Карты','yandex.ru':'Яндекс Карты','yandex.com':'Яндекс Карты','commons.wikimedia.org':'Фотография','bezbarierov.permkrai.ru':'Фотографии здания','mperm36.ru':'Музей «Пермь-36»','uraloved.ru':'Ураловед','sobory.ru':'Фотографии храма','kushma.ru':'О Кушме','mapo40.narod.ru':'Историческая карта'};
+let active=0,visible=[];
+$('base').src=$('wide').src=base;
+$('locator').style.aspectRatio=cols+'/'+rows;
+chapters.forEach((title,i)=>$('select').add(new Option(title,i)));
+function pin(el,v){
+  el.style.left=(100*(v.pose[0]-origin[0])/(mpp*cols))+'%';
+  el.style.top=(100*(v.pose[1]-origin[1])/(mpp*rows))+'%';
+}
+const items=views.map((v,i)=>{
+  const button=document.createElement('button');
+  button.innerHTML='<span class="n"></span><span class="txt"><span></span><small></small></span>';
+  button.firstChild.textContent=short(i);
+  button.querySelector('.txt span').textContent=v.title;
+  button.querySelector('small').textContent=v.subtitle;
+  button.onclick=()=>show(i);
+  return button;
+});
+const dots=views.map((v,i)=>{
+  const b=document.createElement('button');
+  if(!v.pin)return null;
+  b.title=b.textContent=v.pin;
+  b.setAttribute('aria-label',v.title);pin(b,v);$('atlas').append(b);
+  b.onfocus=b.onmouseenter=()=>$('location').textContent=v.title+' · '+v.subtitle;
+  b.onclick=()=>{$('sheet').close();reset();show(i)};
+  return b;
+});
+function show(i,closeList=true){
+  const v=views[active=i], [x,z,y,a,p,f]=v.pose;
+  $('title').textContent=v.title;
+  $('caption').textContent=v.caption;
+  $('hero').src=v.image;
+  $('hero').alt=v.title+' · '+v.subtitle;
+  $('backdrop').style.backgroundImage='url("'+v.image+'")';
+  $('section').textContent=short(v.group)+' / '+chapters[v.group];
+  $('number').textContent=short(Math.max(0,visible.indexOf(i)));
+  $('total').textContent=visible.length;
+  $('kind').textContent=document.body.classList.contains('full')?v.title:y<=3?'Пешком':'С высоты '+Math.round(y)+' м';
+  $('yards').hidden=!v.yards;
+  $('turn-start').hidden=!v.pano;
+  $('source').href=v.source;
+  const sphere=v.source.includes('panorama%5B')||v.source.includes(',3a,');
+  $('source').textContent=(sphere?(v.source.includes(',3a,')?'Панорама Google':'Панорама Яндекса'):label[new URL(v.source).hostname]||'Источник')+' ↗';
+  const pose=[x,z,a,p,f,y];
+  link3d($('map'),pose);
+  $('geo').textContent=(58.29225-z/111387).toFixed(5)+'° с. ш. · '+(57.808+x/58666).toFixed(5)+'° в. д.';
+  pin($('pin'),v);
+  items.forEach((el,k)=>{el.setAttribute('aria-current',i===k);dots[k]?.setAttribute('aria-current',i===k)});
+  if(closeList)document.body.classList.remove('list');
+  if(items[i].isConnected)items[i].scrollIntoView({block:'nearest'});
+  if(location.hash.slice(1)!==v.tag)location.replace('#'+v.tag);
+}
+function showList(){
+  const q=words($('query').value).split(' '),part=Number($('select').value);
+  visible=[];const list=$('places');list.replaceChildren();
+  let last=-1;
+  views.forEach((v,i)=>{
+    if((part>=0&&part!==v.group)||!q.every(t=>needle[i].includes(t)))return;
+    visible.push(i);
+    if(last!==v.group){
+      last=v.group;
+      const h=document.createElement('h2');h.textContent=short(last)+' · '+chapters[last];list.append(h);
+    }
+    list.append(items[i]);
+  });
+  if(!visible.length){
+    const el=document.createElement('div');el.id='empty';el.textContent='В этом разделе совпадений нет. ';const b=document.createElement('button');b.textContent='Показать все места';b.onclick=reset;el.append(b);list.append(el);
+  }else show(visible.includes(active)?active:visible[0],false);
+  $('prev').disabled=$('next').disabled=visible.length<2;
+}
+function reset(){$('query').value='';$('select').value='-1';showList()}
+function move(k){if(visible.length)show(visible[(visible.indexOf(active)+k+visible.length)%visible.length])}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('picture').onclick=()=>{
+  const full=document.body.classList.toggle('full');$('picture').setAttribute('aria-pressed',full);
+  $('picture').setAttribute('aria-label',full?'Свернуть вид':'Развернуть вид');show(active);
+};
+$('menu').onclick=()=>{document.body.classList.add('list');items[active].scrollIntoView({block:'center'})};
+$('close-list').onclick=()=>document.body.classList.remove('list');
+$('query').oninput=showList;
+$('query').onkeydown=e=>{if(e.key==='Enter'&&visible.length)show(visible[0])};
+$('select').onchange=()=>{$('query').value='';showList()};
+// Stored crops and metre coordinates from the same desktop build.
+const planCanvas=$('layout'),localMap=new Image();
+let plan,restored,visit,px,pz,mag,drag,comparison;
+function clearImage(){
+  comparison=null;
+  $('comparison').hidden=true;
+  $('court-area').classList.remove('busy');
+  $('compare').disabled=false;
+  $('compare').textContent=$('compare').dataset.title;
+}
+function clearSelection(){
+  clearImage();
+  $('compare').hidden=$('yard-front').hidden=true;
+}
+$('court').addEventListener('close',clearSelection);
+// Request the small view under the selected roof only after a click.
+// The layer date at this coordinate was checked in World Imagery metadata.
+$('compare').onclick=async()=>{
+  if(comparison){clearImage();renderPlan();return}
+  const [release,,source,lon,lat]=plan.captures[visit];
+  const group=comparison={tiles:[]};
+  $('comparison').hidden=false;
+  $('swipe').hidden=true;
+  $('court-area').classList.add('busy');
+  $('compare').disabled=true;
+  $('esri').textContent='Esri World Imagery · '+source+' ↗';
+  $('esri').href='https://livingatlas.arcgis.com/wayback/#active='+release+'&mapCenter='+lon+'%2C'+lat+'%2C17';
+  $('compare-status').textContent='Загружаем снимок…';
+  // Level 17, spherical Mercator. A tile is about 162 m wide at this latitude.
+  const N=2**17,rad=Math.PI/180;
+  const gridX=x=>N*(180+57.808+x/58666)/360;
+  const gridZ=z=>N*(1-Math.asinh(Math.tan((58.29225-z/111387)*rad))/Math.PI)/2;
+  const east=k=>(360*k/N-180-57.808)*58666;
+  const south=k=>(58.29225-Math.atan(Math.sinh(Math.PI*(1-2*k/N)))/rad)*111387;
+  const cw=planCanvas.clientWidth,ch=planCanvas.clientHeight;
+  mag=Math.min(6,Math.max(3.2,cw/275,ch/194));
+  px=(lon-57.808)*58666;pz=(58.29225-lat)*111387;
+  renderPlan();
+  const dx=cw/(2*mag),dz=ch/(2*mag),requests=[];
+  const base='https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/'+release+'/17/';
+  for(let j=Math.floor(gridZ(pz-dz));j<=gridZ(pz+dz);j++){
+    for(let i=Math.floor(gridX(px-dx));i<=gridX(px+dx);i++){
+      const img=new Image();img.referrerPolicy='no-referrer';
+      img.src=base+j+'/'+i;
+      requests.push(img.decode());
+      group.tiles.push([img,east(i),south(j),east(i+1),south(j+1)]);
+    }
+  }
+  try{
+    await Promise.all(requests);
+    if(group!==comparison)return;
+    group.loaded=true;
+    $('swipe').hidden=false;
+    $('compare-status').textContent=$('compare').dataset.title;
+    $('divider').value=50;
+    renderPlan();
+  }catch{
+    if(group!==comparison)return;
+    $('compare-status').textContent='Снимок недоступен. Проверьте соединение или откройте архив по ссылке.';
+  }finally{
+    if(group===comparison){
+      $('court-area').classList.remove('busy');
+      $('compare').disabled=false;
+      $('compare').textContent='Вернуться к плану';
+    }
+  }
+};
+$('divider').oninput=renderPlan;
+function fitPlan(){
+  const [,,w,h]=plan.fit;
+  return .95*Math.min(planCanvas.clientWidth/w,planCanvas.clientHeight/h);
+}
+function renderPlan(){
+  if(!$('court').open)return;
+  const w=planCanvas.clientWidth,h=planCanvas.clientHeight,d=Math.min(2,devicePixelRatio||1);
+  const [x,z,a,b]=plan.box,ctx=planCanvas.getContext('2d');
+  mag=Math.max(fitPlan(),Math.min(6,mag));
+  const clamp=(p,l,r)=>l>r?(l+r)/2:Math.max(l,Math.min(p,r));
+  px=clamp(px,x+w/(2*mag),x+a-w/(2*mag));
+  pz=clamp(pz,z+h/(2*mag),z+b-h/(2*mag));
+  planCanvas.width=Math.round(w*d);planCanvas.height=Math.round(h*d);
+  ctx.setTransform(d,0,0,d,0,0);
+  ctx.save();
+  ctx.translate(w/2,h/2);ctx.scale(mag,mag);ctx.translate(-px,-pz);
+  if(localMap.complete&&localMap.naturalWidth)ctx.drawImage(localMap,x,z,a,b);
+  ctx.fillStyle='#fffcec49';ctx.fillRect(x,z,a,b);
+  ctx.beginPath();ctx.rect(x,z,a,b);ctx.clip();
+  ctx.lineJoin=ctx.lineCap='round';
+  for(const row of plan.lines){
+    if(row[0]===3&&mag<.58)continue;
+    ctx.beginPath();
+    for(let j=2;j<row.length;j+=2)ctx.lineTo(row[j],row[j+1]);
+    ctx.strokeStyle=['#8d928b','#c0aa81','#fff8e3','#786d56bc'][row[0]];
+    ctx.lineWidth=Math.max(row[1],.8/mag);
+    ctx.stroke();
+  }
+  for(const ring of plan.blocks){
+    const kind=ring[0];
+    ctx.beginPath();
+    for(let j=1;j<ring.length;j+=2)ctx.lineTo(ring[j],ring[j+1]);
+    ctx.closePath();
+    ctx.fillStyle=['#6b5a48','#215848','#d64510'][kind];ctx.fill();
+    ctx.lineWidth=(kind===2?1.55:.7)/mag;
+    ctx.strokeStyle=kind===2?'#fff5bb':'#fffcf2af';ctx.stroke();
+    if(kind===2&&mag<.5){
+      ctx.beginPath();ctx.arc(ring[1],ring[2],3/mag,0,Math.PI*2);
+      ctx.fill();ctx.stroke();
+    }
+  }
+  ctx.restore();
+  const cx=w/2,cy=h/2;
+  if(comparison?.loaded){
+    const edge=w*Number($('divider').value)/100;
+    ctx.save();
+    ctx.beginPath();ctx.rect(0,0,edge,h);ctx.clip();
+    for(const [img,l,t,r,b] of comparison.tiles){
+      const left=Math.round(cx+(l-px)*mag),top=Math.round(cy+(t-pz)*mag);
+      ctx.drawImage(img,left,top,Math.round(cx+(r-px)*mag)-left,Math.round(cy+(b-pz)*mag)-top);
+    }
+    ctx.restore();
+    ctx.fillStyle='#fffdf2';ctx.fillRect(edge-1.6,0,3.2,h);
+    ctx.fillStyle='#234939';ctx.fillRect(edge,0,1,h);
+  }
+  ctx.beginPath();ctx.arc(cx,cy,12,0,Math.PI*2);
+  ctx.lineWidth=4;ctx.strokeStyle='#fffff5';ctx.stroke();
+  ctx.lineWidth=2;ctx.strokeStyle='#122d32';ctx.stroke();
+  const m=[2000,1000,500,200,100,50,20,10,5].find(v=>v*mag<=118);
+  ctx.fillStyle='#fffdf1e6';ctx.fillRect(9,h-48,m*mag+23,38);
+  ctx.fillStyle='#173930';ctx.font='bold 12px Segoe UI, sans-serif';
+  ctx.fillText(m+' м',19,h-28);ctx.fillRect(19,h-20,m*mag,2);
+  const pose=[Math.round(px),Math.round(pz+46),0,-60,57,80];
+  link3d($('yard-open'),pose);
+}
+function link3d(link,pose){
+  link.href='Чусовой.html#view='+pose.join(',')+'&district=1&inside=1';
+  link.onclick=e=>{
+    if(window.parent===window||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+    e.preventDefault();window.parent.postMessage({riverView:pose},'*');
+  };
+}
+function fullPlan(){
+  const [x,z,w,h]=plan.fit;
+  px=x+w/2;pz=z+h/2;mag=fitPlan();
+  clearSelection();visit=-1;
+  $('yard-hint').textContent='Выберите место на плане для перехода в 3D. Масштаб меняется колёсиком.';
+  renderPlan();
+}
+$('yards').onclick=()=>{
+  const name=views[active].yards;
+  plan=plans[name];
+  if(!plan)return;
+  $('court-name').textContent=name;
+  restored=plan.blocks.filter(r=>r[0]===2);
+  $('arch-next').hidden=$('restored').hidden=!restored.length;
+  $('restored').textContent='По архиву · '+restored.length;
+  localMap.onload=renderPlan;localMap.src=plan.base;
+  $('court').showModal();fullPlan();
+};
+function visitArchive(i){
+  clearSelection();visit=i;
+  const [,stamp,,,,[x,z,fly,heading,pitch,fov]]=plan.captures[i];
+  const date=String(stamp);
+  $('compare').textContent=$('compare').dataset.title='Снимок '+date.slice(6)+'.'+date.slice(4,6)+'.'+date.slice(0,4);
+  link3d($('yard-front'),[x,z,heading,pitch,fov,fly]);
+  $('compare').hidden=$('yard-front').hidden=false;
+  const r=restored[visit],n=(r.length-1)/2;
+  px=pz=0;
+  for(let i=1;i<r.length;i+=2){px+=r[i]/n;pz+=r[i+1]/n}
+  mag=Math.min(3,Math.max(1,planCanvas.clientHeight/176));
+  $('yard-hint').textContent=plan.history[visit]+' · '+(visit+1)+' из '+restored.length+
+    ' · В приложении ищите «'+$('court-name').textContent+' архив '+(visit+1)+'»';
+  renderPlan();
+}
+$('arch-next').onclick=()=>visitArchive((visit+1)%restored.length);
+$('entire').onclick=fullPlan;
+$('farther').onclick=()=>{clearImage();mag/=1.7;renderPlan()};
+$('closer').onclick=()=>{clearImage();mag*=1.7;renderPlan()};
+planCanvas.onpointerdown=e=>{
+  planCanvas.setPointerCapture(e.pointerId);
+  drag=[e.clientX,e.clientY,px,pz];
+};
+planCanvas.onpointermove=e=>{
+  if(!drag)return;
+  if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5)return;
+  clearSelection();
+  px=drag[2]-(e.clientX-drag[0])/mag;pz=drag[3]-(e.clientY-drag[1])/mag;
+  $('yard-hint').textContent='В центре плана выбранная точка для осмотра с высоты.';
+  renderPlan();
+};
+planCanvas.onpointerup=e=>{
+  if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){
+    px=drag[2]+(e.offsetX-planCanvas.clientWidth/2)/mag;
+    pz=drag[3]+(e.offsetY-planCanvas.clientHeight/2)/mag;
+    // Pick the closest archived footprint, including its marker when zoomed out.
+    let best=-1,dist=6/mag;
+    restored.forEach((r,i)=>{
+      const path=new Path2D();
+      for(let k=1;k<r.length;k+=2)path.lineTo(r[k],r[k+1]);
+      path.closePath();
+      const ctx=planCanvas.getContext('2d');
+      ctx.save();ctx.resetTransform();
+      const d=ctx.isPointInPath(path,px,pz)?0:Math.hypot(r[1]-px,r[2]-pz);
+      ctx.restore();
+      if(d<dist){best=i;dist=d}
+    });
+    if(best!==-1){visitArchive(best);drag=null;return}
+    clearSelection();mag=Math.max(mag,1.8);
+    $('yard-hint').textContent='В центре плана выбранная точка для осмотра с высоты.';
+    renderPlan();
+  }
+  drag=null;
+};
+planCanvas.onlostpointercapture=()=>{drag=null};
+planCanvas.addEventListener('wheel',e=>{
+  e.preventDefault();
+  clearImage();
+  const m=Math.max(fitPlan(),Math.min(6,mag*Math.exp(-Math.sign(e.deltaY)*.32)));
+  px+=(e.offsetX-planCanvas.clientWidth/2)*(1/mag-1/m);
+  pz+=(e.offsetY-planCanvas.clientHeight/2)*(1/mag-1/m);
+  mag=m;renderPlan();
+},{passive:false});
+window.addEventListener('resize',()=>{clearImage();renderPlan()});
+function placeLabels(){
+  const layer=$('leads'),map=$('atlas'),w=map.clientWidth,h=map.clientHeight;
+  layer.replaceChildren();
+  function mark(kind,attrs){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',kind);
+    for(const [k,v]of Object.entries(attrs))node.setAttribute(k,v);
+    layer.append(node);
+  }
+  const loc=([x,z])=>[(x-origin[0])*w/(cols*mpp),(z-origin[1])*h/(rows*mpp)];
+  const ring=outline.flatMap((x,i)=>i%2?[]:[loc([x,outline[i+1]]).join(',')]);
+  mark('path',{d:'M0 0H'+w+'V'+h+'H0Z M'+ring.join('L')+'Z','fill-rule':'evenodd',fill:'#e3e6d6',stroke:'#8f9f8c','stroke-dasharray':'4 4'});
+  const used=[],places=views.map((v,i)=>v.pin?loc(v.pose):null);
+  dots.forEach((el,i)=>{
+    if(!el)return;
+    const [x,y]=places[i],half=el.offsetWidth/2;
+    let a=x,b=y,best=Infinity;
+    for(let ring=0;ring<10;ring++)for(let d of [-1,1]){
+      for(let side=0;side<=12;side++)for(let sign of [1,-1]){
+        const u=Math.max(half+3,Math.min(w-half-3,x+sign*side*25));
+        const t=Math.max(14,Math.min(h-14,y+d*(23+ring*27)));
+        if(used.some(([l,z,m])=>Math.abs(u-l)<m+half+4&&Math.abs(t-z)<26)||
+           places.some(p=>p&&Math.abs(u-p[0])<half+6&&Math.abs(t-p[1])<17))continue;
+        const cost=Math.hypot(u-x,t-y);
+        if(cost<best){a=u;b=t;best=cost}
+      }
+    }
+    used.push([a,b,half]);
+    el.style.left=a+'px';el.style.top=b+'px';
+    mark('line',{x1:x,y1:y,x2:a,y2:b,stroke:'#285a49','stroke-width':1.25});
+  });
+  for(const p of places)if(p)mark('circle',{cx:p[0],cy:p[1],r:4.5,fill:'#195546',stroke:'#fffcf1','stroke-width':1.8});
+  const [x,y]=loc(views[active].pose);
+  mark('circle',{cx:x,cy:y,r:6,fill:'#b1442a',stroke:'#fffcf1','stroke-width':2.5});
+}
+$('locator').onclick=()=>{
+  $('sheet').showModal();placeLabels();
+  $('location').textContent=views[active].title+' · '+views[active].subtitle;
+};
+window.addEventListener('resize',()=>{if($('sheet').open)placeLabels();if(items[active])items[active].scrollIntoView({block:'nearest'})});
+$('all-places').onclick=$('locator').onclick;
+$('how').onclick=()=>{
+  const v=views[active], [x,z]=v.pose;
+  const place=v.pin||v.yards||v.title;
+  const ref=$('references');
+  $('source-place').textContent=place;
+  ref.replaceChildren();
+  const seen=new Set();
+  function external(label,type,url){
+    if(seen.has(url))return;
+    seen.add(url);
+    const a=document.createElement('a'),detail=document.createElement('small');
+    a.href=url;a.target='_blank';a.rel='noreferrer';
+    detail.textContent=type;a.append(label,detail);ref.append(a);
+  }
+  external(v.title+' · '+v.subtitle,'к этому виду',v.source);
+  for(const {label,type,url} of photos[place]||[])external(label,type,url);
+  external('Разные годы на снимках Esri','архив','https://livingatlas.arcgis.com/wayback/#mapCenter='+
+    (57.808+x/58666).toFixed(6)+'%2C'+(58.29225-z/111387).toFixed(6)+'%2C17');
+  $('sources').showModal();
+  $('sources').scrollTop=0;
+};
+// Cube faces come from the same Direct3D camera. The photo link changes
+// heading in the original sphere's frame, including its measured north offset.
+const sphereDialog=$('roundview'),lens=$('turn-lens'),cube=$('turn-cube'),spots=$('turn-spot');
+let turnView,yaw=0,tilt=0,lensAngle=60,pointer=null,repaint=0,frameKey='';
+const radians=Math.PI/180;
+const normYaw=x=>(x%360+360)%360;
+function originalAt(src,heading,pitch){
+  const u=new URL(src.source);
+  let h=heading+src.offset,p=pitch;
+  if(u.hostname==='yandex.ru'){
+    if(spots.value==='gorodkiAir'){
+      // Align the slightly tilted horizon of the river panorama.
+      const a=heading*radians,b=pitch*radians;
+      let east=Math.sin(a)*Math.cos(b),north=Math.cos(a)*Math.cos(b),up=-Math.sin(b);
+      const rx=-1.208*radians,rz=.290*radians;
+      [up,north]=[up*Math.cos(rx)+north*Math.sin(rx),north*Math.cos(rx)-up*Math.sin(rx)];
+      [up,east]=[up*Math.cos(rz)+east*Math.sin(rz),east*Math.cos(rz)-up*Math.sin(rz)];
+      h=Math.atan2(east,north)/radians+.16;
+      p=-Math.atan2(up,Math.hypot(east,north))/radians;
+    }
+    u.searchParams.set('panorama[direction]',normYaw(h).toFixed(4)+','+p.toFixed(4));
+    const span=Math.min(118,lensAngle);
+    const sx=2*Math.atan(Math.tan(span*radians*.5)*lens.clientWidth/lens.clientHeight)/radians;
+    u.searchParams.set('panorama[span]',Math.min(150,sx).toFixed(4)+','+span.toFixed(4));
+  }else{
+    u.pathname=u.pathname.replace(/,3a,[^/]+\/data=/,',3a,75y,'+normYaw(h).toFixed(3)+'h,'+(90+p).toFixed(3)+'t/data=');
+  }
+  return u.href;
+}
+function redraw(){
+  repaint=0;
+  if(!sphereDialog.open||!lens.clientHeight)return;
+  const f=lens.clientHeight*.5/Math.tan(lensAngle*radians/2);
+  lens.style.perspective=f+'px';
+  cube.style.transform='translateZ('+f+'px) rotateX('+tilt+'deg) rotateY('+yaw+'deg)';
+  const a=normYaw(yaw),abbr=['С','СВ','В','ЮВ','Ю','ЮЗ','З','СЗ'];
+  $('turn-read').textContent=abbr[Math.round(a/45)%8]+' · '+(Math.round(a)%360)+'°';
+  const origin=cubes[spots.value];
+  $('turn-original').href=originalAt(origin,a,tilt);
+  const [x,z,y]=turnView.pose;
+  link3d($('turn-3d'),[x,z,+a.toFixed(3),+tilt.toFixed(3),+lensAngle.toFixed(2),y]);
+}
+function turn(a,p,f){
+  yaw=normYaw(a);tilt=Math.max(-89,Math.min(89,p));lensAngle=Math.max(22,Math.min(94,f));
+  if(!repaint)repaint=requestAnimationFrame(redraw);
+}
+function resetAngle(){
+  const [,,,a,p,f]=turnView.pose;
+  turn(a,p,f);lens.focus();
+}
+function pickSphere(v){
+  turnView=v;
+  const key=v.pano,s=cubes[key];spots.value=key;
+  if(frameKey!==key){
+    frameKey=key;
+    const scale=Math.tan(s.angle*radians/2);
+    const sides=['Y(0deg)','Y(-90deg)','Y(-180deg)','Y(-270deg)','X(-90deg)','X(90deg)'];
+    cube.replaceChildren(...s.faces.map((src,i)=>{
+      const img=new Image();img.alt='';img.draggable=false;
+      img.style.transform='rotate'+sides[i]+' translateZ(-512px) scale('+scale+')';
+      img.src=src;return img;
+    }));
+  }
+  $('turn-original').textContent=(s.source.includes(',3a,')?'Google':'Яндекс')+' · сравнить ракурс ↗';
+  resetAngle();
+}
+for(const [key,s] of Object.entries(cubes))spots.add(new Option(s.title,key));
+$('turn-open').hidden=!spots.length;
+$('turn-start').onclick=$('turn-open').onclick=()=>{
+  sphereDialog.showModal();
+  const current=views[active];
+  pickSphere(current.pano?current:views.find(v=>v.tag===(current.tag.startsWith('red')?'redAir':spots.options[0].value)));
+};
+spots.onchange=()=>pickSphere(views.find(v=>v.tag===spots.value));
+$('turn-home').onclick=resetAngle;
+$('turn-in').onclick=()=>turn(yaw,tilt,lensAngle-8);
+$('turn-out').onclick=()=>turn(yaw,tilt,lensAngle+8);
+lens.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  lens.focus();lens.setPointerCapture(e.pointerId);
+  pointer={id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,p:tilt,k:lensAngle/lens.clientHeight};
+};
+lens.onpointermove=e=>{
+  if(!pointer||e.pointerId!==pointer.id)return;
+  turn(pointer.a-(e.clientX-pointer.x)*pointer.k,pointer.p+(e.clientY-pointer.y)*pointer.k,lensAngle);
+};
+lens.onlostpointercapture=()=>{pointer=null};
+lens.onwheel=e=>{
+  if(e.ctrlKey)return;
+  e.preventDefault();turn(yaw,tilt,lensAngle+Math.sign(e.deltaY)*4);
+};
+sphereDialog.onkeydown=e=>{
+  if(e.target===spots||e.ctrlKey||e.metaKey||e.altKey)return;
+  const step=e.shiftKey?18:6;
+  switch(e.key){
+    case 'ArrowLeft':turn(yaw-step,tilt,lensAngle);break;
+    case 'ArrowRight':turn(yaw+step,tilt,lensAngle);break;
+    case 'ArrowUp':turn(yaw,tilt+step,lensAngle);break;
+    case 'ArrowDown':turn(yaw,tilt-step,lensAngle);break;
+    case '+':case '=':turn(yaw,tilt,lensAngle-6);break;
+    case '-':turn(yaw,tilt,lensAngle+6);break;
+    case 'Home':resetAngle();break;
+    default:return;
+  }
+  e.preventDefault();
+};
+sphereDialog.onclose=()=>{cube.replaceChildren();frameKey='';pointer=null};
+new ResizeObserver(()=>{if(sphereDialog.open)turn(yaw,tilt,lensAngle)}).observe(lens);
+document.querySelectorAll('dialog').forEach(d=>{
+  d.querySelector('.close').onclick=()=>d.close();
+  d.onclick=e=>{if(e.target===d)d.close()};
+});
+window.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return;
+  if(e.key==='Escape'){
+    if(document.body.classList.contains('full'))$('picture').click();
+    else document.body.classList.remove('list');
+  }
+  if(e.target.matches('input,select')||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){move(e.key==='ArrowRight'?1:-1);e.preventDefault()}
+});
+const hashed=()=>views.findIndex(v=>v.tag===location.hash.slice(1));
+window.onhashchange=()=>{const i=hashed();if(i>=0&&i!==active){active=i;reset()}};
+active=Math.max(0,hashed());showList();
+</script>
+</body>
+</html>

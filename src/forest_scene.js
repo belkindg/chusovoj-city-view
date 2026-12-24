@@ -1,14 +1,26 @@
-import plan from './forest_plan.json';
+import original from './forest_plan.json';
+import {buildKryazh,footprints as villageFootprints,mapRoads as villageRoads} from './west_kryazh.js';
+export {prepare,grades,tint} from './west_kryazh_ground.js';
+import {stationSlope} from './stantsionnaya.js';
 import {villageBatches} from './ne_pol.js';
 import {col,cottage,shed} from './ne_pol_houses.js';
 import {gardens,roads} from './ne_pol_site.js';
 import {beam} from './plant.js';
 import {fragment,outcrops,generator} from './forest_rocks.js';
 
-export const footprints=plan.houses.concat(plan.other).map(v=>v[2]);
+// Replace the old, incomplete footprints of Kryazh. Keep the original
+// survey IDs elsewhere, including in Shipitsino. The track starting at
+// (-8006,795) already has its original road and paving in the city data.
+const keep=([[x,z]])=>x< -9290||x> -7900||z<730||z>1310;
+const plan={...original,
+  roads:original.roads.filter(r=>keep(r[3])),
+  paths:original.paths.filter(r=>keep(r[1])),
+  fences:original.fences.filter(r=>keep(r[1]))
+};
+export const footprints=plan.houses.concat(plan.other).map(v=>v[2]).filter(keep).concat(villageFootprints);
 export const mapRoads=plan.roads.map(([name,width,type,path])=>[
   type==='a'?'avenue':type==='d'||type==='p'?'path':'street',width,name,false,false,path
-]);
+]).concat(villageRoads);
 
 function forestFloor(cell,path){
   const random=generator(738);
@@ -158,10 +170,11 @@ export function build(ground,scene,context) {
   for(const row of plan.roads)roads(cell(...row[3][0]),{roads:[row],paths:[]});
   roads(cell(-8501,861),{roads:[],paths:plan.paths});
   for(const [i,[cover,h,p]] of plan.houses.entries()){
+    if(!keep(p))continue;
     const c=cell(...p[0]);
     cottage(c,1871+i,cover,c.at((p[0][0]+p[2][0])/2,(p[0][1]+p[2][1])/2),h,p);
   }
-  for(const [i,[style,cover,p]] of plan.other.entries())shed(cell(...p[0]),1976+i,style,cover,p);
+  for(const [i,[style,cover,p]] of plan.other.entries())if(keep(p))shed(cell(...p[0]),1976+i,style,cover,p);
   gardens(cell,plan);
   for(const [,p] of plan.fences){
     const [[x,z],[a,b]]=p,d=Math.hypot(a-x,b-z);
@@ -169,9 +182,14 @@ export function build(ground,scene,context) {
     const u=(b-z)*.077/d,v=(x-a)*.077/d;
     context.collision.insert([[[x+u,z+v],[a+u,b+v],[a-u,b-v],[x-u,z-v]]]);
   }
+  buildKryazh(cell);
   trackside(cell);
   forestFloor(cell);
-  const rocks=outcrops(ground,scene,context,plan.cliffs);
+  // Retain the neighbouring outcrops. The two mapped edges and the
+  // intervening ribs on Station Hill now share their own relief.
+  const resurveyed=new Set([1118648749,1118648392,2,3,4,5]);
+  const rocks=outcrops(ground,scene,context,plan.cliffs.filter(r=>!resurveyed.has(r.id)));
+  const slope=stationSlope(ground,scene,context,cell);
   const detail=finish();
-  return (x,z,y)=>{rocks(x,z);detail(x,z,y);};
+  return (x,z,y)=>{rocks(x,z);slope(x,z);detail(x,z,y);};
 }

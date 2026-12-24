@@ -1,0 +1,1140 @@
+[
+  {
+    "tag": "chekhov",
+    "title": "Библиотека им. А. П. Чехова · 6/5",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "За поворотом розовой стены видна синяя дверь. Слева от неё портрет Чехова, справа на узком простенке книжные обложки. К двери можно подняться по пандусу.",
+    "pose": [
+      -389.42,
+      1866.07,
+      1.7,
+      151.0,
+      -2.0,
+      41.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8013621%2C58.2754970&z=19",
+    "panorama": "https://chuslib.ru/images/2022/Filiali/1%D1%84.jpg",
+    "provider": "Фото библиотеки"
+  },
+  {
+    "tag": "libc55",
+    "title": "Дом 6/5 · угол у арки",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "Над входом в библиотеку лоджии огибают угол. У нижней тёмно-серое ограждение, выше идут светлые рамы и зелёная обшивка. Слева открывается проезд во двор.",
+    "pose": [
+      -392.0,
+      1851.2,
+      2.9,
+      136.4,
+      17.0,
+      62.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8013181%2C58.2756305&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=YVktf1fyCSlQwurvxcuu2w&heading=135.65&pitch=17.65&fov=82",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "chekwall",
+    "title": "Вдоль окон библиотеки",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "На стене у входа нарисована цветущая вишня. Ветви тянутся над окнами с веерными решётками, между окнами видны силуэты фонарей.",
+    "pose": [
+      -392.11,
+      1874.88,
+      1.7,
+      69.55,
+      1.84,
+      44
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8013162%2C58.2754179&z=19",
+    "panorama": "https://yandex.ru/maps/org/mbuk_chtsb_imeni_a_s_pushkina_gorodskaya_biblioteka_imeni_a_p_chekhova_1/130633926693/gallery/",
+    "provider": "Фотографии · Яндекс"
+  },
+  {
+    "tag": "chektable",
+    "title": "Под угловой лоджией",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "Слева от синей двери видна красная табличка с названием библиотеки и номером филиала. Правый откос расписан под книжную полку.",
+    "pose": [
+      -386.98,
+      1868.8,
+      1.7,
+      151,
+      -3,
+      51
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8014037%2C58.2754725&z=19",
+    "panorama": "https://chuslib.ru/o-biblioteke/biblioteki-filialy/filial-1-biblioteka-imeni-a-p-chekhova",
+    "provider": "Страница филиала"
+  },
+  {
+    "tag": "b6q",
+    "title": "Дом 6/6 · входы со двора",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "На дворовом фасаде четыре подъезда. Полосы небольших окон лестниц проходят между рядами квартирных окон. У балконов видны разные рамы и ограждения.",
+    "pose": [
+      -366.075,
+      1840.5,
+      2.65,
+      147.0,
+      15.51,
+      51.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8017600%2C58.2757265&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=IVU0ONw8avd5phqtBT7EJw&heading=161.87&pitch=15.51&fov=80",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "r02b",
+    "title": "Дом 6/6 · торец",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "Над глухим первым этажом идут два ряда балконов. У каждого своя окраска, разное остекление и общая с соседом перегородка.",
+    "pose": [
+      -292.709,
+      1841.808,
+      2.65,
+      240.86,
+      13.83,
+      43.3
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8030106%2C58.2757148&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=6UtbuD94kLOWCYQJQF_lsw&heading=240.86&pitch=13.83&fov=67",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b6m",
+    "title": "Дом 6/4 · между подъездами",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "Одиночные балконы выступают из стены. У открытых видны ограждения и двери, у застеклённых отличаются переплёты и нижние панели.",
+    "pose": [
+      -419.0,
+      1886.8,
+      2.55,
+      118.0,
+      16.0,
+      43.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8008579%2C58.2753109&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=w2DNXGC3LDjJyYJ0Nl-XTw&heading=114.94&pitch=9.27&fov=50",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "o36",
+    "title": "Дом 6/3 · над проездом",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "Справа от арки фасад поворачивает над синей пристройкой. По другую сторону проезда отдельные входы в подъезд и в стоматологию.",
+    "pose": [
+      -461.454,
+      1953.267,
+      2.65,
+      116.48,
+      10.02,
+      26.6
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8001342%2C58.2747141&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ZWnT_TOdIh4mint7zru65w&heading=116.48&pitch=10.02&fov=43",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "kd50",
+    "title": "Дом 6/3 · у стоматологии",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "Слева от арки отдельные входы в подъезд и в стоматологию. У каждого своё крыльцо, козырёк и ступени.",
+    "pose": [
+      -438.076,
+      1962.996,
+      2.3,
+      99.18,
+      4,
+      62
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8005327%2C58.2746268&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=PaNDeRKwBzFMw7MtAFgaqA&heading=114.9&pitch=9.8&fov=107",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b6r",
+    "title": "Дом 6/2 · окна лестниц",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "На дворовой стороне узкие окна лестничных площадок смещены по высоте относительно этажей. Тёмные рамы и белый пластик чередуются на балконах.",
+    "pose": [
+      -380.8,
+      2028.2,
+      3.71,
+      251.7,
+      13.02,
+      47.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8015090%2C58.2740414&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cPkyR8c9KyQRfe_TqMEBLg&heading=252.37&pitch=24.48&fov=111",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "kh6",
+    "title": "Дом 6/1 · стык секций",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "У светлого корпуса начинается более высокая секция тёплого кирпичного цвета. Под красными лоджиями идёт полоса тёмной кладки.",
+    "pose": [
+      -454,
+      2101,
+      5,
+      78,
+      5,
+      37
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8002613%2C58.2733878&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=VZ0gqZkjG6P3zD1ti3-tyA&heading=343.1&pitch=51.6&fov=62",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b6v",
+    "title": "Дом 6/1 · три выступа",
+    "group": "Коммунистическая · библиотека и дом № 6",
+    "caption": "Ограждения лоджий продолжают красные полосы кладки. Под средним выступом видны две тёмные двери и зелёный козырёк.",
+    "pose": [
+      -419,
+      2099,
+      2.65,
+      72.38,
+      14.22,
+      55
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8008579%2C58.2734058&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=r0FvxixTEmV1cy8DioMYHA&heading=72.38&pitch=24.22&fov=106",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b2t",
+    "title": "Дом 2/1 · девять этажей",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "По краям и в средней части фасада лоджии утоплены в стену. Слева видна боковая грань башни со своими окнами и лоджиями.",
+    "pose": [
+      -493.1,
+      1905.86,
+      3.1,
+      54.3,
+      24.0,
+      67.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7995948%2C58.2751397&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=AO5lGTN9zIrqPN2gHQNqUw&heading=52.78&pitch=29.2&fov=91",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b2ta",
+    "title": "Дом 2/1 · со двора",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "Здесь видны лестничная клетка и открытые участки переходов. У примыкающих лоджий свой ритм рам и ограждений.",
+    "pose": [
+      -446,
+      1874.86,
+      3.56,
+      251.1,
+      24.2,
+      61
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8003976%2C58.2754181&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3cISc3G-w2YMQOjJzAz6OA&heading=251.84&pitch=27.92&fov=106",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "komm_khMural3",
+    "title": "Дом 2/1 · «Сквозь миры»",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "На торце у аллеи стилизованно передана роспись Ивана Махнёва. Слева остаются открытые ряды лоджий.",
+    "pose": [
+      -502,
+      1955,
+      2.5,
+      31,
+      8,
+      31
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7994431%2C58.2746986&z=19",
+    "panorama": "https://www.newsko.ru/news/nk-8856771.html",
+    "provider": "О росписи"
+  },
+  {
+    "tag": "komm_kh2shop",
+    "title": "Дом 2/2 · «Монетка»",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "Под окнами жилой секции тянется оранжевая полоса магазина. Вход с короткой лестницей обращён к аллее.",
+    "pose": [
+      -511,
+      1852,
+      3,
+      69,
+      6,
+      39
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7992897%2C58.2756233&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.7982000%2C58.2758190&panorama%5Bpoint%5D=57.7982000%2C58.2758190&z=19&l=stv%2Csta&panorama%5Bdirection%5D=72%2C2&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "b2u",
+    "title": "Дом 2/3 · со стороны улицы",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "Угловые лоджии поворачивают вместе со стеной. На первом этаже под ними видны вход и светлые рольставни. Слева под домом проходит дорога во двор.",
+    "pose": [
+      -519.97,
+      1785.34,
+      2.6,
+      81.27,
+      14.1,
+      47
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7991368%2C58.2762217&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SjenjJ1CyBwO8OAKeX7PqQ&heading=81.27&pitch=18.43&fov=69",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "kd12",
+    "title": "Дом 2/3 · синее ограждение",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "У арки лестница поворачивает вдоль стены. На площадке перед дверью заканчиваются синие перила.",
+    "pose": [
+      -476.688,
+      1793.53,
+      2.19,
+      -82.12,
+      3,
+      61
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7998745%2C58.2761482&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3Wtp1Q77NuOL-YDxfbpdMQ&heading=260.8&pitch=31.6&fov=107",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b2l",
+    "title": "Дом 2/4 · облицовка и лоджии",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "Между узкими балконами стоят парные лоджии. На облицовочных плитках видны разная ширина швов и следы ремонта.",
+    "pose": [
+      -523.5,
+      1757.09,
+      3.9,
+      107.0,
+      8.6,
+      38.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7990766%2C58.2764754&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=PxPomxWLJj7M_HxZEUA4AA&heading=90.2&pitch=17.2&fov=73",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "d2_g16-54",
+    "title": "Дом 2/5 · на повороте",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "Два ряда рам сходятся на углу. На соседней плоскости стены видны балконы над аркой и отдельные узкие окна.",
+    "pose": [
+      -466.47,
+      1688.818,
+      2.85,
+      128.19,
+      19.55,
+      62.184
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8000487%2C58.2770883&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=B_o0guDc0cDrpCIQhmUkwA&heading=128.19&pitch=19.55&fov=76",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "kd7",
+    "title": "Дом 2/5 · вход рядом с аркой",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "У внутреннего угла дома лестница ведёт прямо к двери под плоским козырьком. Правее сохранился сквозной проезд.",
+    "pose": [
+      -445.57,
+      1720.79,
+      2.25,
+      -22.28,
+      5,
+      62
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8004050%2C58.2768012&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=374HdWmBbzBKoTLtTFVEfw&heading=302.2&pitch=17.9&fov=107",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b2n",
+    "title": "Дом 2/6 · средняя секция",
+    "group": "Коммунистическая · дом № 2",
+    "caption": "Над входом с красным знаком ЕКЦ проходит сдвоенная лоджия. Слева и справа от неё идут ряды обычных окон.",
+    "pose": [
+      -398.08,
+      1714.88,
+      2.8,
+      6.5,
+      13.5,
+      57.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8012145%2C58.2768543&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=UiVoV9EW2HUyy98JmgC3zw&heading=6.0&pitch=16.47&fov=85",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b12d",
+    "title": "Дом 12/4 · парные балконы",
+    "group": "Коммунистическая · дом № 12",
+    "caption": "Со стороны двора видны высокие пары балконов. У двух квартир на общей плите могут быть совершенно разные ограждения, шторы и оконные рамы.",
+    "pose": [
+      -376.68,
+      2089.58,
+      2.58,
+      112.4,
+      7.8,
+      34.64
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8015792%2C58.2734904&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=8S9nUCQdP-HAzdjo9zaUGw&heading=112.4&pitch=7.8&fov=58",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b12g",
+    "title": "Дом 12/3 · фасад у арки",
+    "group": "Коммунистическая · дом № 12",
+    "caption": "Магазин выходит на ту же стену, что и арка. Над проездом видны два окна и три балкона. На внутренней стене сохранился фрагмент росписи.",
+    "pose": [
+      -377.0,
+      2157.0,
+      2.59,
+      145.0,
+      22.0,
+      64.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8015738%2C58.2728851&z=19",
+    "panorama": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=57.800208%2C58.272667&panorama%5Bdirection%5D=82.70%2C5.5&panorama%5Bspan%5D=24%2C19",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "kdArc19",
+    "title": "Дом 12/3 · проезд под домом",
+    "group": "Коммунистическая · дом № 12",
+    "caption": "Через арку видно продолжение дворового проезда. Порог соседнего подъезда и отмостка вдоль стен оставляют проезд свободным.",
+    "pose": [
+      -344.135,
+      2175.079,
+      1.94,
+      -64.46,
+      2,
+      61
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8021340%2C58.2727228&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=VZ0gqZkjG6P3zD1ti3-tyA&heading=156.6&pitch=3.0&fov=60",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "b12e",
+    "title": "Дом 12/2 · у остановки",
+    "group": "Коммунистическая · дом № 12",
+    "caption": "Между двумя вертикальными рядами одиночных балконов шесть окон. Облицовка и ограждения сверены по уличной панораме августа 2025 года.",
+    "pose": [
+      -383.5,
+      2221.0,
+      5.4,
+      66.0,
+      9.0,
+      42.0
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8014630%2C58.2723105&z=19",
+    "panorama": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=57.800554%2C58.272118&panorama%5Bdirection%5D=73.17%2C5.5&panorama%5Bspan%5D=34%2C19",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "b12t",
+    "title": "Дом 12/6 · балконы на торце",
+    "group": "Коммунистическая · дом № 12",
+    "caption": "На торце выступают две смежные колонки. За открытым ограждением четвёртого этажа видна узкая дверь, внизу над входом расположен козырёк.",
+    "pose": [
+      -226.81,
+      2044.52,
+      2.57,
+      242.9,
+      19.53,
+      48.5
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8041339%2C58.2738949&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=y4m-8kHKP4-Q5iH19g7iKQ&heading=242.4&pitch=18.5&fov=76",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "kd71",
+    "title": "Дом 12/5 · почта",
+    "group": "Коммунистическая · дом № 12",
+    "caption": "У почтового отделения видны козырёк, решётки и отдельный вход справа. Выше проходят угловые лоджии и балконы с разными ограждениями.",
+    "pose": [
+      -335.32,
+      2072.603,
+      2.72,
+      111.81,
+      5,
+      64
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8022843%2C58.2736428&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=WDrFe__6pksa0Mnz3_pXcA&heading=60.82&pitch=0.97&fov=25",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "a12a",
+    "title": "Дом № 12 со стороны улицы",
+    "group": "Коммунистическая · дом № 12",
+    "caption": "На торце виден красный кирпичный рисунок. Вдоль фасада идут полосы лоджий, а у первого этажа расположены отдельные входы с площадками.",
+    "pose": [
+      -366,
+      2301,
+      4,
+      53,
+      3,
+      50
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8017613%2C58.2715923&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.8008830%2C58.2716030&panorama%5Bpoint%5D=57.8008830%2C58.2716030&z=19&l=stv%2Csta&panorama%5Bdirection%5D=56%2C4&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "bknd",
+    "title": "Коммунистическая, 12 · банк",
+    "group": "Коммунистическая · дом № 12",
+    "caption": "Над входом в банк синяя вывеска закреплена на выносном ограждении. Лоджии в кирпичных простенках выходят на улицу, к дверям ведут лестница и пандус.",
+    "pose": [
+      -355.42,
+      2272,
+      1.97,
+      59.4,
+      2,
+      54
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8019416%2C58.2718526&z=19",
+    "panorama": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=57.801637%2C58.27115400000001&panorama%5Bdirection%5D=24.69%2C2.9&panorama%5Bspan%5D=29%2C26.1",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "through2",
+    "title": "Из Нового города через реку",
+    "group": "Станционная",
+    "caption": "За Чусовой видны два лесистых поднятия и седловина между ними. Правее тёмная кромка хвои обрывается у просеки с опорами ЛЭП.",
+    "pose": [
+      412,
+      1100,
+      58,
+      58,
+      -1,
+      20.5
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8449891%2C58.2892425&z=16",
+    "panorama": "https://yandex.ru/maps/?ll=57.8125750%2C58.2859970&panorama%5Bpoint%5D=57.8125750%2C58.2859970&z=19&l=stv%2Csta&panorama%5Bdirection%5D=69%2C1&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "op414",
+    "title": "Станционная с улицы Юности",
+    "group": "Станционная",
+    "caption": "Линия гребня над крышами уходит вниз к открытому склону. Для сравнения с панорамой оставлен узкий угол обзора.",
+    "pose": [
+      336.8,
+      1549.73,
+      2.85,
+      57.1,
+      0.9,
+      17.4
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8449891%2C58.2892425&z=16",
+    "panorama": "https://yandex.ru/maps/?ll=57.8137410%2C58.2783370&panorama%5Bpoint%5D=57.8137410%2C58.2783370&z=19&l=stv%2Csta&panorama%5Bdirection%5D=57%2C1&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "op242",
+    "title": "Станционная с моста",
+    "group": "Станционная",
+    "caption": "С этой точки хорошо видно, как меняется высота леса по обе стороны седловины. По панорамам с моста уточняли очертания гребня.",
+    "pose": [
+      268.4,
+      696.5,
+      2.85,
+      69.6,
+      1.85,
+      21
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8449891%2C58.2892425&z=16",
+    "panorama": "https://yandex.ru/maps/?ll=57.8125750%2C58.2859970&panorama%5Bpoint%5D=57.8125750%2C58.2859970&z=19&l=stv%2Csta&panorama%5Bdirection%5D=69%2C2&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "openriver",
+    "title": "С уступа на Новый город",
+    "group": "Станционная",
+    "caption": "Обратный вид на реку. Между кромкой камней и дальним берегом видны пути и крыши домов у подножия.",
+    "pose": [
+      2576.85,
+      315.5,
+      1.7,
+      210,
+      -7,
+      55
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8519241%2C58.2894175&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.8519238%2C58.2894174&panorama%5Bpoint%5D=57.8519238%2C58.2894174&z=19&l=stv%2Csta&panorama%5Bdirection%5D=210%2C-7&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "rockplate",
+    "title": "Тропа у смотровой",
+    "group": "Станционная",
+    "caption": "За поворотом тропы открывается просвет между каменными выступами. Слева по склону идёт просека.",
+    "pose": [
+      2614,
+      315.5,
+      1.7,
+      209,
+      -6,
+      55
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8525573%2C58.2894175&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.8519238%2C58.2894174&panorama%5Bpoint%5D=57.8519238%2C58.2894174&z=19&l=stv%2Csta&panorama%5Bdirection%5D=208%2C-6&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "face",
+    "title": "Каменный пояс под гребнем",
+    "group": "Станционная",
+    "caption": "Скальные выходы разбиты на отдельные уступы. У просеки между ними виден открытый склон с молодыми деревьями.",
+    "pose": [
+      2609,
+      565,
+      63,
+      1,
+      6,
+      58
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8524721%2C58.2871776&z=17",
+    "panorama": "https://yandex.com/maps/org/gora_stantsionnaya_250_metrov/225943253616/panorama/",
+    "provider": "О горе"
+  },
+  {
+    "tag": "stream",
+    "title": "Долина Архиповки",
+    "group": "Архиповка",
+    "caption": "Ручей идёт по дну долины. У воды видны огороды и узкие проезды, выше тянутся улица и железная дорога.",
+    "pose": [
+      3036,
+      545,
+      60,
+      21,
+      -19,
+      59
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8597506%2C58.2873571&z=17",
+    "panorama": "https://yandex.ru/maps/?ll=57.8575390%2C58.2866100&panorama%5Bpoint%5D=57.8575390%2C58.2866100&z=19&l=stv%2Csta&panorama%5Bdirection%5D=64%2C2&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "oldterm",
+    "title": "Конечная на Матросова",
+    "group": "Архиповка",
+    "caption": "Павильон стоит у дальней кромки разворотной площадки. Автобус теперь подходит к нему по кольцу.",
+    "pose": [
+      2906,
+      628,
+      2,
+      83,
+      3,
+      56
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8575347%2C58.2866120&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.8575390%2C58.2866100&panorama%5Bpoint%5D=57.8575390%2C58.2866100&z=19&l=stv%2Csta&panorama%5Bdirection%5D=83%2C3&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "river2",
+    "title": "Железнодорожный мост и ручей",
+    "group": "Архиповка",
+    "caption": "Под путями проходит ручей. Вдоль берега ведёт грунтовая дорожка, дальше виден переход к домам на другой стороне.",
+    "pose": [
+      3034,
+      617,
+      8,
+      -21,
+      -13,
+      60
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8597165%2C58.2867108&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.8584440%2C58.2868270&panorama%5Bpoint%5D=57.8584440%2C58.2868270&z=19&l=stv%2Csta&panorama%5Bdirection%5D=99%2C-3&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "north",
+    "title": "Улица у леса",
+    "group": "Архиповка",
+    "caption": "За последними домами вдоль колеи растут берёзы и ели. Между дорогой и заборами оставлены травяные обочины.",
+    "pose": [
+      2939,
+      -853,
+      5,
+      172,
+      -2,
+      68
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8580972%2C58.2999080&z=19"
+  },
+  {
+    "tag": "gorsk",
+    "title": "Огороды на дне долины",
+    "group": "Архиповка",
+    "caption": "Вид вдоль ручья с южной стороны. Границы участков подходят к воде, а узкие мостики соединяют берега.",
+    "pose": [
+      2794,
+      911,
+      54,
+      45,
+      -21,
+      58
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8556255%2C58.2840713&z=17",
+    "panorama": "https://yandex.ru/maps/?ll=57.8575390%2C58.2866100&panorama%5Bpoint%5D=57.8575390%2C58.2866100&z=19&l=stv%2Csta&panorama%5Bdirection%5D=76%2C2&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "barrack",
+    "title": "Над излучиной Чусовой",
+    "group": "Архиповские Бараки",
+    "caption": "Улица Седова проходит по склону над рекой. Дома и хозяйственные постройки собраны вдоль дороги и коротких ответвлений.",
+    "pose": [
+      4751,
+      3168,
+      128,
+      47,
+      -29,
+      58
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8889839%2C58.2638086&z=16",
+    "panorama": "https://mapcarta.com/ru/W1186984338",
+    "provider": "Границы района"
+  },
+  {
+    "tag": "slope",
+    "title": "Седова вдоль склона",
+    "group": "Архиповские Бараки",
+    "caption": "У кромки леса стоят дома с вытянутыми огородами. Дальше по склону видны грунтовая дорога и изгиб реки.",
+    "pose": [
+      5268,
+      3241,
+      48,
+      89,
+      -17,
+      51
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8977965%2C58.2631532&z=17"
+  },
+  {
+    "tag": "sedove",
+    "title": "Мимо огородов на Седова",
+    "group": "Архиповские Бараки",
+    "caption": "Вдоль двух колей тянутся невысокие заборы. У дороги стоят теплицы и хозяйственные постройки.",
+    "pose": [
+      5333,
+      3286,
+      2.2,
+      112,
+      1,
+      63
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8989044%2C58.2627493&z=19"
+  },
+  {
+    "tag": "atbank",
+    "title": "Развилка у спуска к реке",
+    "group": "Архиповские Бараки",
+    "caption": "От основной дороги уходит узкая тропа к берегу. Её можно пройти пешком от домов на Седова.",
+    "pose": [
+      5120,
+      3126,
+      2.8,
+      -64,
+      0,
+      57
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8952737%2C58.2641857&z=19"
+  },
+  {
+    "tag": "ce_old",
+    "title": "Старое кладбище на Космонавтов",
+    "group": "Кладбища",
+    "caption": "За деревянной оградой узкая дорожка уходит под кроны деревьев. Внутри оставлены проходы между участками.",
+    "pose": [
+      -808,
+      1667,
+      1.84,
+      32,
+      -4,
+      64
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7942271%2C58.2772842&z=19",
+    "panorama": "https://pomnim.online/cemetery/39417",
+    "provider": "Кладбище"
+  },
+  {
+    "tag": "ce_square",
+    "title": "Новое кладбище · площадь",
+    "group": "Кладбища",
+    "caption": "С площадки у камня видны открытые ряды и дорога вдоль них. От площади можно пройти к боковым аллеям.",
+    "pose": [
+      1306.4,
+      -3623.2,
+      1.72,
+      291,
+      1,
+      56
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8302684%2C58.3247780&z=19"
+  },
+  {
+    "tag": "ce_bird",
+    "title": "Новое кладбище сверху",
+    "group": "Кладбища",
+    "caption": "Здесь хорошо читаются развилки главного проезда и границы участков. Положение отдельных могил показано условно.",
+    "pose": [
+      1387,
+      -3488,
+      124,
+      315,
+      -33,
+      53
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8316423%2C58.3235642&z=17"
+  },
+  {
+    "tag": "ce_court",
+    "title": "Братская могила на Ударника",
+    "group": "Кладбища",
+    "caption": "Здесь похоронены воины, умершие от ран в чусовских госпиталях. Дворик привязан к границам памятника. Облик стелы передан приблизительно.",
+    "pose": [
+      1339.7,
+      -1696.9,
+      2.11,
+      68,
+      3,
+      59
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8308361%2C58.3074843&z=19",
+    "panorama": "https://hospitals.permgaspi.ru/hospitals/view?id=162",
+    "provider": "ПермГАСПИ"
+  },
+  {
+    "tag": "ce_entry",
+    "title": "Городское кладбище на Ударника",
+    "group": "Кладбища",
+    "caption": "От ворот начинается прямая аллея под деревьями. Вдоль неё идут боковые проходы к участкам.",
+    "pose": [
+      1427,
+      -1526,
+      2,
+      63,
+      -1,
+      60
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8323241%2C58.3059500&z=19",
+    "panorama": "https://hospitals.permgaspi.ru/hospitals/view?id=162",
+    "provider": "ПермГАСПИ"
+  },
+  {
+    "tag": "ce_edge",
+    "title": "Южный поворот Ударника",
+    "group": "Кладбища",
+    "caption": "За поворотом дороги видны ограды на склоне. Вдоль нижней кромки к ним ведёт отдельная дорожка.",
+    "pose": [
+      1548.5,
+      -1012.7,
+      2.54,
+      288,
+      -6,
+      64
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8343952%2C58.3013417&z=19"
+  },
+  {
+    "tag": "ce_lyam",
+    "title": "Кладбище у Лямино",
+    "group": "Кладбища",
+    "caption": "Две колеи с травяной полосой уходят вглубь между участками. Ближе к лесу просветы между деревьями сужаются.",
+    "pose": [
+      -4217.7,
+      3399.1,
+      1.78,
+      169,
+      -4,
+      61
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7361066%2C58.2617339&z=19"
+  },
+  {
+    "tag": "ce_skal",
+    "title": "Кладбище у Скального",
+    "group": "Кладбища",
+    "caption": "От ворот главная дорожка проходит между открытыми рядами и невысокими деревьями по краю участка.",
+    "pose": [
+      10507.35,
+      -5951.6,
+      2.12,
+      177,
+      -5,
+      61
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.9871046%2C58.3456817&z=19"
+  },
+  {
+    "tag": "lion3",
+    "title": "Коммунистическая, 12А · «Лион»",
+    "group": "Коммунистическая · у банка",
+    "caption": "У одноэтажного магазина светлые стены, тёмно-красная полоса под кровлей и высокое крыльцо с боковыми перилами.",
+    "pose": [
+      -422.3,
+      2260.5,
+      2.7,
+      91,
+      1,
+      54
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8008016%2C58.2719559&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.8005540%2C58.2721180&panorama%5Bpoint%5D=57.8005540%2C58.2721180&z=19&l=stv%2Csta&panorama%5Bdirection%5D=82%2C0&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "shops703",
+    "title": "Торговый ряд с юга",
+    "group": "Коммунистическая · у банка",
+    "caption": "С юга видны два разных фасада по сторонам общего крыльца и площадка для машин перед магазинами.",
+    "pose": [
+      -417.53,
+      2299.81,
+      2.7,
+      43,
+      1,
+      53
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8008829%2C58.2716030&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.8008830%2C58.2716030&panorama%5Bpoint%5D=57.8008830%2C58.2716030&z=19&l=stv%2Csta&panorama%5Bdirection%5D=43%2C1&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "shoproad",
+    "title": "Остановка «СОК Чусовой»",
+    "group": "Коммунистическая · у банка",
+    "caption": "От павильона расходятся дорожки к магазинам и к южному входу на Аллею Молодёжи.",
+    "pose": [
+      -436.84,
+      2242.44,
+      2.71,
+      83,
+      -2.5,
+      62
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8005538%2C58.2721180&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.8005540%2C58.2721180&panorama%5Bpoint%5D=57.8005540%2C58.2721180&z=19&l=stv%2Csta&panorama%5Bdirection%5D=83%2C-2&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "gate",
+    "title": "Южная арка",
+    "group": "Аллея Молодёжи",
+    "caption": "За деревянной аркой начинаются две пешеходные дорожки. Посередине идёт длинная узкая клумба.",
+    "pose": [
+      -395.815,
+      2245.883,
+      2.16,
+      -17.5,
+      6.8,
+      56
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8012531%2C58.2720871&z=19",
+    "panorama": "https://yandex.ru/maps/org/alleya_molodyozhi/16043118789/gallery/",
+    "provider": "Фото аллеи"
+  },
+  {
+    "tag": "boulevard",
+    "title": "Берёзы и цветники",
+    "group": "Аллея Молодёжи",
+    "caption": "Со стороны магазинов видна цепочка цветников. Слева под берёзами стоят скамейки вдоль аллеи.",
+    "pose": [
+      -402.577,
+      2222.841,
+      2.05,
+      -17,
+      1,
+      55
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8011378%2C58.2722940&z=19",
+    "panorama": "https://perm.aif.ru/gorod/infrastructure/v-chusovom-zavershayut-blagoustroystvo-obshchestvennyh-i-dvorovyh-territoriy",
+    "provider": "О благоустройстве"
+  },
+  {
+    "tag": "play1",
+    "title": "Детский городок у дома 2/1",
+    "group": "Аллея Молодёжи",
+    "caption": "Со стороны бульвара видны синяя площадка с навесами и соседняя горка. За ними на торце дома — большая роспись.",
+    "pose": [
+      -508.497,
+      1961.89,
+      3.8,
+      15,
+      -9,
+      58
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7993323%2C58.2746367&z=19",
+    "panorama": "https://yandex.ru/maps/org/alleya_molodyozhi/16043118789/gallery/",
+    "provider": "Фото аллеи"
+  },
+  {
+    "tag": "slides",
+    "title": "Горка и балансир",
+    "group": "Аллея Молодёжи",
+    "caption": "Рядом с башней стоят качели-балансир и игровая машинка. Под площадкой два цвета покрытия.",
+    "pose": [
+      -521.36,
+      1936.65,
+      1.78,
+      21.97,
+      -2.13,
+      40
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7991131%2C58.2748633&z=19",
+    "panorama": "https://yandex.ru/maps/org/alleya_molodyozhi/16043118789/gallery/",
+    "provider": "Фото аллеи"
+  },
+  {
+    "tag": "canopies",
+    "title": "Складчатые навесы",
+    "group": "Аллея Молодёжи",
+    "caption": "У низких изогнутых сидений навесы расходятся от металлических опор. Между деревянными планками остаются просветы.",
+    "pose": [
+      -514.17,
+      1943.75,
+      1.6,
+      127.23,
+      4.12,
+      44
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7992356%2C58.2747996&z=19",
+    "panorama": "https://yandex.ru/maps/org/alleya_molodyozhi/16043118789/gallery/",
+    "provider": "Фото аллеи"
+  },
+  {
+    "tag": "nests",
+    "title": "Качели на синей площадке",
+    "group": "Аллея Молодёжи",
+    "caption": "Вдоль края площадки стоят качели с круглыми подвесными сиденьями. Рядом проходит дорожка с фонарями.",
+    "pose": [
+      -493.98,
+      1949.73,
+      1.74,
+      -39.24,
+      -3.63,
+      49
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7995798%2C58.2747459&z=19",
+    "panorama": "https://yandex.ru/maps/org/alleya_molodyozhi/16043118789/gallery/",
+    "provider": "Фото аллеи"
+  },
+  {
+    "tag": "black3",
+    "title": "Скамья и световые столбы",
+    "group": "Аллея Молодёжи",
+    "caption": "На островке у дорожки вдоль скамьи стоят столбы разной высоты со светлыми верхушками.",
+    "pose": [
+      -475.971,
+      2022.763,
+      2.58,
+      183,
+      -1,
+      58
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7998868%2C58.2740902&z=19",
+    "panorama": "https://yandex.ru/maps/org/alleya_molodyozhi/16043118789/gallery/",
+    "provider": "Фото аллеи"
+  },
+  {
+    "tag": "bwalk2",
+    "title": "Вдоль аллеи к магазинам",
+    "group": "Аллея Молодёжи",
+    "caption": "За клумбой видны скамьи, фонари и следующий участок бульвара. По обеим сторонам цветников можно пройти пешком.",
+    "pose": [
+      -473.122,
+      2009.186,
+      1.75,
+      159,
+      0,
+      55
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7999353%2C58.2742121&z=19",
+    "panorama": "https://yandex.ru/maps/org/alleya_molodyozhi/16043118789/gallery/",
+    "provider": "Фото аллеи"
+  },
+  {
+    "tag": "a3s",
+    "title": "Коммунистическая, 3А · торец",
+    "group": "Коммунистическая · фасады и дворы",
+    "caption": "На светлой стене виден красный узор из вложенных квадратов. У дома № 15 напротив те же цвета меняются местами.",
+    "pose": [
+      -616,
+      1855,
+      3,
+      250,
+      12,
+      47
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.7974999%2C58.2755964&z=19",
+    "panorama": "https://yandex.ru/maps/?l=stv&panorama%5Bpoint%5D=57.79802%2C58.276097&panorama%5Bdirection%5D=214%2C4.5&panorama%5Bspan%5D=45%2C25",
+    "provider": "Яндекс · панорама"
+  },
+  {
+    "tag": "komm_kh8a",
+    "title": "Коммунистическая, 8 · со двора",
+    "group": "Коммунистическая · фасады и дворы",
+    "caption": "На персиковом фасаде чередуются окна лестничных клеток и застеклённые балконы. Над дверями видны небольшие козырьки.",
+    "pose": [
+      -332,
+      1878,
+      3,
+      160,
+      11,
+      66
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8023408%2C58.2753899&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=WH2bU-hKyZAcsOYZW5_BiA&heading=184.2&pitch=29.2&fov=107",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "komm_kh15s",
+    "title": "Коммунистическая, 15 · южный торец",
+    "group": "Коммунистическая · фасады и дворы",
+    "caption": "Светлый узор из квадратов на красном кирпиче виден над деревьями. Слева от торца проходит подъездная дорожка.",
+    "pose": [
+      -456,
+      2290,
+      4,
+      335,
+      6,
+      41
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8002272%2C58.2716910&z=19",
+    "panorama": "https://www.google.com/maps/@?api=1&map_action=pano&pano=qQnpoP9ECjyRJ5A_X8nC3w&heading=307.7&pitch=4.2&fov=78",
+    "provider": "Google · панорама"
+  },
+  {
+    "tag": "komm_khEu",
+    "title": "Торговый центр «Европа»",
+    "group": "Коммунистическая · фасады и дворы",
+    "caption": "К входу под широкой стеклянной витриной поднимаются лестница и длинный пандус с двумя рядами поручней.",
+    "pose": [
+      -457,
+      2170,
+      3,
+      284,
+      4,
+      37
+    ],
+    "satellite": "https://yandex.ru/maps/?l=sat&ll=57.8002101%2C58.2727684&z=19",
+    "panorama": "https://yandex.ru/maps/?ll=57.8002080%2C58.2726670&panorama%5Bpoint%5D=57.8002080%2C58.2726670&z=19&l=stv%2Csta&panorama%5Bdirection%5D=284%2C4&panorama%5Bspan%5D=68%2C39",
+    "provider": "Яндекс · панорама"
+  }
+]

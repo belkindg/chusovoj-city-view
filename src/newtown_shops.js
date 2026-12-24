@@ -10,7 +10,7 @@ import { newtownPane, faceTile, condenser, notices } from './newtown_faces.js';
 
 const clear=paint('#edf4f8'),bronze=paint('#b4a98e');
 const panels=new WeakMap(),sheet=new THREE.PlaneGeometry(1,1),capacity=192;
-function glass(c,f,l,r,y,t,d,tint=clear){
+export function glass(c,f,l,r,y,t,d,tint=clear){
   if(r-l<.07||t-y<.07)return;
   let inst=panels.get(c.signs);
   if(!inst||inst.count===capacity){

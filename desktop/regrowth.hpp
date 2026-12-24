@@ -31,14 +31,14 @@ struct ShortCanopy {
       {0x3f5f45,0x46684a,0x3a5841,0x4d6c4c,0x42634a,0x48654b}
     };
     for(const auto& tile:tiles){
-      Point delta=forest.start+Point{tile.x+15.5f,tile.z+15.5f}*forest.step-Point{eye.x,eye.z};
+      Point delta=forest.cityStart()+Point{tile.x+15.5f,tile.z+15.5f}*forest.step-Point{eye.x,eye.z};
       if(delta.sq()>970*970)continue;
       Band band{{},(u32)trees.size(),0};
       for(int j=0;j<tile.count;j++){
         const auto* p=tile.data+3*j;
         const int code=p[0]+p[1]*256,i=tile.x+(code&31),k=tile.z+(code>>5&31);
         const float leaf=.11f+.26f*(code>>14);
-        Point mid=forest.start+Point{float(i),float(k)}*forest.step;
+        Point mid=forest.cityStart()+Point{float(i),float(k)}*forest.step;
         const auto d=(mid-Point{eye.x,eye.z}).sq();
         if(d>820*820)continue;
         const float keep=d<282*282?1.f:d<450*450?.65f:d<612*612?.39f:.16f;

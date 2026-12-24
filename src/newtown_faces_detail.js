@@ -134,7 +134,7 @@ export function fitJoinery(address,wing,model,frames,batches,Triangles,block,pla
   for(const [i,f] of frames.entries()){
     let face=model.edgeFaces[i];
     if(!face)continue;
-    if(address.tower)face=towerFace(face,wing.key,i);
+    if(address.tower&&!face.survey)face=towerFace(face,wing.key,i);
     // Мира, 8. West end under the broad loggia, on the upper section only.
     // Local Google Street View May 2019 and Yandex panorama August 2025
     // (224329006-go2 / -ya1). The present small green fascia replaces the
@@ -160,7 +160,11 @@ export function fitJoinery(address,wing,model,frames,batches,Triangles,block,pla
     }else if(wing.key==='224365059'&&i===3){
       face={...face,signs:[[.922,3.043,'СТОМАТОЛОГИЧЕСКИЙ КОМПЛЕКС',8.15,.49,'#284e81','#eeeef4']]};
     }
-    const shops=(face.signs||[]).filter(([,y,label])=>label.length>2&&y<4.6&&!/^\d/.test(label));
+    const addressSign=label=>face.survey
+      ? label.toLowerCase().replace(/^ул\.?\s*/,'').startsWith(streetNames[address.street].toLowerCase())
+      : face.komm?.survey&&/^(?:ул\.?\s*)?коммунистическ/i.test(label);
+    const hasAddress=face.survey?.hasAddress||face.signs?.some(([,,label])=>addressSign(label))||face.komm?.library;
+    const shops=(face.signs||[]).filter(([,y,label])=>label.length>2&&y<4.6&&!/^\d/.test(label)&&!addressSign(label));
     const commercial=(u,y)=>{
       if(y>=2.5)return;
       const name=shops.find(([t,,,w])=>Math.abs(t*f.length-u)<w*.5+2.2)?.[2];
@@ -168,7 +172,9 @@ export function fitJoinery(address,wing,model,frames,batches,Triangles,block,pla
       if(model.rows===1||face.awnings?.some(([l,r])=>inRange(u/f.length,l,r))||
           face.cladding?.some(([l,r,b,t])=>b<1&&t>=2.5&&t<4.25&&r-l>.05&&inRange(u/f.length,l,r)))return 'hall';
     };
-    f.joinery={...address,b,panels,glass,face,commercial,modern:wing.year>=2000,
+    const k=face.komm;
+    const num=k?.survey?(k.num==='12А'?'12/1':k.num+'/'+(6-k.section)):address.num;
+    f.joinery={...address,num,hasAddress,b,panels,glass,face,commercial,modern:wing.year>=2000,
       east:!!wing.east,
       box:(a,r,y,t,d,e,c)=>block(b,f,a,r,y,t,d,e,tone(c)),
       sheet:(a,r,y,t,d,c)=>plane(b,f,a,r,y,t,d,tone(c))};
@@ -203,6 +209,20 @@ function reflected(f,a,r,y,t,d,seed){
   f.joinery.glass.quad(p(a,y,d),p(r,y,d),p(r,t,d),p(a,t,d),sky[seed%sky.length]);
 }
 
+// Relative widths are listed along the wall's local u axis.
+export function sashEdges(a,b,count,sashes){
+  const total=sashes?sashes.reduce((s,v)=>s+v,0):count;
+  const positions=[a];
+  let u=0;
+  for(let i=0;i<count-1;i++){
+    u+=sashes?sashes[i]:1;
+    positions.push(a+(b-a)*u/total);
+  }
+  positions.push(b);
+  return positions;
+}
+const roomTints=['#e6e4dc','#c7c3b4','#d5d1c6','#9a9791','#eeeae0','#b3b6b5','#d7d8d2','#f6efe4'].map(tone);
+
 // The inset behind the glass and the first and last 40 mm of the reveal are
 // separate surfaces. A projecting folded sill catches light at street level.
 export function newtownWindow(f,h){
@@ -218,14 +238,19 @@ export function newtownWindow(f,h){
   const shop=commercial(u,y);
   const stair=!shop&&height>1.48&&face.entries?.some(e=>Math.abs(e.at*f.length-u)<.38);
   const kind=shop||(stair?'stair':'room');
-  const n=shop?Math.max(1,Math.round(half*2/.93)):half<.46?1:half>=.9?3:2;
-  const trim=shop||modern?porcelain:stair?tone('#c0b9a8'):profile[seed%profile.length];
-  const w=shop?.079:.055;
-  const transom=stair||shop&&height>1.85||!modern&&height>1.23&&seed%6===2;
+  const survey=face.survey||(face.komm?.survey&&face.komm);
+  const light=survey ? (survey.lights?.[h.row]?.[h.index] || {}) : null;
+  const n=light?.sashes?.length||light?.panes||(shop?Math.max(1,Math.round(half*2/.93)):half<.46?1:half>=.9?3:2);
+  const trim=light?.frame?tone(light.frame):shop||modern?porcelain:stair?tone('#c0b9a8'):profile[seed%profile.length];
+  const w=shop?.079:light?.067:.055;
+  const transom=light?.transom??(stair||shop&&height>1.85||!modern&&height>1.23&&seed%6===2);
   const width=(r-a-2*w)/n;
-  const swing=kind==='room'&&height>1.15&&width>.454&&!transom&&seed%17===0?(seed>>>9)%n:-1;
+  const swing=light?.ajar??(kind==='room'&&height>1.15&&width>.454&&!transom&&seed%17===0?(seed>>>9)%n:-1);
+  const cuts=light?sashEdges(a+w,r-w,n,light.sashes):null;
+  const narrow=light&&n>1?(light.sashes?light.sashes.indexOf(Math.min(...light.sashes)):seed%2?n-1:0):0;
+  const tint=light?roomTints[(seed>>>6)%roomTints.length]:null;
   for(let j=0;j<n;j++){
-    const l=a+w+j*width, end=l+width;
+    const l=cuts?cuts[j]:a+w+j*width, end=cuts?cuts[j+1]:l+width;
     if(j===swing){
       const back=d-.41,top=t-w,low=y+w,inside=tone('#4b483f');
       newtownPane(panels,f,l,end,low,top,back,seed+j*613);
@@ -233,12 +258,25 @@ export function newtownWindow(f,h){
       for(const v of [low,top])b.quad(p(l,v,d),p(l,v,back),p(end,v,back),p(end,v,d),inside);
       tilted(f,l+.016,end-.018,low,top,d,trim,seed);
     }else{
-      newtownPane(panels,f,l,end,y+w,t-w,d-.004,seed+j*613,kind);
+      newtownPane(panels,f,l,end,y+w,t-w,d-.004,seed+j*613,kind,tint);
       reflected(f,l,end,y+w,t-w,d+.007,seed+j);
     }
-    if(j)divider(f,l,y+w,t-w,d,w,trim);
+    if(j)divider(f,l,y+w,t-w,d,light?w+.009:w,trim);
+    if(light){
+      // A second profile around the opening leaf, with the rubber seal
+      // just inside its edge. The small old top light is over one leaf.
+      if(j===narrow&&j!==swing&&!shop&&height>.78&&end-l>.35){
+        const s=l+(j?w*.5:0),e=end-(j===n-1?0:w*.5);
+        casing(f,s,e,y+w,t-w,d-.012,.032,trim);
+        const x=j===0?s+.033:e-.033;
+        sheet(x-.009,x+.009,y+w+.032,t-w-.032,d+.017,rubber);
+        if(y<5)sheet(x-.018,x+.018,(y+t)*.5-.065,(y+t)*.5+.07,d+.035,trim);
+      }
+      if(transom&&(stair||shop||j===narrow||height>1.9))
+        sheet(l,end,t-height*.304-.032,t-height*.304+.032,d+.031,trim);
+    }
   }
-  if(transom)sheet(a+w,r-w,t-height*.31-.029,t-height*.31+.029,d+.031,trim);
+  if(!light&&transom)sheet(a+w,r-w,t-height*.31-.029,t-height*.31+.029,d+.031,trim);
   casing(f,a,r,y,t,d,w,trim);
   const sill=shop?tone('#d4d1c9'):seed%3?zinc:tone('#dbd8ca');
   const edge=shop?.121:.087;
@@ -265,7 +303,7 @@ export function roomDoor(f,u,y,w,h,d,trim){
 
 // Tilted, side-hung sash. Keep the hinge in the outer frame and move just
 // the free edge into the balcony. The room door remains visible behind it.
-function tilted(f,l,r,y,t,d,trim,seed){
+export function tilted(f,l,r,y,t,d,trim,seed){
   const {b,glass}=f.joinery,p=f.point;
   const far=d-Math.min(.31,(r-l)*.5),x=r-.052;
   const a=p(l,y,d),c=p(x,y,far),e=p(x,t,far),g=p(l,t,d);
@@ -549,7 +587,7 @@ export function entranceDetails(f,holes,face){
     box(u-.051,u+.051,.877,.951,.068,.181,'#7a6943');
     for(const x of [.032,f.length-.032])box(x-.032,x+.032,y,y+.052,.005,.08,'#b29453');
   }
-  let plate=false;
+  let plate=!!f.joinery.hasAddress;
   for(const h of holes){
     if(h.kind!=='door'||h.radius||h.outline.bay||h.outline.passage||h.bottom>2.35)continue;
     if(canopyDetails(f,h,holes,!plate))plate=true;

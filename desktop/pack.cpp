@@ -275,6 +275,14 @@ void buildings(bool extra=false){
       // A narrow mast should not lose its shaft while the antenna rack
       // is still visible. The marker never enters the packed normal.
       if((t.v[0].n>>24)==1 && l2>1.f)band=max(band,l2>3.f?6:5);
+      // A continuous cliff is visible across the Chusovaya even where its
+      // individual limestone facets would disappear. Scree uses normal LOD.
+      if((t.v[0].n>>24)==2)band=max(band,6);
+      // On Stantsionnaya the extra layer consists of the 110 kV line.
+      // Its lattice and suspended spans silhouette against the sky from
+      // Yunosti and the bridge, 2–3 km away. Keep small fittings local.
+      if(extra && m.x>2170 && m.x<2780 && m.z>-375 && m.z<840 && l2>.36f)
+        band=max(band,6);
       if(flags&WATER)band=7;
       auto& group=find({int(floor(m.x/178)),int(floor(m.z/178)),tex,drawFlags,phase});
       // Store the original batch flags in the available upper byte of the normal

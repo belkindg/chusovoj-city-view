@@ -19,7 +19,7 @@ struct Canvas {
   Ptr<IDWriteFactory> fonts;
   Ptr<ID2D1Bitmap1> dest;
   Ptr<ID2D1SolidColorBrush> brush;
-  Ptr<ID2D1Bitmap> plan,peak;
+  Ptr<ID2D1Bitmap> plan,peak,west;
   Ptr<IDWriteTextFormat> styles[4][54];
   float w=0,h=0,scale=1;
   void init(GPU& gpu){
@@ -50,6 +50,7 @@ struct Canvas {
   void releaseSurface(){dc->SetTarget(nullptr);dest.clear();}
   void loadMap(){
     loadMapImage(L"plan.raw",plan);
+    if(GetFileAttributesW(L"west.raw")!=INVALID_FILE_ATTRIBUTES)loadMapImage(L"west.raw",west);
     if(GetFileAttributesW(L"peak.raw")!=INVALID_FILE_ATTRIBUTES)loadMapImage(L"peak.raw",peak);
   }
   void loadMapImage(const wchar_t* file,Ptr<ID2D1Bitmap>& target){

@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 $Stage = Join-Path $Root '.build/release'
-if (!$Out) { $Out = Join-Path $Stage 'Chusovoy-Setup-1.0.0.exe' }
+if (!$Out) { $Out = Join-Path $Stage 'Chusovoy-Setup-1.1.0.exe' }
 if (!$Zig) { $Zig = Join-Path $Root '.build/dec19-load/toolchain/ziglang/zig.exe' }
 [void](New-Item -Path $Stage -ItemType Directory -Force)
 $OriginalCache = $env:ZIG_GLOBAL_CACHE_DIR
@@ -33,8 +33,8 @@ try {
 1 ICON "city.ico"
 1 24 "setup.manifest"
 1 VERSIONINFO
-  FILEVERSION 1,0,0,0
-  PRODUCTVERSION 1,0,0,0
+  FILEVERSION 1,1,0,0
+  PRODUCTVERSION 1,1,0,0
   FILEOS 0x40004
   FILETYPE 1
 BEGIN
@@ -44,8 +44,8 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "Чусовой · Установка"
       VALUE "ProductName", "Чусовой"
-      VALUE "FileVersion", "1.0.0"
-      VALUE "ProductVersion", "1.0"
+      VALUE "FileVersion", "1.1.0"
+      VALUE "ProductVersion", "1.1.0"
     END
   END
   BLOCK "VarFileInfo"
@@ -61,7 +61,7 @@ END
         -lbcrypt -ladvapi32 -luser32 -o setup.exe
     if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
     if (!$StubOnly) {
-        $Pack = Start-Process -FilePath (Join-Path $Stage 'setup.exe') -Wait -PassThru -ArgumentList @(
+        $Pack = Start-Process -FilePath (Join-Path $Stage 'setup.exe') -WindowStyle Hidden -Wait -PassThru -ArgumentList @(
             '--pack', "`"$Out`"", "`"$Root`"")
         if ($Pack.ExitCode -ne 0) { throw "Packing failed ($($Pack.ExitCode))" }
         Get-Item -LiteralPath $Out | Select-Object FullName, Length

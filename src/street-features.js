@@ -72,7 +72,7 @@ export function pavingMeshes(tiles, ground, scene, { Triangles, decode, texture,
     if (!materials.has(kind)) {
       if(local[kind])materials.set(kind,local[kind][0]);
       else {
-      const map = kind === 'pavers' ? blocks : ['paint', 'yellow', 'curb'].includes(kind) ? undefined : grit;
+      const map = kind === 'pavers' ? blocks : ['paint', 'yellow', 'curb'].includes(kind) ? null : grit;
       materials.set(kind, new THREE.MeshLambertMaterial({ vertexColors: true, map, side: THREE.DoubleSide }));
       }
     }
@@ -86,8 +86,10 @@ export function pavingMeshes(tiles, ground, scene, { Triangles, decode, texture,
       ? (x,z)=>ground.heightAt(x,z)+oldStreetHeight(x,z,lift)
       : (x,z)=>ground.heightAt(x,z)+lift);
     const key=Math.floor(planar[0]/420)+':'+Math.floor(planar[1]/420)+':'+(district?.material.id ?? local[kind]?.[0].id ?? (fine?'detail':kind==='pavers'?'blocks':'surface'));
-    if(!cells.has(key)) cells.set(key,{surface:new Triangles(),mat:district?.material ?? materials.get(kind),fine});
-    const {surface}=cells.get(key);
+    if(!cells.has(key)) cells.set(key,{parts:[],mat:district?.material ?? materials.get(kind),fine});
+    cells.get(key).parts.push({kind,lift,planar,district,tint,level,fine,split:encoded instanceof Float32Array});
+  }
+  function fill(surface,{kind,lift,planar,district,tint,level,fine,split}){
     const raised = ['pavers', 'walk', 'trail', 'curb'].includes(kind);
     const outline = raised ? new Map() : null;
     const tileSize = local[kind]?.[1] ?? (kind === 'pavers' ? 2.0 : 2.6);
@@ -134,7 +136,7 @@ export function pavingMeshes(tiles, ground, scene, { Triangles, decode, texture,
       if (Math.abs(cross) < 0.000001) continue;
       if (cross > 0) [triangle[1], triangle[2]] = [triangle[2], triangle[1]];
       const [x,,z]=a;
-      const refine=encoded instanceof Float32Array || ground.onTerrace?.(x,z) || x>340&&x<992&&z>2195&&z<3310 ||
+      const refine=split || ground.onTerrace?.(x,z) || x>340&&x<992&&z>2195&&z<3310 ||
         x>78&&x<185&&z>2798&&z<2937 || x>1800&&x<2120&&z>95&&z<355;
       // Very short transitions on the access lane between the canopy
       // and the river. A single long face cuts through the bank here.
@@ -151,16 +153,25 @@ export function pavingMeshes(tiles, ground, scene, { Triangles, decode, texture,
       }
     }
   }
-  town.finish();
-  for(const {surface,mat,fine} of cells.values()) {
+  // Tessellate a single cell at a time. The transient JS coordinate, colour
+  // and UV arrays dwarf the original packed tiles and the final GPU buffers.
+  // Collect all carriageway heights before generating the street edges.
+  const meshes=[];
+  for(const {parts,mat,fine} of cells.values()) {
+    const surface=new Triangles();
+    for(const part of parts)fill(surface,part);
+    parts.length=0;
     if(!surface.position.length)continue;
     const mesh=surface.mesh(mat);
-    scene.add(mesh);
+    meshes.push(mesh);
     if(fine) {
       mesh.geometry.computeBoundingSphere();
       details.push(mesh);
     }
   }
+  cells.clear();
+  town.finish();
+  for(const mesh of meshes)scene.add(mesh);
   return (x,z)=>{
     for(const mesh of details) {
       const {center,radius}=mesh.geometry.boundingSphere;

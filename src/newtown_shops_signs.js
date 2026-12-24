@@ -2,10 +2,10 @@
 // anchored to the surveyed wall rather than to the direction of the camera.
 import * as THREE from 'three';
 
-function panel(c,f,u,y,d,w,h,title,draw,cut=false){
+function panel(c,f,u,y,d,w,h,title,draw,cut=false,maxHeight=264){
   if(typeof document==='undefined'||w<.075||h<.062)return;
   const canvas=document.createElement('canvas');
-  const scale=Math.min(1024/w,264/h,Math.max(118,87/h));
+  const scale=Math.min(1024/w,maxHeight/h,Math.max(118,87/h));
   canvas.width=Math.max(64,Math.round(w*scale));
   canvas.height=Math.max(56,Math.round(h*scale));
   const g=canvas.getContext('2d');
@@ -95,6 +95,68 @@ export function marketLogo(c,f,u,y,d,h,kind,ink='#fff8e6'){
       word(g,'М',50,50,42,41,ink,type.round);
     }
   },true);
+}
+
+
+// Стилизованная роспись торца над аллеей. И. Махнёв, «Сквозь миры»,
+// 2025 г. https://www.newsko.ru/news/nk-8856771.html
+// Палитра, портрет, силуэт всадника и белые надписи с южной стороны.
+// Одна плоскость, в том числе для швов плитки, чтобы они не мерцали издали.
+export function alleyMural(c,f,top){
+  const w=f.length-.146,base=2.117;
+  panel(c,f,f.length/2,(base+top)/2,.061,w,top-base,'Сквозь миры · 2/1',(g,W,H)=>{
+    g.scale(W/300,H/540);
+    function fill(ink,svg){g.fillStyle=ink;g.fill(new Path2D(svg));}
+    const blue='#00a1be',red='#bc1727',pale='#cee8e7',dark='#13222a',umber='#66242b',ochre='#d36e53';
+    g.fillStyle=blue;g.fillRect(0,0,300,540);
+    fill(red,'M0 16Q66 6 206 21L223 14 267 17 263 29 300 31V189L156 174Q149 126 112 123L103 113Q45 104 0 150Z');
+    fill(red,'M0 215L111 260 275 272 300 214V334L180 373 240 354 40 431 46 393 0 393 0 330 62 308 0 278Z');
+    // Portrait, cool half-tones and warm shadows from the field behind.
+    fill('#968394','M161 81L177 57 235 43 278 49 300 68 300 222 278 247 242 253 190 225 160 165Z');
+    fill('#baadb4','M166 94L174 75 237 60 277 64 293 86 289 117 300 133 289 171 279 195 242 219 193 210 178 188 163 139Z');
+    fill('#6c98a8','M163 131L190 133 208 117 195 152 172 165 186 146ZM273 140L286 119 297 140 280 168 280 196 263 203 238 220 201 212 242 208 264 190ZM214 138L223 153 209 151 199 154Z');
+    fill('#833640','M158 102Q184 87 199 106L176 99ZM220 101Q248 93 270 116L247 107 224 108ZM169 111Q182 103 195 114ZM225 115Q241 104 257 121ZM201 154L212 151 219 157ZM174 169L200 163 229 171 199 169Z');
+    fill('#337890','M173 173L202 172 226 176 202 181 186 180ZM178 113L186 111 183 118ZM239 114L244 114 246 123 239 120Z');
+    fill('#91343f','M163 93L155 70 177 47 235 31 273 37 300 52 300 77 274 63 240 67 235 62 193 73 177 74Z');
+    // Skyline and horse.
+    for(const [x,y,s]of [[14,170,.64],[43,186,.69],[88,127,1.1],[134,182,.56]]){
+      g.save();g.translate(x,y);g.scale(s,s);
+      fill(ochre,'M-18 101V37L-14 25 0 -29 13 22 19 31 21 92Z');
+      shape(g,ochre,0,-26,5,8);
+      fill(umber,'M-1 -52H1V-44H8V-42H1V-33H-1V-42H-8V-44H-1ZM-10 41L-9 23 1 -15 12 36 2 22ZM-12 59V45H-7V59ZM9 59V45H14V59Z');
+      g.restore();
+    }
+    fill(ochre,'M2 235L83 223 123 240 216 259 257 282 199 317 164 381 209 416 236 415 214 444 69 461 23 455 66 441 33 402 75 343 46 301 2 261Z');
+    fill(dark,'M30 266L97 226 121 236 158 272 184 239 223 243 215 251 228 256 218 274 212 291 222 301 210 311 195 300 183 287 166 308 188 333 221 307 235 312 209 352 178 348 169 372 213 404 242 418 227 426 194 411 157 394 128 409 104 393 83 433 46 448 63 392 50 420 62 362 85 327 108 304 82 269Z');
+    fill(ochre,'M104 334Q117 309 144 295L172 250 207 245 218 260 207 289 212 300 201 297 179 270 154 310 151 324 142 304ZM158 358L175 338 204 341 216 324 193 351Z');
+    fill(umber,'M173 268L189 251 205 253 190 259 179 276 173 295 162 297ZM188 271L197 265 203 270 196 269 193 282Z');
+    // The rider, halo, lance and cloak.
+    shape(g,dark,119,218,28,27);shape(g,ochre,119,218,25,24);
+    fill(dark,'M60 194L55 174 65 165 72 177 71 212 100 236 113 229 101 219 105 206 121 200 134 211 126 213 133 222 125 230 148 245 132 269 137 292 112 325 108 369 91 388 95 320 109 292 88 253 56 223Z');
+    fill(ochre,'M116 235L137 244 126 249 103 245ZM111 251L135 254 125 260 108 256ZM113 263L130 264 125 282 120 270 112 277ZM119 295L129 291 106 315Z');
+    fill(dark,'M43 112L125 419 45 135 40 138Z');
+    fill('#d9986e','M50 149L127 429 115 396Z');
+    const line=(text,x,y,l,h,a=-.1)=>{
+      g.save();g.translate(x,y);g.rotate(a);
+      word(g,text,0,0,l,h,pale,type.hand,'#c1d8e4',1.3);
+      g.restore();
+    };
+    line('Наше дело',73,33,108,17);
+    line('правое. Враг',74,53,128,16,-.18);
+    line('будет разбит',103,72,141,17,-.18);
+    line('22.06.1941',259,302,69,12,-.53);
+    line('09.05.1945',267,315,68,12,-.53);
+    line('Победа будет',110,359,155,22);
+    line('за нами!',187,379,112,19);
+    line('Барышев',106,451,128,17);
+    line('Дмитрий Яковлевич',167,468,177,13);
+    line('полный кавалер',174,486,150,13);
+    line('ордена Славы',205,504,129,13);
+    g.fillStyle='rgba(15,36,45,.19)';
+    const n=Math.round(w/.475),m=Math.round((top-base)/.475);
+    for(let i=1;i<n;i++)g.fillRect(300*i/n-.3,0,.6,540);
+    for(let i=1;i<m;i++)g.fillRect(0,540*i/m-.3,300,.6);
+  },false,960);
 }
 
 export function clubArt(c,f,u,w,west){

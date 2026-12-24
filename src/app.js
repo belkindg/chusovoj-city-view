@@ -1,3 +1,6 @@
+import { westAlbum, westViews } from './west_guide.js';
+import { cityAlbum, cityViews } from './city_views.js';
+import { riverPlan, riverPlaces, riverAlbum, riverComparison, wingCard } from './river_guide.js';
 import { stationViews } from './station_plan.js';
 import { survey,adjacent,distantGlass,nearGlass,outline as gardenOutline } from './garden19/survey.js';
 import { roofPose } from './garden19/atlas.js';
@@ -37,6 +40,7 @@ import { powerLines } from './power_lines.js';
 
 const $ = id => document.getElementById(id);
 const data = JSON.parse($('city-data').textContent);
+$('city-data').remove();
 data.places.push(...workshopPlaces, ...plantPlaces, ...(data.transport?.places ?? []), ...stationPlaces, ...municipalPlaces);
 data.places.push({title:'Космонавтов, 10',subtitle:'Двор, оба подъезда и аптека',x:-264.7,z:1588.6,heading:33,pitch:10.5});
 data.places.push(...walkStarts,firstPlace);
@@ -81,9 +85,13 @@ const tchaikovsky=data.places.find(place=>place.title==='Улица Чайков
 if(tchaikovsky)Object.assign(tchaikovsky,{subtitle:'Дом 8 и соседние пятиэтажки',x:551,z:2500,heading:272,pitch:6,fov:45});
 const hospital=data.places.find(p=>p.title==='Городская больница');
 if(hospital)Object.assign(hospital,{aliases:'Горбольница Чусовская районная больница Некрасова 1',oldView:'hospital',pitch:6,fov:62,walk:true});
-data.places.push(...oldGuide.points,...cityGuide.points);
+const railPlatform=data.places.find(p=>p.title==='Архиповка'&&p.subtitle==='Железнодорожная платформа');
+if(railPlatform)railPlatform.title='Платформа Архиповка';
+data.places.push(...oldGuide.points,...cityGuide.points,...riverPlaces);
+const inspectedViews=cityViews(data.places);
 addEducationPlaces(data.places,cityGuide.addresses);
 data.places.push(...(data.peakPlaces??[]),...(data.nePlaces??[]),...(data.valleyPlaces??[]),...(data.forestPlaces??[]));
+westViews(data.places,inspectedViews);
 if (municipalPond) data.water[municipalPond.index] = [municipalPond.outline.flat()];
 const canvas = $('world');
 // Automated runs (headless Chrome under Playwright) only emulate pointer lock: a real lock in a hidden
@@ -126,8 +134,9 @@ for (const house of reviewedHouses) {
   for (const wing of house.wings) {
     const center = [0,1].map(axis => wing.outline.reduce((sum,p) => sum+p[axis],0)/wing.outline.length);
     buildings.push([house.id,{
-      center,outline:wing.outline,addressLabel:house.address,floors:house.facts,year:wing.year,
+      center,outline:wing.outline,addressLabel:house.id==='402596265'?'Коммунистическая, 12 · у банка':house.address,floors:house.facts,year:wing.year,
       use:data.architecture[wing.key]?.use || '',observed:true,panorama:house.panorama,reviewId:wing.east?null:house.id, oldTown:house.oldTown, supplement:house.supplement,gallery:house.gallery,basis:house.basis,
+      ...wingCard(house,wing),
     }]);
   }
 }
@@ -139,7 +148,7 @@ const keys = new Set();
 const radians = Math.PI / 180;
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const miniScales = [0.22, 0.34, 0.53, 0.83, 1.3, 2.05];
-const scaleDistances = [2000, 1000, 500, 250, 200, 100, 50, 25, 20, 10, 5];
+const scaleDistances = [10000, 5000, 2000, 1000, 500, 250, 200, 100, 50, 25, 20, 10, 5];
 const movementKeys = {
   KeyW: 'KeyW', KeyS: 'KeyS', KeyA: 'KeyA', KeyD: 'KeyD',
   ArrowUp: 'LookUp', ArrowDown: 'LookDown', ArrowLeft: 'LookLeft', ArrowRight: 'LookRight',
@@ -159,16 +168,16 @@ function updateScaleBar(element, { zoom, width }) {
 import {forestInspector} from './woodland.js';
 function makeMap(data) {
   const terrain = document.createElement('canvas');
-  [terrain.width, terrain.height] = data.terrain.size;
-  const colors = atob(data.terrain.color);
+  [terrain.width, terrain.height] = data.west.surface.size;
+  const colors = data.west.surface.colors;
   const terrainContext = terrain.getContext('2d');
   const pixels = terrainContext.createImageData(terrain.width, terrain.height);
   for (let i = 0; i < terrain.width * terrain.height; i++) {
     const light = 0.43;
     pixels.data.set([
-      141 + colors.charCodeAt(i * 3) * light,
-      145 + colors.charCodeAt(i * 3 + 1) * light,
-      128 + colors.charCodeAt(i * 3 + 2) * light, 255,
+      141 + colors[i * 3] * light,
+      145 + colors[i * 3 + 1] * light,
+      128 + colors[i * 3 + 2] * light, 255,
     ], i * 4);
   }
   terrainContext.putImageData(pixels, 0, 0);
@@ -208,6 +217,7 @@ function makeMap(data) {
   if(data.sivkovaRoad)path(sivkova,data.sivkovaRoad,true);
   const streams=new Path2D();
   for(const line of data.neStreams??[])path(streams,line);
+  const renderRiverPlan=riverPlan(features,path,streams);
   const perimeter = new Path2D();
   if(data.walkOutline)path(perimeter,data.walkOutline,true);
   const border = new Path2D(), plots = new Path2D(), walkway = new Path2D();
@@ -276,7 +286,7 @@ function makeMap(data) {
     ctx.transform(zoom, 0, 0, zoom, tx, ty);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.drawImage(terrain, ...data.terrain.min.map(v=>v-data.terrain.step/2), terrain.width * data.terrain.step, terrain.height * data.terrain.step);
+    ctx.drawImage(terrain, ...data.west.min.map(v=>v-data.terrain.step/2), terrain.width * data.terrain.step, terrain.height * data.terrain.step);
     const forestMode=overview&&view.inspect&&!player.studio;
     if(!forestMode&&px(-3200)>0&&px(-9000)<width&&py(-1400)>0&&py(-7500)<height){
       ctx.save();
@@ -290,6 +300,7 @@ function makeMap(data) {
       }
       ctx.restore();
     }
+    renderRiverPlan(ctx,zoom);
     ctx.fillStyle = '#88b4b6';
     ctx.fill(features.water, 'evenodd');
     const era=view?.era??player.era??'historic',layer=periods[era];
@@ -337,7 +348,7 @@ function makeMap(data) {
     }
     ctx.restore();
     const markers = [];
-    const group=overview && !forestMode && (view.settlements||view.forest) && view.matches && zoom<.15;
+    const group=overview && !forestMode && (view.settlements||view.forest||view.west) && view.matches && zoom<.15;
     const valley=overview && !forestMode && zoom<.34 && zoom>=.071 && (!view.matches||view.valley)
       && px(-3400)>0 && px(-8100)<width && py(-1680)>0 && py(-9010)<height;
     if (group||valley) {
@@ -353,12 +364,21 @@ function makeMap(data) {
         const ax=px(place.x),ay=py(place.z);
         if(ax<0||ax>width||ay<0||ay>height)continue;
         const half=Math.ceil(ctx.measureText(place.areaPin).width/2)+10;
-        const x=clamp(ax,half+6,width-half-6);
-        const y=[-22,22,-50,50,-78,78].map(d=>clamp(ay+d,floor,height-15)).find(y=>
-          !(x-half<121&&y>height-44)&&!(x+half>width-50&&y<81)&&
-          !markers.some(m=>Math.abs(x-m.x)<half+m.half+5&&Math.abs(y-m.y)<26)&&
-          !anchors.some(({place:p})=>Math.abs(x-px(p.x))<half+4&&Math.abs(y-py(p.z))<14));
-        if(y!==undefined)markers.push({x,y,half,ax,ay,place,i});
+        // Villages along the Usolka can be only a few pixels apart.
+        // Keep the marker at its real coordinates and move the label.
+        let best=null;
+        for(const dy of [-22,22,-50,50,-78,78,-106,106,-134,134]){
+          const y=clamp(ay+dy,floor,height-15);
+          for(let k=0;k<=(view.west?14:0);k++){
+            const x=clamp(ax+Math.ceil(k/2)*(k%2?-24:24),half+6,width-half-6);
+            const cost=(x-ax)**2+(y-ay)**2;
+            if((best&&cost>=best.cost)||(x-half<121&&y>height-44)||(x+half>width-50&&y<81))continue;
+            if(markers.some(m=>m.half&&Math.abs(x-m.x)<half+m.half+5&&Math.abs(y-m.y)<26)||
+               anchors.some(({place:p})=>Math.abs(x-px(p.x))<half+5&&Math.abs(y-py(p.z))<16))continue;
+            best={x,y,half,cost};
+          }
+        }
+        if(best||view.west)markers.push({x:ax,y:ay,half:0,...best,ax,ay,place,i});
       }
       for(const {x,y,ax,ay} of markers){
         ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(x,y);
@@ -367,6 +387,7 @@ function makeMap(data) {
         ctx.fillStyle='#22594d';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fff9ea';ctx.stroke();
       }
       for(const {x,y,half,place} of markers){
+        if(!half)continue;
         ctx.beginPath();ctx.roundRect(x-half,y-11,half*2,22,7);
         ctx.fillStyle='#fffcf1';ctx.fill();ctx.lineWidth=1;ctx.strokeStyle='#628575';ctx.stroke();
         ctx.fillStyle='#183e36';ctx.fillText(place.areaPin,x,y+.3);
@@ -609,7 +630,17 @@ async function run() {
       link.textContent='Панорама · '+model.secondView.source+' ↗';
       link.href=model.secondView.url;
     }
+    if(model.riverView==='chekhov'){
+      link.textContent='Библиотека им. Чехова ↗';
+      link.href=model.source;
+    }
     const comparison=$('building-change'),relief=reliefGuide.comparisons[modelId];
+    const surveyed=model.riverView||(String(modelId)==='230732719'?'b2t':'');
+    if(surveyed){
+      comparison.hidden=false;
+      comparison.href=riverAlbum+'#'+surveyed;
+      return;
+    }
     const old=oldGuide.comparisons[modelId],city=cityGuide.comparisons[modelId];
     const view=city||old||relief||newTownGuide.comparisons[modelId];
     comparison.hidden=!view;
@@ -689,7 +720,7 @@ async function run() {
       if(new URLSearchParams(location.hash.slice(1)).has('garden'))try {history.replaceState(null,'',location.pathname)}catch{}
     }
     if (named || !place.exact && !flying) {
-      eyeLift = 1.7;
+      eyeLift = place.viewLift??1.7;
       world.camera.fov = place.fov ?? 64;
       world.camera.updateProjectionMatrix();
     }
@@ -910,8 +941,13 @@ async function run() {
 
   const search=$('place-search'),directory=[];
   const walkLinks=$('district-views'),districtHref=walkLinks.getAttribute('href'),districtText=walkLinks.textContent;
+  for(const trigger of [walkLinks,$('building-change')])riverComparison(trigger,view=>{
+    const hash='#view='+view.join(',')+'&district=1&inside=1';
+    if(location.hash===hash)applyView();
+    else location.hash=hash;
+  });
   const yunostiTitle=$('yunosti-walk').textContent;
-  for(const id of ['forest-walk','peak-walk','settlement-walk','old-walk','district-walk','yunosti-walk','school-walk','preschool-walk'])$(id).addEventListener('click',()=>{
+  for(const id of ['gorodki-walk','west-walk','forest-walk','peak-walk','settlement-walk','old-walk','district-walk','yunosti-walk','school-walk','preschool-walk'])$(id).addEventListener('click',()=>{
     const title=$(id).dataset.query||$(id).textContent;
     search.value=words(search.value)===words(title)?'':title;
     search.dispatchEvent(new Event('input'));
@@ -987,17 +1023,22 @@ async function run() {
   }
   // Keep address results out of the default map and the keyboard tab order.
   // Create just the buttons needed for the current street or house number.
-  const addresses=oldGuide.addresses.concat(cityGuide.addresses,entranceViews,oldTown.places,yardViews).map((place,j)=>({
+  const addresses=inspectedViews.concat(oldGuide.addresses,cityGuide.addresses,entranceViews,oldTown.places,yardViews).map((place,j)=>({
     place,i:data.places.length+j,title:words(place.title),text:words([place.title,place.aliases].join(' '))
   }));
   let beforeSearch,listed=[];
   search.addEventListener('input',()=>{
-    const query=words(search.value).split(' ').filter(w=>w&&!['ул','улица','дом','д'].includes(w));
+    const placeQuery=words(search.value)
+      .replace(/^(?:в ч |вч |верхне чусовские )?городки(?= |$)/,'верхнечусовские городки')
+      .replace(/^голубята (?:ул |улица )?береговая(?= |$)/,'андрюково береговая');
+    const query=placeQuery.split(' ').filter(w=>w&&!['ул','улица','дом','д'].includes(w));
     const key=query.join(' ');
     const category=key==='школы'||key==='детсады';
     const settlements=key==='прежний вид'||key==='поселки чусового';
     const peak=key==='расцвет'||key==='расцвет поселков'||key==='поселки';
     const woods=key==='леса и скалы';
+    const around=key==='окрестности городков';
+    const west=around||key==='запад'||key==='деревни запада';
     const oldWalk=key==='старый город пешком';
     const oldFirst=key==='дкж'?'dk':key==='механическая'||key==='ленина механическая'||key==='механическая ленина'?'lenA':
       key==='дворы старого города'?'oYard':'';
@@ -1009,11 +1050,17 @@ async function run() {
     listed=[];
     for(const record of directory){
       const {title,text,button,variants}=record;
-      button.hidden=entrances||oldWalk||!matches(text);
+      button.hidden=west?!(record.place.areaPin&&record.place.surveyView?.startsWith('west_')&&
+        (!around||text.includes(key))):entrances||oldWalk||!matches(text);
       if(variants)variants.hidden=button.hidden;
       if(!button.hidden)(matches(title)?hit:other).push(record);
     }
-    if(key.length>=2&&/[а-я]/.test(key))for(const item of addresses){
+    if(!west&&key.length>=2&&/[а-я]/.test(key))for(const item of addresses){
+      if(item.place.village){
+        if(item.title.startsWith('архив ')&&!query.includes('архив'))continue;
+        const area=words(item.place.village);
+        if(key===area||!(' '+key+' ').includes(' '+area+' '))continue;
+      }
       if(oldWalk&&!item.place.streetAlbum&&!item.place.yardAlbum)continue;
       if(entrances ? !item.place.entryAlbum||!item.title.startsWith('подъезд') : !matches(item.text))continue;
       item.button??=placeButton(item.place,item.i);
@@ -1022,7 +1069,17 @@ async function run() {
     }
     // Enter, keyboard focus and the visible order must agree.
     if(key){
-      const rank=r=>oldFirst&&oldFirst===r.place.streetAlbum?7:(key==='100'&&r.place.forest==='hundred')||(key==='архиповка'&&r.place.forest==='arch')?6:r.title===key?(r.place.era==='historic'?4:3):(' '+key+' ').includes(' '+r.title+' ')?2:query.every(w=>r.text.split(' ').includes(w))?1:0;
+      const rank=r=>r.place.surveyView&&(r.title===key||
+        (['жд вокзал','ж д вокзал','вокзал','железнодорожный вокзал'].includes(key)&&r.place.surveyView==='vksq')||
+        (['снт','садовые участки','сады'].includes(key)&&r.place.surveyView==='gRyab')||
+        (key==='карьеры'&&r.place.surveyView==='qka')||
+        (key==='космонавтов'&&r.place.surveyView==='kos4')||
+        (key==='чайковского'&&r.place.surveyView==='tch8n')||
+        (key==='лысьвенская'&&r.place.surveyView==='lys80'))?7:/^(?:чехов|чехова|чеховка|библиотека|библиотека чехова)$/.test(key)&&r.place.riverView==='chekhov'?8:
+        oldFirst&&oldFirst===r.place.streetAlbum?7:
+        (key==='100'&&r.place.forest==='hundred')||
+        (['станционная','гора станционная','станционная гора'].includes(key)&&r.place.riverView==='through2')||
+        (key==='архиповка'&&r.place.riverView==='stream')?6:r.title===key?(r.place.era==='historic'?4:3):(' '+key+' ').includes(' '+r.title+' ')?2:query.every(w=>r.text.split(' ').includes(w))?1:0;
       const byRelevance=(a,b)=>rank(b)-rank(a);
       hit.sort(byRelevance);
       other.sort(byRelevance);
@@ -1046,10 +1103,13 @@ async function run() {
     $('peak-walk').setAttribute('aria-pressed',String(peak));
     $('forest-walk').setAttribute('aria-pressed',String(woods));
     bigView.forest=woods;
+    $('west-walk').setAttribute('aria-pressed',String(west&&!around));
+    $('gorodki-walk').setAttribute('aria-pressed',String(around));
+    bigView.west=west;
     const first=key&&(hit[0]||other[0])?.place;
     const firstCampus=first?.campus;
     // Several original views of Skalny predate the settlement directory.
-    const firstRegion=first?.chapter||(!firstCampus&&!first?.forest&&!first?.canopy&&first?.x>7850&&
+    const firstRegion=first?.chapter||(!firstCampus&&!first?.forest&&!first?.canopy&&!first?.riverView&&first?.x>7850&&
       (/подстанция/i.test(first.title)?'power':/шахт|погрузка угля/i.test(first.title)?'pit':'center'));
     bigView.settlements=settlements||peak;
     bigView.era=peak?'historic':settlements?'modern':first?.era;
@@ -1060,10 +1120,21 @@ async function run() {
       (/кам[ -]?г[эе]с/.test(key)?'kam':/чунжи+но/.test(key)?'chun':/шибаново/.test(key)?'shiban':
        /совхозны[ий]/.test(key)?'sov':/^(?:поселок |пос )?металлургов$/.test(key)?'metal':
        key==='пять поселков'?'five':''));
-    search.parentElement.classList.toggle('district-only',Boolean(districtOnly||yunostiOnly||category||firstCampus||settlements||firstRegion||village||valleyShot||forestShot||entryShot||first?.canopy||first?.streetAlbum||first?.yardAlbum));
+    const cityShot=first?.surveyView;
+    const riverShot=first?.riverView||(key.includes('коммунистическ')&&first&&!entryShot?'a12a':'');
+    search.parentElement.classList.toggle('district-only',Boolean(cityShot||riverShot||districtOnly||yunostiOnly||category||firstCampus||settlements||firstRegion||village||valleyShot||forestShot||entryShot||first?.canopy||first?.streetAlbum||first?.yardAlbum));
     walkLinks.href=useYunosti?'Юности — от моста до Лысьвенской.html':districtHref;
     walkLinks.textContent=useYunosti?'Юности до и после ↗':districtText;
-    if(first?.canopy){
+    if(cityShot?.startsWith('west_')){
+      walkLinks.href=westAlbum+'#'+cityShot.slice(5);
+      walkLinks.textContent='Поездка на запад ↗';
+    }else if(cityShot){
+      walkLinks.href=cityAlbum+'#'+cityShot;
+      walkLinks.textContent='Виды до и после ↗';
+    }else if(riverShot){
+      walkLinks.href=riverAlbum+'#'+riverShot;
+      walkLinks.textContent='Виды до и после ↗';
+    }else if(first?.canopy){
       walkLinks.href='Чусовой — лесной атлас и прогулки.html#forest';
       walkLinks.textContent='Как устроен лес ↗';
     }else if(first?.streetAlbum){
@@ -1108,10 +1179,12 @@ async function run() {
       bigView.matches=hit.concat(other).filter(({place:p})=>!p.studio&&Number.isFinite(p.x)&&Number.isFinite(p.z));
       if(bigView.matches.length){
         const xs=bigView.matches.map(r=>r.place.x),zs=bigView.matches.map(r=>r.place.z);
+        if(around){xs.push(-53500,-26700);zs.push(3000,23900)}
+        else if(west){xs.push(-54100,-4400);zs.push(-7200,24100)}
         const a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...zs),d=Math.max(...zs);
         bigView.cx=(a+b)/2;
         bigView.cz=(c+d)/2;
-        bigView.scale=clamp(Math.min((width-110)/Math.max(380,b-a),(height-120)/Math.max(280,d-c))/fit,1,60);
+        bigView.scale=clamp(Math.min((width-110)/Math.max(380,b-a),(height-120)/Math.max(280,d-c))/fit,1,160);
       }
     }else if(beforeSearch){
       Object.assign(bigView,beforeSearch);
@@ -1142,7 +1215,7 @@ async function run() {
     const sy = event.clientY - rect.top;
     const wx = mapCoordinates.x(sx);
     const wz = mapCoordinates.z(sy);
-    bigView.scale = clamp(bigView.scale * (event.deltaY < 0 ? 1.3 : 1 / 1.3), 1, 60);
+    bigView.scale = clamp(bigView.scale * (event.deltaY < 0 ? 1.3 : 1 / 1.3), 1, 160);
     const zoom = mapCoordinates.fit * bigView.scale;
     bigView.cx = wx - (sx - mapCoordinates.width / 2) / zoom;
     bigView.cz = wz - (sy - mapCoordinates.height / 2) / zoom;

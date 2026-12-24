@@ -25,6 +25,8 @@ export const powerLines = {
     join(ridge,city.nodes.length+east.nodes.length+west.nodes.length+valley.nodes.length)),
   stations: city.stations
 };
+import { extendWestLines, westSwitchyard } from './west_lines.js';
+extendWestLines(powerLines);
 const network=powerLines;
 
 export const distributionPads=network.stations.map(([,p])=>p);
@@ -211,6 +213,7 @@ export function transmission(scene,terrain,Triangles,collision){
   const model=new THREE.MeshLambertMaterial({side:THREE.DoubleSide,vertexColors:true});
   for(const [name,ring,units] of network.stations){
     const batch=new Triangles();
+    westSwitchyard(batch, at, name, ring, collision);
     for(const [i,x,z]of units){
       const n=nodes[i],angle=network.nodes[i][4];
       const machine=transformer(batch,at,[x,z],angle+90);

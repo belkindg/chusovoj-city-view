@@ -48,3 +48,56 @@ export function woodland(city,land,newCells,places) {
   console.log('Local planting',keep,'woodland',added,'total',keep+added);
 }
 
+
+// These observations refine the regional raster. Apply them last so a
+// woodland clearing doesn't erase the fruit trees in a surveyed garden.
+export function localPlanting(city,lists){
+  const key=(x,z)=>Math.round(x*100)*4000000+Math.round(z*100);
+  const tile=(x,z)=>Math.floor(x/256)*1000+Math.floor(z/256);
+  const affected=new Set(),remove=new Set(),newGroups=new Map();
+  for(const list of lists){
+    for(const [x,z]of list.cut){
+      remove.add(key(x,z));
+      const k=tile(x,z);
+      for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)affected.add(k+1000*i+j);
+    }
+    for(const t of list.put){
+      const [x,z]=t,i=Math.floor(x/168),j=Math.floor(z/168),k=i*1000+j;
+      if(!newGroups.has(k))newGroups.set(k,[i*168+84,j*168+84,[]]);
+      newGroups.get(k)[2].push(t);
+    }
+  }
+  const kept=[];
+  for(const cell of city.treeCells){
+    const [x,z,row]=cell;
+    if(!affected.has(tile(x,z))){kept.push(cell);continue}
+    if(![':', '^'].includes(row[0])){
+      const arr=JSON.parse(row).filter(p=>!remove.has(key(p[0],p[1])));
+      if(arr.length)kept.push([x,z,JSON.stringify(arr)]);
+      continue;
+    }
+    const bytes=Buffer.from(row.slice(1),'base64'),rim=row[0]==='^';
+    let n=0;
+    for(let i=0;i<bytes.length;i+=6){
+      const X=x+(rim?bytes[i]-84:bytes.readInt16LE(i)/100);
+      const Z=z+(rim?bytes[i+1]-84:bytes.readInt16LE(i+2)/100);
+      if(remove.has(key(X,Z)))continue;
+      if(i!==n)bytes.copy(bytes,n,i,i+6);
+      n+=6;
+    }
+    if(n)kept.push([x,z,row[0]+bytes.subarray(0,n).toString('base64')]);
+  }
+  for(const [x,z,trees]of newGroups.values()){
+    const out=Buffer.alloc(trees.length*6);
+    let i=0;
+    for(const [X,Z,h,kind,tint]of trees){
+      out.writeInt16LE(Math.round((X-x)*100),i);
+      out.writeInt16LE(Math.round((Z-z)*100),i+2);
+      out[i+4]=Math.max(1,Math.min(255,Math.round(h*10)));
+      out[i+5]=(kind<<3)|tint;
+      i+=6;
+    }
+    kept.push([x,z,':'+out.toString('base64')]);
+  }
+  city.treeCells=kept;
+}

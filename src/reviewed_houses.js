@@ -1,4 +1,12 @@
 import houses from './reviewed_houses.json';
+import { refineLysva } from './lys.js';
+import { shapeKosmo } from './kosmo_facades.js';
+import { refineKommHouses } from './komm_houses.js';
+import { applyKommunistEntries } from './komm_entries_profiles.js';
+import { shape2 } from './komm_2.js';
+import { shape6 } from './komm_6.js';
+import { shape12 } from './komm_12.js';
+import { shapeLibrary } from './komm_library.js';
 
 import oldHouses from './old_houses.json';
 import { siteNames } from './mechanical_sites.js';
@@ -7,6 +15,23 @@ import { passengerIds } from './station_plan.js';
 import { frontOf, wallFrame, wallOpenings } from './architecture.js';
 
 export const reviewedHouses = houses.concat(oldHouses,eastHouses);
+refineKommHouses(reviewedHouses);
+refineLysva(reviewedHouses);
+for(const house of reviewedHouses){
+  shapeKosmo(house);
+  applyKommunistEntries(house);
+  // Fit openings and the ground-floor return before computing terrain
+  // levels, walking obstacles, cell bounds and the desktop model.
+  switch(house.id){
+    case '230732700': shape2(house);break;
+    case '230732699': shape6(house);shapeLibrary(house);break;
+    case '230709241': case '402596265': shape12(house);break;
+    default: continue;
+  }
+  for(const wing of house.wings)for(const face of wing.profile.edgeFaces){
+    if(face?.komm)face.komm.survey=true;
+  }
+}
 export const reviewedBuildingIds = new Set(reviewedHouses.flatMap(house => house.keys));
 
 function terrainLevel(wing, ground) {
@@ -88,7 +113,8 @@ function splitBend(wing,parts) {
     const ring=indices.map(i=>outline[i]);
     const edgeFaces=indices.map((i,j)=>indices[(j+1)%indices.length]===(i+1)%outline.length ?
       profile.edgeFaces[i] : blind);
-    return {...wing,outline:ring,profile:{...profile,edgeFaces},extras:[]};
+    const eave=profile.sectionEaves?.[indices[0]]??profile.eave;
+    return {...wing,outline:ring,profile:{...profile,eave,edgeFaces},extras:[]};
   });
   for (const box of wing.extras) {
     const [x,,z]=box.at;

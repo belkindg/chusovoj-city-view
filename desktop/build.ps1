@@ -13,7 +13,7 @@ $Output = Join-Path $Root 'Чусовой.exe'
 $Data = Join-Path $Root 'Чусовой — данные'
 $Viewer = Join-Path $Stage 'app.exe'
 $Files = @('guide.bin','land.bin','hills.bin','town.bin','extras.bin','paths.bin','forest.bin',
-    'raster.raw','textures.raw','addtex.raw','plan.raw','peak.raw','motion.raw','interior.bin','verge.bin')
+    'raster.raw','textures.raw','addtex.raw','plan.raw','peak.raw','west.raw','motion.raw','interior.bin','verge.bin')
 function Invoke-DesktopBuildTool([string]$Tool, [string[]]$Options) {
     & $Tool @Options
     if ($LASTEXITCODE -ne 0) { throw "Failed ($LASTEXITCODE) $Tool $Options" }
@@ -70,7 +70,7 @@ try {
         if (!$CopyMap) {
             # Code-only updates can still load older maps without these effects.
             $Files = $Files | Where-Object {
-                $_ -notin 'interior.bin','verge.bin','peak.raw' -or (Test-Path -LiteralPath (Join-Path $Data $_))
+                $_ -notin 'interior.bin','verge.bin','peak.raw','west.raw' -or (Test-Path -LiteralPath (Join-Path $Data $_))
             }
         }
         foreach ($Name in $Files) {

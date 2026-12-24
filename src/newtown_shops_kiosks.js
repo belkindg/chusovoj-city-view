@@ -49,39 +49,74 @@ export function cornerCafe(c,r,s){
       for(let y=1.114;y<H-1.439;y+=.474)plane(n,v,a,R,y,y+.013,.016,dark);
     });
   }
-  const tile=paint('#aba292');
+  const tile=paint('#aaa294');
   block(b,f,-.045,span+.108,H-1.398,H,-d-.149,.003,chestnut);
   block(b,f,.022,.454,-.147,H-1.36,-.449,-.083,tile);
   for(const x of [.095,.401])block(b,f,x-.026,x+.022,.386,H-1.398,-.148,-.063,zinc);
   c.collision.insert([[[.019,-.456],[.458,-.456],[.458,-.081],[.019,-.081]].map(([x,z])=>foot(f,x,z))]);
   plane(b,f,.017,span+.037,.195,H-1.33,-d+.038,tile);
   plane(b,end,L-d-.034,L,.167,H-1.37,-span+.069,tile);
+  // В открытом углу два светлых кирпичных простенка с рамками,
+  // на тротуаре перед ними узкий кирпичный порог и деревянный стол.
+  c.detail(q=>{
+    for(const [wall,a,e,z] of [[f,.018,span,-d+.054],[end,L-d,L,-span+.082]]){
+      for(let y=.221,i=0;y<H-1.42;y+=.104,i++){
+        plane(q,wall,a,e,y,y+.011,z,paint('#c6bcaa'));
+        for(let t=a+(i%2)*.136;t<e-.01;t+=.273)plane(q,wall,t,t+.009,y+.011,y+.104,z,paint('#c6bcaa'));
+      }
+      const m=(e+a)/2;
+      for(const y of [1.747,2.294])for(const off of [-.927,-.309,.309,.927]){
+        const x=m+off;
+        plane(q,wall,x-.302,x+.302,y,y+.526,z+.026,paint('#785742'));
+        plane(q,wall,x-.276,x+.276,y+.029,y+.491,z+.031,paint('#bdab8d'));
+        for(const v of [.141,.207,.329])plane(q,wall,x-.18,x+.18,y+v,y+v+.018,z+.044,paint('#805b46'));
+      }
+    }
+    for(const y of [.19,.57,.946,1.324,1.701,2.08,2.46,2.835,3.21])
+      for(let i=0;i<4;i++)plane(q,f,.024,.453,y+i*.094,y+i*.094+.009,-.055,paint('#dacdb9'));
+  });
   bench(c,f,.762,3.417,-d+.093);
   for(let i=0;i<5;i++)block(b,f,1.337,2.865,.967,1.03,-1.784+i*.145,-1.657+i*.145,wood);
   for(const x of [1.454,2.721])block(b,f,x-.073,x+.078,.13,.997,-1.546,-1.349,dark);
   c.collision.insert([[[1.331,-1.79],[2.868,-1.79],[2.868,-1.069],[1.331,-1.069]].map(([x,z])=>foot(f,x,z))]);
   pad(c,[foot(f,.016,0),foot(f,.016,-d),foot(f,span,-d),foot(f,span,0)],'#af8e70',.082);
-  const door=9.591,y=.734;
-  for(const x of [5.226,7.547,11.42,13.926]){
+  const door=s.door*w;
+  const y=Math.max(.754,...[door-1.965,door,door+1.965].map(v=>level(c,f,v,1.519)+.28));
+  for(const x of [5.627,8.251,12.051,14.163]){
     const shutter=x<6||x>13;
     if(shutter)gate(c,f,x,1.147,1.548,1.587,'#67483b',true,0,.077);
     else{
       light(c,f,x,1.128,1.792,1.621,2,Math.floor(x),dark,.057);
-      plane(b,f,x-.804,x+.804,1.242,1.479,.163,paint('#c9a861'));
+      c.detail(q=>{
+        for(let i=0;i<13;i++)for(let j=0;j<4;j++){
+          const u=x-.762+i*.119,h=1.245+j*.084;
+          plane(q,f,u,u+.071,h,h+.052,.177,paint(j%2?'#e9bf62':'#cc9e58'));
+        }
+        for(let i=-6;i<=6;i++)plane(q,f,x+i*.125-.009,x+i*.125+.009,1.174,2.761,.193,iron);
+      });
     }
     block(b,f,x-.934,x+.936,2.75,2.873,.037,.232,dark);
   }
-  entry(c,f,door,y,1.284,2.161,'#786a55',.067,false,true,true);
-  block(b,f,door-.935,door+.94,y+2.278,y+2.376,.029,.757,dark);
-  steps(c,f,door,y,3.846,.078,1.556,true);
-  sideRamp(c,f,door-1.923,3.046,y,.202,1.559);
-  letters(c,f,door,4.006,.303,3.167,.681,'BEER','#f7e4b3','serif');
-  for(const x of [door-1.681,door+1.671]){
-    block(b,f,x-.147,x+.159,3.783,4.212,.248,.31,paint('#e5ba74'));
-    plane(b,f,x-.132,x+.129,4.064,4.214,.329,white);
+  const deck=entry(c,f,door,y,1.328,2.161,'#786a55',.067,false,true,true);
+  block(b,f,door-.79,door+.79,deck+2.278,deck+2.376,.029,.757,dark);
+  const half=2.304;
+  steps(c,f,door,deck,2*half,.075,1.526,true);
+  sideRamp(c,f,door-half,span+.271,deck,.194,1.601);
+  const sign=w*.523;
+  letters(c,f,sign,4.093,.329,2.316,.562,s.label,'#fffbea','sans','#422d27',1.2);
+  for(const x of [sign-1.333,sign+1.333]){
+    block(b,f,x-.14,x+.145,3.915,4.274,.254,.335,paint('#dca948'));
+    plane(b,f,x-.154,x+.155,4.184,4.273,.343,white);
+    for(const g of [-.15,.132])plane(b,f,x+g,x+g+.021,3.92,4.211,.341,white);
   }
-  flowerStrip(c,f,11.966,w-.562,1.185,.774,32);
-  for(const x of [2.856,5.291])light(c,end,x,1.212,1.214,1.537,1,2,dark,.073);
+  block(b,f,12.243,13.423,3.911,4.274,.259,.346,iron);
+  letters(c,f,12.838,4.102,.365,1.091,.282,'МЕНЮ','#699760','sans','#344535');
+  plane(b,f,door+.086,door+.489,deck+.117,deck+1.942,.286,white);
+  for(const [i,l]of [...'МЯСО'].entries())letters(c,f,door+.286,deck+1.364-.329*i,.30,.326,.385,l,'#b23938','sans','#edd8c7');
+  plane(b,f,11.404,12.705,1.987,2.238,.217,white);
+  letters(c,f,12.048,2.105,.236,1.231,.168,'МЫ ОТКРЫЛИСЬ','#903d37');
+  flowerStrip(c,f,door+half+.078,w-.337,1.187,.826,32);
+  for(const x of [2.856,5.291])gate(c,end,x,1.212,1.214,1.537,'#634536',true,0,.073);
   entry(c,side,3.472,.36,1.18,2.262,'#59473e',.086,false);
   unit(c,side,6.915,2.416);
   unit(c,back,back.length*.319,2.259);

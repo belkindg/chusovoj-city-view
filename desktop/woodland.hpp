@@ -19,10 +19,12 @@ struct ForestSurvey {
     return v;
   }
   int nx=0,nz=0,mode=-1,cached=-1;
+  int westColumns=0,cityColumns=0,cityRows=0;
+  Point cityStart()const{return start+Point{westColumns*step,0};}
   Point start{},at{};
   float step=6;
   bool pinned=false;
-  Ptr<ID2D1Bitmap> image,scene;
+  Ptr<ID2D1Bitmap> image,scene,westScene;
   struct Stand {
     u32 left,top,width,height,x,z;
     float hectares;u32 closure,median;
@@ -76,10 +78,11 @@ struct ForestSurvey {
   void load(){
     if(!pixels.empty())return;
     Embedded f(678);
-    ensure(f.get<u32>()==0x31524f46,"Forest dataset version");
-    nx=f.count(5800);nz=f.count(4000);
+    ensure(f.get<u32>()==0x33524f46,"Forest dataset version");
+    nx=f.count(16384);nz=f.count(8192);
     start={f.get<float>(),f.get<float>()};step=f.get<float>();
-    ensure(nx&&nz&&step==6,"Invalid forest grid");
+    westColumns=f.count(nx);cityColumns=f.count(nx);cityRows=f.count(nz);
+    ensure(nx&&nz&&step==6&&cityColumns+westColumns==nx,"Invalid forest grid");
     for(auto target:{&names,&mixtures,&titles}){
       target->resize(f.count(64));
       for(auto& s:*target)s=f.text();
@@ -106,6 +109,9 @@ struct ForestSurvey {
       for(auto& ring:s.rings)f.read(ring,80000);
     }
     for(auto& date:dates)date=f.text();
+    struct Run { u32 start,count,kind; };
+    vector<Run> local;
+    f.read(local,nx*nz);
     Ptr<IWICImagingFactory> wic;
     check(CoCreateInstance(CLSID_WICImagingFactory,nullptr,CLSCTX_INPROC_SERVER,__uuidof(IWICImagingFactory),(void**)wic.out()),"Forest WIC");
     Ptr<IWICStream> file;check(wic->CreateStream(file.out()),"Forest stream");
@@ -119,6 +125,10 @@ struct ForestSurvey {
     check(fmt->Initialize(src,GUID_WICPixelFormat24bppRGB,WICBitmapDitherTypeNone,nullptr,0,WICBitmapPaletteTypeCustom),"Forest colors");
     pixels.resize(nx*nz);
     check(fmt->CopyPixels(nullptr,nx*3,nx*nz*3,reinterpret_cast<BYTE*>(pixels.data())),"Forest samples");
+    for(auto r:local){
+      ensure(r.start<pixels.size()&&r.count<=pixels.size()-r.start&&r.kind<=31,"Local ground samples");
+      std::fill_n(pixels.begin()+r.start,r.count,Sample{u8(r.kind),0,0});
+    }
   }
   int index(Point p)const{
     int i=int(floorf(.5f+(p.x-start.x)/step)),j=int(floorf(.5f+(p.z-start.z)/step));
@@ -149,7 +159,8 @@ struct ForestSurvey {
   }
   void satellite(ID2D1RenderTarget* dc){
     if(photo<0||photo==cachedPhoto)return;
-    Embedded f(679+photo);
+    auto decode=[&](int id,Ptr<ID2D1Bitmap>& bitmap){
+    Embedded f(id);
     Ptr<IWICImagingFactory> wic;
     check(CoCreateInstance(CLSID_WICImagingFactory,nullptr,CLSCTX_INPROC_SERVER,__uuidof(IWICImagingFactory),(void**)wic.out()),"Satellite WIC");
     Ptr<IWICStream> file;
@@ -160,12 +171,15 @@ struct ForestSurvey {
     Ptr<IWICBitmapFrameDecode> src;check(reader->GetFrame(0,src.out()),"Satellite frame");
     Ptr<IWICFormatConverter> fmt;check(wic->CreateFormatConverter(fmt.out()),"Satellite converter");
     check(fmt->Initialize(src,GUID_WICPixelFormat32bppPBGRA,WICBitmapDitherTypeNone,nullptr,0,WICBitmapPaletteTypeCustom),"Satellite colours");
-    check(dc->CreateBitmapFromWicBitmap(fmt,nullptr,scene.out()),"Sentinel-2");
+    check(dc->CreateBitmapFromWicBitmap(fmt,nullptr,bitmap.out()),"Sentinel-2");
+    };
+    decode(679+photo,scene);
+    decode(687+photo,westScene);
     cachedPhoto=photo;
   }
   void close(){
     mode=cached=photo=cachedPhoto=-1;pinned=compare=false;selected=0;
-    image.clear();scene.clear();
+    image.clear();scene.clear();westScene.clear();
   }
   struct Stats {int area=0,closure=0,lost=0,planted=0;};
   Stats disk()const{

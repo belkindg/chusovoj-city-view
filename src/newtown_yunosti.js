@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { collegeMesh } from './newtown_yunosti_college.js';
 import { civicBuilding } from './civic.js';
+import { groceryAnnex } from './newtown_public.js';
 import { hallDetails } from './plant_halls.js';
 import { worksMaterial } from './works.js';
 import layout from './newtown_yunosti.json';
@@ -310,7 +311,11 @@ export function yunostiMesh(ground, scene, { Triangles, collision, polygon, terr
   for (const item of layout.civic) {
     if (item.id === '230729783') continue; // Юности, 3А — newtown_yunosti_east.js
     if (item.campus) continue;
-    civicBuilding(fixed, details, at, polygon, collision, civicSpec(item));
+    const building=civicBuilding(fixed, details, at, polygon, collision, civicSpec(item));
+    if(item.id==='230723035'){
+      groceryAnnex({b:fixed,paving:fixed,signs:group,collision,at:terrain.heightAt,
+        detail:fn=>details.add(building.walls[3].point(14,0),fn)},building.walls);
+    }
   }
   collegeMesh(group, terrain.heightAt, { Triangles, collision, polygon, details, texture });
   const solid = fixed.mesh(worksMaterial);

@@ -1,4 +1,8 @@
 import * as THREE from 'three';
+import {kommPorch,kommCurb} from './komm_entries.js';
+import {kommFinish} from './komm_finish.js';
+import {kommBalcony} from './komm_joinery.js';
+import {kommDistant,kommFacade} from './komm_facades.js';
 import {apartmentAddress, fitJoinery, newtownWindow, roomDoor, entryLeaf, entranceDetails,
   balconyContents, balconyApron, balconyGlass, canopySign} from './newtown_faces_detail.js';
 
@@ -525,7 +529,8 @@ function wallOpenings(face, model, length) {
     // `wide`: axes with wider (three-sash) windows of `wideWidth`, as in typical-series apartment blocks
     const wide = face.wide?.some(value => Math.abs(value - position) < 0.002);
     // `widths`: per-row window width (small stair-landing windows, attic vents of series blocks)
-    const rowWidth = face.axisWidths?.find(([at])=>Math.abs(at-position)<.001)?.[1] ?? face.widths?.[row];
+    const widths=face.widths?.[row];
+    const rowWidth = face.axisWidths?.find(([at])=>Math.abs(at-position)<.001)?.[1] ?? (Array.isArray(widths)?widths[index]:widths);
     const arch6=row===0 && face.arched6?.includes(position);
     const half = ((arch6?face.archWidth6:null) ?? rowWidth ?? (wide ? face.wideWidth ?? width * 1.5 : width)) * (tall ? 0.78 : 0.5);
     return { u: position * length, bottom: sill, top: sill + (arch6?1.31:face.heights?.[row] ?? height) + (tall ? 0.15 : 0),
@@ -550,6 +555,8 @@ function wallOpenings(face, model, length) {
     u: passage.at * length, bottom: -4, top: passage.height,
     half: passage.width / 2, radius: passage.arc || 0, kind: 'through',
   }));
+  // The cut behind the corner library is a shopfront set back at ground level.
+  if(face.komm?.recess)passages.push({...face.komm.recess,bottom:-4,radius:0,kind:'through'});
   return [...windows, ...doors, ...recesses, ...balconyDoors, ...passages];
 }
 
@@ -774,6 +781,7 @@ function windowRecess(details, frame, hole, wall, stone, face) {
     return;
   }
   const doorHeight = entry.leaf || Math.min(top - bottom, 2.13);
+  if(entry.komm&&frame.joinery)return kommPorch(details,frame,hole,entryLeaf,doorHeight);
   if(frame.joinery&&!radius)entryLeaf(frame,hole,doorHeight);
   else doorAt(details, frame, u, bottom, doorWidth, doorHeight, depth, stone,
     entry.paint ? color(entry.paint) : shadow);
@@ -945,6 +953,10 @@ function apartmentBay(details, frame, bay, wall, stone, eave) {
     }
     return;
   }
+  if(frame.joinery?.face.komm?.survey||frame.joinery?.face.survey){
+    kommBalcony(frame,bay,eave,false);
+    return;
+  }
   if(frame.joinery)balconyContents(frame,bay,left,right,low,high,front);
   if (bay.depth > .02) block(details, frame, left, right, low - .16, low, -.025, front + .07, trim);
   if (bay.cover==='canopy') balconyHood(details,frame,left,right,front,high-.19,true);
@@ -1001,7 +1013,7 @@ function cornerBalconies(batch, frames, elevations, stone,model) {
     const adjacent = elevations[next]?.apartmentBays;
     if (!adjacent?.some(bay => bay.corner === 'start')) continue;
     for (const bay of elevations[i]?.apartmentBays || []) {
-      if (bay.corner !== 'end' || !adjacent.some(other => other.corner === 'start' && other.base === bay.base)) continue;
+      if (bay.customCorner || bay.corner !== 'end' || !adjacent.some(other => other.corner === 'start' && other.base === bay.base)) continue;
       const anchor = y => frame.point(frame.length, y);
       const left = y => frame.point(frame.length, y, bay.depth);
       const right = y => frames[next].point(0, y, bay.depth);
@@ -1110,7 +1122,7 @@ function exteriorStairs(batch,frame,face,model,wall,foundation) {
 }
 
 
-function facadeByPhoto(plaster, details, frame, model, face, wall, stone, roof, foundation) {
+function facadeByPhoto(plaster, details, frame, model, face, wall, stone, roof, foundation, ground) {
   const base = face.plinth ?? 0.47;
   const holes = wallOpenings(face, model, frame.length);
   const paint = face.paint ? color(face.paint) : wall;
@@ -1129,13 +1141,25 @@ function facadeByPhoto(plaster, details, frame, model, face, wall, stone, roof, 
     // masonry at the jamb so the bottom of the metal door remains visible.
     const rise=[...new Set([foundation,base,...holes.filter(h=>h.kind==='door'&&h.bottom<base&&h.bottom>foundation).map(h=>h.bottom)])].sort((a,b)=>a-b);
     for(let i=1;i<rise.length;i++)traceWall(plaster,frame,rise[i-1],rise[i],(rise[i-1]+rise[i])*.5,0,holes,foundationColor);
-  } else if (face.passages?.length) {
+  } else if (face.passages?.length || face.komm?.recess) {
     traceWall(plaster, frame, foundation, base, (foundation + base) / 2, 0, holes, foundationColor);
   } else plane(plaster, frame, 0, frame.length, foundation, base, 0, foundationColor);
   for (let slab = 1; slab < slabs.length; slab++) {
     const low = slabs[slab - 1], high = slabs[slab];
     const middle = (low + high) * 0.5;
     traceWall(plaster, frame, low, high, middle, 0, holes, middle < beltY ? lower : paint);
+  }
+  // Coloured masonry on the infill sections continues round the reveals.
+  for(const [a,b,lo,hi,fill,d=.014] of face.komm?.panels||[]){
+    const span=[a*frame.length,b*frame.length];
+    const target=face.komm.num==='6'&&face.komm.section===4&&d>=.013&&plaster.brickFacing||plaster;
+    const start=target.position.length;
+    const cuts=[lo,...slabs.filter(y=>lo<y&&y<hi),hi];
+    for(let i=1;i<cuts.length;i++){
+      const l=cuts[i-1],r=cuts[i];
+      traceWall(target,frame,l,r,(l+r)/2,.004,holes,color(fill),d,[...span,...span]);
+    }
+    if(target!==plaster)wallTexture(target,start,frame,frame.point(0,0)[1]);
   }
   // `zones`: vertical colour bands [from, to, colour] (painted sections, white stair/balcony columns)
   for (const [from, to, fill] of face.zones || []) {
@@ -1187,7 +1211,7 @@ function facadeByPhoto(plaster, details, frame, model, face, wall, stone, roof, 
   if (face.joints) {
     // Panel / large-block joints: vertical seams at fractions `u`, horizontal seams at heights `y`.
     const seam = face.joints.color ? color(face.joints.color) : paint.clone().multiplyScalar(0.78);
-    const joint=frame.joinery?.tower ? .054 : .03;
+    const joint=face.joints.width??(frame.joinery?.tower ? .054 : .03);
     for (const y of face.joints.y || []) traceWall(details, frame, y, y + joint, y, 0.012, holes, seam, 0.01);
     for (const fraction of face.joints.u || []) {
       const u = fraction * frame.length;
@@ -1204,10 +1228,19 @@ function facadeByPhoto(plaster, details, frame, model, face, wall, stone, roof, 
   }
   if(model.oldTown) districtFace(details,frame,face,model,stone,roof,paint);
   if(frame.joinery)entranceDetails(frame,holes,face);
+  if(frame.joinery&&face.komm)kommFacade(frame,face,model,holes,ground);
+  if(frame.joinery)face.survey?.detail?.(frame,face,model,holes,ground,false);
   if(model.secondSurvey) secondSurvey(details,frame,face,model,holes,stone,roof,paint);
   if(model.review1) historicTrim(details,frame,face,model,holes,stone,roof,paint);
   if (face.fireFlights || face.metalSteps || face.fins || face.shopRamp) exteriorStairs(details,frame,face,model,paint,foundation);
-  for (const bay of face.apartmentBays || []) apartmentBay(details, frame, bay, paint, stone, model.eave);
+  for (const bay of face.apartmentBays || []) {
+    apartmentBay(details, frame, bay, paint, stone, model.eave);
+    if(!face.survey&&!face.komm?.survey&&(face.komm?.aprons||bay.brickApron)){
+      const u=bay.at*frame.length;
+      plane(plaster,frame,u-bay.width/2,u+bay.width/2,bay.base,bay.base+bay.railHeight-.036,
+        bay.depth+.046,color(bay.paint));
+    }
+  }
   if (face.quoins) stoneCorners(details, frame, base, model.eave, stone);
   for (const fraction of face.pilasters || []) {
     const u = frame.length * fraction;
@@ -1739,7 +1772,7 @@ function reviewedDetails(group, batch, frames, base, foundation, { extras, passa
 
 // Cast aggregate and painted panels use two scales of grain. In world units
 // the grain stays continuous across the individual strips cut around windows.
-export function concreteFinish(coarse, brick=false) {
+export function concreteFinish(coarse, brick=false, tile=false) {
   const size=256;
   const pixels=new Uint8Array(size*size*4);
   let seed=139;
@@ -1749,6 +1782,14 @@ export function concreteFinish(coarse, brick=false) {
     const i=x+y*size;
     const mottle=(grain[(x>>2)+(y>>2)*64]-.5)*.46+(grain[(x>>4)+(y>>4)*16]-.5)*.26;
     let v=Math.min(255,Math.round(255-(coarse?68:31)*(.53+mottle+grain[i]-.5)));
+    if(tile){
+      // Square ceramic cladding. Keep the two bevels on opposite edges.
+      const edge=Math.min(x%32,y%32);
+      v-=32*grain[(x>>5)+(y>>5)*8];
+      if(edge<2)v*=.55;
+      else if(edge===2)v=Math.min(255,v*1.09);
+      else if(x%32===31||y%32===31)v*=.91;
+    }
     if (brick) {
       // Eight bricks with staggered vertical joints and 24 courses per repeat.
       const row=Math.floor(y*24/size), u=(x+16*(row%2))%size;
@@ -1758,7 +1799,7 @@ export function concreteFinish(coarse, brick=false) {
     pixels.set([v,v,v,255],4*i);
   }
   const map=new THREE.DataTexture(pixels,size,size);
-  map.userData.masonry=brick?'brick':coarse?'concrete':'stucco';
+  map.userData.masonry=tile?'ceramic':brick?'brick':coarse?'concrete':'stucco';
   map.wrapS=map.wrapT=THREE.RepeatWrapping;
   map.magFilter=THREE.LinearFilter;
   map.minFilter=THREE.LinearMipmapLinearFilter;
@@ -1836,6 +1877,15 @@ export function cityArchitecture(scene, helpers) {
   return {add,update,stage};
 }
 
+function wallTexture(batch,start,frame,base){
+  const size=batch.aggregate==='silicate'?0:batch.aggregate==='ceramic'?3.8:4;
+  const [x0,,z0]=frame.point(0,0);
+  for(let i=start,j=start/3*2;i<batch.position.length;i+=3,j+=2){
+    batch.uv[j]=((batch.position[i]-x0)*-frame.nz+(batch.position[i+2]-z0)*frame.nx)/(size||2.08);
+    batch.uv[j+1]=(batch.position[i+1]-base)/(size||2.35);
+  }
+}
+
 export function architectureRenderer(group, { Triangles, polygon, flight, yunostiHomes }, simple=false, finishes=new Map()) {
   const towers=simple?null:yunostiHomes?.(group,flight);
   const chunks = new Map();
@@ -1846,7 +1896,9 @@ export function architectureRenderer(group, { Triangles, polygon, flight, yunost
     const address=!simple&&apartmentAddress(placement,model);
     // On complete brick wings use continuous bonded masonry instead of
     // drawing every horizontal mortar bed separately across every jamb.
-    const aggregate=address?.tower?'coarse':address&&model.edgeFaces.every(f=>!f||f.siding==='brick')?'silicate':model.aggregate;
+    const baseFinish=address?.tower?'coarse':address&&model.edgeFaces.every(f=>!f||f.siding==='brick')?'silicate':model.aggregate;
+    const blockNo=address && model.edgeFaces.find(e=>e?.komm)?.komm.num;
+    const aggregate=blockNo==='2'?'komTile':(blockNo==='6'||blockNo==='12')&&baseFinish==='coarse'?'komStone':baseFinish;
     const tile = simple ? "distant" : `${Math.floor(x / 150)},${Math.floor(z / 150)},${finish || aggregate || ""}`;
     if (!chunks.has(tile)) chunks.set(tile, [new Triangles(), new Triangles(), new Triangles()]);
     const [plaster, details, roofBatch] = chunks.get(tile);
@@ -1854,6 +1906,14 @@ export function architectureRenderer(group, { Triangles, polygon, flight, yunost
     const start=plaster.position.length;
     if(finish) [plaster,details,roofBatch].forEach((batch,i)=>{batch.surface=finish;batch.part=i;});
     if(!simple) plaster.aggregate=aggregate;
+    // A single footprint spans the panel-built 6/2 and the brick 6/1.
+    // Only the painted returns of the latter use the bonded finish.
+    if(blockNo==='6'&&model.edgeFaces.some(e=>e?.komm?.section===4)&&!plaster.brickFacing){
+      const facing=new Triangles();
+      facing.aggregate='silicate';
+      plaster.brickFacing=facing;
+      chunks.set(tile+'-brick',[facing]);
+    }
     const { shell, porticos } = porticoPolygons(outline, model.sidePorticos);
     const elevations = outline.map(([x, z]) => ground.heightAt(x, z)).sort((a, b) => a - b);
     const base = placement?.base ?? elevations[Math.floor((elevations.length - 1) * 0.35)];
@@ -1862,10 +1922,15 @@ export function architectureRenderer(group, { Triangles, polygon, flight, yunost
     const stone = color(model.stone);
     const roof = color(model.roof);
     const frames = shell.map((a, i) => wallFrame(a, shell[(i + 1) % shell.length], base)).filter(f => f.length > 0.10);
-    if(address)fitJoinery(address,placement,model,frames,chunks.get(tile),Triangles,block,plane);
+    if(address){
+      fitJoinery(address,placement,model,frames,chunks.get(tile),Triangles,block,plane);
+      for(const f of frames)if(f.joinery?.face.komm?.num==='6')f.joinery.group=group;
+    }
     if(!simple&&model.southWorkshop)southWorkshop(details,frames,model);
     if (!simple && placement?.gableArt5) leninaMural(group,frames[0],model,placement);
     if (!simple && placement) reviewedDetails(group, details, frames, base, foundation, placement);
+    if(placement?.passages?.length && Array.isArray(model.edgeFaces) && model.edgeFaces.some(f=>f?.komm))
+      for(const {ends}of placement.passages)kommCurb(details,ends,ground.heightAt);
     if(model.cornerPorch) cornerPorch(details,model,base,stone,wall,roof);
     if(placement && model.supplement) {
       if (!simple) profileDetails(group,details,frames,model,base,wall,stone,roof);
@@ -1897,8 +1962,20 @@ export function architectureRenderer(group, { Triangles, polygon, flight, yunost
       if (simple) {
         const finish=elevation?.paint ? color(elevation.paint) : wall;
         const top=model.eave+(model.roofEdge ? model.roofRise : 0);
-        plane(plaster,frame,0,length,foundation,top,depth,finish);
+        if((elevation?.komm||elevation?.survey)&&elevation.passages?.length){
+          // Угловые вставки зданий Нового города. В дальнем
+          // варианте тоже оставляем открытыми проезды во двор.
+          const spans=wallOpenings({windows:[],passages:elevation.passages},model,length);
+          const head=Math.max(...spans.map(s=>s.top));
+          traceWall(plaster,frame,foundation,head,head*.5,0,spans,finish,depth);
+          plane(plaster,frame,0,length,head,top,depth,finish);
+        }else plane(plaster,frame,0,length,foundation,top,depth,finish);
         if(elevation?.endWall) plane(plaster,frame,0,length,top,top+elevation.endWall[0],depth,finish);
+        if(elevation?.komm||elevation?.survey){
+          const surveyed=elevation.survey||elevation.komm?.survey;
+          kommDistant(frame,elevation,model,plaster,block,plane,surveyed&&wallOpenings(elevation,model,length));
+          if(surveyed)continue;
+        }
         // Keep the observed window and balcony axes in the distant silhouette.
         for(const [j,row] of (elevation?.windows || []).entries()) {
           const y=elevation.sills?.[j] ?? .9+j*(model.eave/(model.rows||elevation.windows.length));
@@ -1944,6 +2021,7 @@ export function architectureRenderer(group, { Triangles, polygon, flight, yunost
             return [...s,foot];
           })};
           elevation={...elevation,entries:elevation.entries.map(entry=>{
+            if(entry.komm)return {...entry,atGrade:ground.heightAt};
             if((entry.pharmacy||placement.cottage||model.oldTown&&(!model.supplement||entry.stepGround!=null))&&
               !entry.passage&&!elevation.stoops6&&!elevation.fireFlights&&!elevation.metalSteps){
               return fitEntrance(entry,frame,ground,base,elevation.plinth??.47);
@@ -1959,20 +2037,17 @@ export function architectureRenderer(group, { Triangles, polygon, flight, yunost
           })};
         }
         const first=plaster.position.length;
-        facadeByPhoto(plaster, details, frame, model, elevation, wall, stone, roof, foundation);
-        if(plaster.aggregate==='silicate'){
-          const [x0,,z0]=frame.point(0,0);
-          for(let i=first,j=first/3*2;i<plaster.position.length;i+=3,j+=2){
-            plaster.uv[j]=((plaster.position[i]-x0)*-frame.nz+(plaster.position[i+2]-z0)*frame.nx)/2.08;
-            plaster.uv[j+1]=(plaster.position[i+1]-base)/2.35;
-          }
-        }
+        facadeByPhoto(plaster, details, frame, model, elevation, wall, stone, roof, foundation, ground);
+        const tiled=plaster.aggregate==='ceramic';
+        const surveyed=plaster.aggregate==='komTile'||plaster.aggregate==='komStone';
+        if(plaster.aggregate==='silicate'||tiled||surveyed)wallTexture(plaster,first,frame,base);
         if (isFront && model.shape === 'porticoHouse') historicDetails(details, frame, model, wall, stone, true);
         if(placement?.east)eastTrim(details,frame,elevation,model,placement.east,edge);
-        for (const [position, y, text, width, height, paint, ink] of elevation.signs || []) {
+        for (const [position, y, text, width, height, paint, ink, depthOverride] of elevation.signs || []) {
           const shop=elevation.awnings?.find(([a,b])=>a<=position&&position<=b&&y<3.45);
-          const depth=shop?shop[3]+.055:model.streetSigns?.205:.12;
-          const fascia=frame.joinery&&!shop&&text.length>2&&canopySign(frame,position,y,width,height,paint);
+          const offset=elevation.survey||elevation.komm?.survey?depthOverride:undefined;
+          const depth=offset??(shop?shop[3]+.055:model.streetSigns?.205:.12);
+          const fascia=offset==null&&frame.joinery&&!shop&&text.length>2&&canopySign(frame,position,y,width,height,paint);
           renderSign(group, frame, position * length, fascia?fascia[0]:y, fascia?fascia[2]:depth, text, width, fascia?fascia[1]:height, paint, ink,
             (model.streetSigns||address&&text.length>2) && 'street');
         }
@@ -2098,11 +2173,12 @@ export function architectureRenderer(group, { Triangles, polygon, flight, yunost
       for (const batch of batches) {
         if (!batch.position.length) continue;
         if (batch.aggregate) {
-          if(batch.aggregate!=='silicate') for (let i=0,j=0;i<batch.position.length;i+=3,j+=2) {
+          const surveyed=batch.aggregate==='komTile'||batch.aggregate==='komStone';
+          if(!surveyed&&batch.aggregate!=='silicate'&&batch.aggregate!=='ceramic') for (let i=0,j=0;i<batch.position.length;i+=3,j+=2) {
             batch.uv[j]=(batch.position[i]+batch.position[i+2])/5;
             batch.uv[j+1]=batch.position[i+1]/5;
           }
-          if (!finishes.has(batch.aggregate)) finishes.set(batch.aggregate,concreteFinish(batch.aggregate==='coarse',batch.aggregate==='silicate'));
+          if (!finishes.has(batch.aggregate)) finishes.set(batch.aggregate,surveyed?kommFinish(batch.aggregate):concreteFinish(batch.aggregate==='coarse',batch.aggregate==='silicate',batch.aggregate==='ceramic'));
         }
         let key=batch.aggregate;
         if(batch.surface) {
@@ -4012,13 +4088,8 @@ function restDetails(group,batch,frames,m,wall,stone,roof){
   sign(f,6.41,2.42,.13,'КРАСНЫЙ КВАДРАТ',8.47,'#354b72','#ffede0',1.78);
   box(f,0,24.9,.05,.106,2.41,pave);
  }else if(i===2){
+  // Вывески, витрины и картинки магазина у проходной в french_shop.js.
   for(let e of F)box(e,-.12,e.length+.12,2.91,4.09,.187,navy);
-  sign(f,L*.727,3.5,.209,'САЛЬТО',4.47,'#143b88','#fe9623',.97);
-  sign(f,L*.27,3.5,.209,'МАГАЗИН-БИСТРО',4.88,'#143b88','#ff9538',.75);
-  for(let u of [.135,.38,.62,.865]){
-   box(f,L*u-.91,L*u+.91,.65,1.37,.157,color('#ecdac5'));
-   for(let l=0;l<3;l++)box(f,L*u-.87+l*.58,L*u-.32+l*.58,.69,.9,.162,[red,navy,color('#75a872')][l])
-  }
  }else if(i===3){
   for(let e of [F[1],F[3]]){disc(e,e.length*.51,3.893,.58,.14,dark);disc(e,e.length*.51,3.893,.485,.149,white)}
   for(let e of F)box(e,-.06,e.length+.06,4.42,4.56,.16,dark);
@@ -4599,13 +4670,14 @@ function eastTrim(batch,f,face,m,key,i){
   const L=f.length,H=m.eave,at=f.point;
   const solid=(a,b,lo,hi,d,e,tone)=>block(batch,f,a,b,lo,hi,d,e,color(tone));
   const post=(x,lo,hi,d,w,tone)=>solid(x-w/2,x+w/2,lo,hi,d-w/2,d+w/2,tone);
+  if(face.eastShopDetail)return face.eastShopDetail({batch,f,face,m,key,i,solid,post});
   if(m.rows>=4&&m.roofForm==='hip'){
     // Low snow rail set back from the drip edge, including the short ends.
     for(const y of [H+.22,H+.5])solid(0,L,y,y+.028,-.19,-.16,'#574e44');
     const count=Math.ceil(L/2.8);
     for(let j=0;j<=count;j++)post(.17+(L-.34)*j/count,H,H+.52,-.17,.034,'#635e53');
   }
-  if(m.rows>=4){
+  if(m.rows>=4&&!face.survey?.ownTrim){
     for(let x=1.98;x<L-1.2;x+=5.72){
       if(face.entries.some(e=>Math.abs(e.at*L-x)<1.5)||face.awnings)continue;
       solid(x-.31,x+.31,.25,.5,.006,.039,'#554f47');

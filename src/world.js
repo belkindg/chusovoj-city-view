@@ -15,6 +15,7 @@ import { cityFrontagePrepare } from './city_frontage.js';
 import { cityBackwaterPrepare } from './city_backwater.js';
 import { citySouthendPrepare } from './city_southend.js';
 import { cityAllotmentsPrepare } from './city_allotments.js';
+import { prepareAllotments } from './city_allotments_sites.js';
 import { cityRenewGrade } from './city_renew.js';
 import { cityRenewPrepare } from './city_renew.js';
 import { citySideyardsKeepTree } from './city_sideyards.js';
@@ -30,9 +31,15 @@ import { cityOaksKeepTree } from './city_oaks.js';
 import { cityOaksGrade } from './city_oaks.js';
 import { cityOaksPrepare } from './city_oaks.js';
 import { cityPairsPrepare } from './city_pairs.js';
+import { buildWest, westWaterCrossing } from './west_scene.js';
+import { seedWest } from './west_forest.js';
+import { startSurvey, joinTerrain, westernGround } from './west_terrain.js';
 import { readTrees,lowCrowns } from './forest_cells.js';
 import shortCanopy from './woodland_regrowth.json';
+import localGround from './local_ground.json';
 import canopyGrid from './woodland_index.json';
+import westBorder from './west_border.json';
+import newPlots from './west_planting.json';
 import { cityCornerPrepare } from './city_corner.js';
 import { cityGrassKeepTree } from './city_grass.js';
 import { cityGrassPrepare } from './city_grass.js';
@@ -94,6 +101,13 @@ import { cityCulturePrepare } from './city_culture.js';
 import { cityFlatsPrepare } from './city_flats.js';
 import { cityTemplesPrepare } from './city_temples.js';
 import { oldServiceGrade } from './old_service.js';
+import { prepareValley, valleyMasks, valleyMesh, valleySpan } from './arkhipovka.js';
+import { landSections } from './land_sections.js';
+import valleyTerrain from './arkhipovka_terrain.json';
+import stationTerrain from './stantsionnaya_terrain.json';
+import graveTerrain from './cemeteries_terrain.json';
+import clearingTerrain from './west_insets.json';
+import {cemeteries, prepareCemeteries} from './cemeteries.js';
 import { oldDistrict, oldOpenPlan } from './old_district.js';
 import { prepareOldStreets, prepareCityStreets, gardenColours } from './old_yards.js';
 import { fitBanks, oldBankAt } from './old_banks.js';
@@ -174,6 +188,8 @@ import { keepParkingTree } from './newtown_parking.js';
 import { southYardTrees, keepSouthYardTree } from './newtown_southyards.js';
 import { busClearance } from './bus_sites.js';
 import avenue from './mechanical.json';
+import { antMasks } from './west_ant.js';
+import frenchPlan from './french_plan.json';
 import townWalk from './old_approaches.json';
 import { streetInset, mechanicalCrossings, crossingEnds, terraceGrades } from './mechanical_ground.js';
 import { oldPlanting, oldGardenAccess } from './old_courtyards.js';
@@ -183,7 +199,7 @@ import { forestSoil,groundGrowth } from './forest_detail.js';
 import { newtownStreetTree, newtownStreetLayout } from './newtown_streets.js';
 import { squareGrades } from './newtown_square.js';
 import { prepareLowrise, keepLowriseTree } from './newtown_lowrise.js';
-import { northKeepTree, northTrees, northYardGrade } from './newtown_northyards.js';
+import { northKeepTree, northTrees, northYardGrade, kosmoGrades } from './newtown_northyards.js';
 import { neighbourhoodGround, plotColours } from './newtown_ground.js';
 import { houseGround, fillApproaches } from './house_ground.js';
 import { fitDriveways } from './yard_lanes.js';
@@ -291,6 +307,7 @@ export function groundData(terrain,city) {
   if(city)cityKamaGround(city,heights,patches,gridHeight);
   if(city)cityClinicGround(city,heights,patches,gridHeight);
   patches.push(...mountainTiles(decode));
+  if(city)landSections(terrain,patches,[...valleyTerrain,...stationTerrain,...graveTerrain,...clearingTerrain],decode);
   const patchAt = new Uint16Array((width - 1) * (depth - 1));
   for (const [i, patch] of patches.entries()) {
     const [left, top, right, bottom] = patch.cells;
@@ -548,10 +565,10 @@ function prepareCrossings(data, ground, scene) {
   const sections = [...city, ...plant.roads].flatMap(road => road.sections);
   const index = crossingIndex();
   for (const section of sections) index.add(section, section.bounds);
-  const terrainSections = [...crossingEnds(city), ...terraceGrades, squareSection, yunostiEkoilGrade(ground), yardGrade, northYardGrade, ...squareGrades, ...stopGrades(ground), oldInnerGrade, ...sections, ...schoolTerraces(ground), ...skalnyEducationGrades(ground), ...eastGrades(ground,data,inside,distanceToEdge), ...campusGround(data), ...collegeGrades(ground), ...yunostiGrades, ...oldRailGrade, foxTraktGrade, shoreCrossing, zavodskayaGrade, kdcGrade, leninaEntrance(ground), ...oldServiceGrade, ...cityChangeGrade, ...cityRenewGrade, ...cityShoreGrade, ...cityOaksGrade, ...cityUralGrade, ...cityErmakaGrade, ...cityFarmsGrade, ...cityStationsGrade, ...cityBoxesGrade, ...cityCultureGrade, ...oldAprons(data,ground), ...oldTownAprons(ground), ...oldRowSections(ground), ...waterWorksTerrainSections(data.waterLevel, distanceToEdge),
+  const terrainSections = [...crossingEnds(city), ...terraceGrades, squareSection, yunostiEkoilGrade(ground), yardGrade, northYardGrade, ...kosmoGrades, ...squareGrades, ...stopGrades(ground), oldInnerGrade, ...sections, ...schoolTerraces(ground), ...skalnyEducationGrades(ground), ...eastGrades(ground,data,inside,distanceToEdge), ...campusGround(data), ...collegeGrades(ground), ...yunostiGrades, ...oldRailGrade, foxTraktGrade, shoreCrossing, zavodskayaGrade, kdcGrade, leninaEntrance(ground), ...oldServiceGrade, ...cityChangeGrade, ...cityRenewGrade, ...cityShoreGrade, ...cityOaksGrade, ...cityUralGrade, ...cityErmakaGrade, ...cityFarmsGrade, ...cityStationsGrade, ...cityBoxesGrade, ...cityCultureGrade, ...oldAprons(data,ground), ...oldTownAprons(ground), ...oldRowSections(ground), ...waterWorksTerrainSections(data.waterLevel, distanceToEdge),
     ...ogonekTerrainSections(ground), ...museumTerrainSections(ground), ...skalnyMineTerrainSections(ground, distanceToEdge)];
   const terrain = crossingTerrain(data.terrain, ground, terrainSections);
-  return { city, plant: plant.roads, terrain, paving: crossingPaving(records, crossingPavingMasks(city, [...avenue.masks,...skalnyMinePavingMasks, kosm10Yard, ...laneMasks, ...stationMasks,...zavodskayaMasks,...oldRowMasks,...hospitalMasks,...yunostiEkoilMasks,...approach.masks])),
+  return { city, plant: plant.roads, terrain, paving: crossingPaving(records, crossingPavingMasks(city, [...avenue.masks,...frenchPlan.masks,...antMasks,...skalnyMinePavingMasks, kosm10Yard, ...laneMasks, ...stationMasks,...zavodskayaMasks,...oldRowMasks,...hospitalMasks,...yunostiEkoilMasks,...approach.masks,...valleyMasks])),
     heightAt(x, z) {
       let best;
       for (const section of index.at(x, z)) {
@@ -674,6 +691,7 @@ function terrainMesh(data, ground, season) {
   lawnFinish(material);
   forestSoil(material);
   const group = new THREE.Group();
+  westernGround(group,material,ground.west,gridGeometry);
   const base = new THREE.Mesh(gridGeometry(nx, nz, x0, z0, data.step, p => ground.heights[p] * 0.1,
     ground.colors, skip), material);
   // Shared positions and normals keep tile seams invisible. Each tile has
@@ -1421,6 +1439,7 @@ function streetsMesh(data, waterLevel, ground, scene, draped, plantFence, overpa
     const points = roadPoints.get(road) ?? pairs(flat);
     if (points.length < 2) continue;
     if (name) labels.push({ name, points });
+    if (bridge && kind!=='rail' && valleySpan(flat)) continue;
     if (traffic.railRows.has(index) || traffic.roadRows.has(index)) continue;
     if (draped && !localSurface && !bridge && kind !== 'rail') continue;
     const deck = bridge ? bridgeDeck(points, ground, waterLevel, suspension) : null;
@@ -1652,11 +1671,14 @@ function foliage(data, ground, scene, gardenTrees, nearGarden, season) {
     nearGarden.farTrees=farGarden;
   }
   // Trees are already grouped at build time. Only unpack nearby cells.
-  const sections = data.map(([x,z,encoded])=>({x,z,encoded}));
+  // The crown of Station Hill is further than the default foliage cut-off
+  // from much of New Town. Keep these few groves on the skyline.
+  const sections = data.map(([x,z,encoded])=>({x,z,encoded,
+    horizon:x>1680&&x<3020&&z>-770&&z<685?3840:2800}));
   const axis=(start,index)=>({origin:start+canopyGrid.step*index,index});
   const low=shortCanopy.map(([i,j,encoded])=>{
     const a=axis(canopyGrid.x,i),b=axis(canopyGrid.z,j);
-    return {a,b,x:a.origin+93,z:b.origin+93,encoded,lod:0};
+    return {a,b,x:a.origin+93,z:b.origin+93,encoded:newPlots.young[`${i},${j}`]??westBorder.young[`${i},${j}`]??localGround.young[`${i},${j}`]??encoded,lod:0};
   });
   return (x,z,y) => {
     const walk=y-ground.heightAt(x,z)<96&&!(season.snow.value>.5&&Math.hypot(x+1770,z+7040)<1700);
@@ -1691,13 +1713,13 @@ function foliage(data, ground, scene, gardenTrees, nearGarden, season) {
       const d2=(x-cell.x)**2+(z-cell.z)**2;
       // Release instance matrices from districts left behind on long flights.
       if(cell.close || cell.near || cell.mid || cell.far) for(const level of ['close','near','mid','far']) {
-        if(!cell[level] || d2 < (level==='close'?322:level==='near'?900:level==='mid'?1900:3400)**2) continue;
+        if(!cell[level] || d2 < (level==='close'?322:level==='near'?900:level==='mid'?1900:cell.horizon+600)**2) continue;
         scene.remove(cell[level]);
         for(const mesh of cell[level].children) mesh.dispose();
         cell[level]=null;
         if(cell.active===level)cell.active=null;
       }
-      const level=walk&&cell.encoded[0]===':'&&d2<158**2 ? 'close' : d2<410**2 ? 'near' : d2<1200**2 ? 'mid' : d2<2800**2 ? 'far' : null;
+      const level=walk&&cell.encoded[0]===':'&&d2<158**2 ? 'close' : d2<410**2 ? 'near' : d2<1200**2 ? 'mid' : d2<cell.horizon**2 ? 'far' : null;
       if (level===cell.active) continue;
       if (cell.active) cell[cell.active].visible=false;
       cell.active=level;
@@ -1716,6 +1738,13 @@ function foliage(data, ground, scene, gardenTrees, nearGarden, season) {
 // Build-time only. Keep the road extensions in the packed map too, in their
 // original order, as crossing data refers to roads by index.
 export function prepareCity(data,{survey=true,corner,edges}={}) {
+  // Обе ветви у остановки продолжают Французскую до Трудовой.
+  for(const road of data.roads){
+    const [kind,,name,,,xy]=road;
+    if(name||kind!=='avenue'||!xy.length)continue;
+    const ends=(x,z,u,v)=>xy[0]===x&&xy[1]===z&&xy.at(-2)===u&&xy.at(-1)===v;
+    if(ends(505.5,195.3,632.8,112.7)||ends(632.8,112.7,505.5,195.3))road[2]='Французская улица';
+  }
   prepareEast(data);
   fitDriveways(data);
   newtownStreetLayout(data);
@@ -1831,8 +1860,13 @@ export function prepareCity(data,{survey=true,corner,edges}={}) {
   prepareCityStreets(data);
   prepareLowrise(data);
   if(survey)applySurvey(data);
+  // The village survey references the original paving by triangle offset.
+  // Material splits along garden lanes must be applied to the revised tiles.
+  prepareAllotments(data);
   corner?.join(data);
   edges?.join(data);
+  prepareValley(data);
+  prepareCemeteries(data);
   const ground=groundData(data.terrain,data);
   const clearings = [clearGarden,earthworksLayout.quarry.yard, ...earthworksLayout.quarry.westHalls.map(h=>h.ring), earthworksLayout.quarry.tankRing, earthworksLayout.quarry.westYard, ...powerYardBoundaries, ...(plantSiteLayout.clearings ?? []),
     ...waterWorksClearings, ...breadClearings, ...distributionPads,
@@ -2069,6 +2103,8 @@ function fencesMesh(data, ground, scene) {
 
 export async function createWorld(canvas, data, progress) {
   await progress('Подготовка карты', 7);
+  startSurvey(data);
+  const treesReady=seedWest(data.treeCells);
   const renderer = cityRenderer(canvas);
 
   renderer.shadowMap.enabled = true;
@@ -2102,6 +2138,7 @@ export async function createWorld(canvas, data, progress) {
   const crossings = prepareCrossings(data, ground, scene);
   tintSkalnyMine(data.terrain, crossings.terrain, decode, distanceToEdge);
   tintEast(crossings.terrain);
+  await joinTerrain(data,ground,crossings.terrain,gridHeight);
   const season=mountainSeason();
   scene.add(terrainMesh(data.terrain, crossings.terrain,season));
   if(!globalThis.bakeMode&&data.woodline)scene.add(horizonBelt(data.woodline));
@@ -2111,7 +2148,11 @@ export async function createWorld(canvas, data, progress) {
     return [rings,level];
   }).filter(([rings]) => keepWaterWorksWater(rings));
   waterBodies.push(...waterWorksWater.map(rings => [rings, data.waterLevel]));
-  const waterRings = waterBodies.map(([rings]) => rings);
+  const waterRings = waterBodies.map(([rings]) => {
+    let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
+    for (const [x,z] of rings[0]) { l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,z);b=Math.max(b,z); }
+    return {l,t,r,b,rings};
+  });
   const water = waterMesh(waterBodies);
   scene.add(water);
   const buildings = data.buildings.filter(([, , , id]) => {
@@ -2158,6 +2199,8 @@ export async function createWorld(canvas, data, progress) {
   yunostiTurn(crossings.terrain,scene,{Triangles,collision,data,texture,civicGround:ground});
   yunostiLights(crossings.terrain,scene,{Triangles,texture,data,collision});
   const updateMunicipal = municipalMesh(crossings.terrain, scene, { Triangles, collision, polygon });
+  const valley=valleyMesh(crossings.terrain,scene,{Triangles,polygon,collision,texture});
+  const updateCemeteries=cemeteries(crossings.terrain,scene,{Triangles,collision,texture});
   const updateEastYards=eastYards(crossings.terrain,scene,Triangles);
   houseYards(crossings.terrain,scene,Triangles);
   zavodskayaYards(crossings.terrain,scene,Triangles);
@@ -2192,9 +2235,10 @@ export async function createWorld(canvas, data, progress) {
   // the corresponding layer, including when the native geometry is exported.
   let groveGeometry;
   const grove=(group,trees)=>foliagePatch(trees,crossings.terrain,group,groveGeometry??=foliageGeometry(season),false,false);
+  const updateWest=buildWest(crossings.terrain,scene,{Triangles,polygon,collision,data,texture,season,bridges,water:water.material,grove});
   const updateEast=buildEast(crossings.terrain,scene,{Triangles,polygon,collision,data,texture,season,bridges,water:water.material,grove});
   bridges.unshift(...yunostiApproach(crossings.terrain,scene,{Triangles,texture,collision}));
-  bridges.push(...forecourt.paths);
+  bridges.push(...valley.spans,...forecourt.paths);
   bridges.push(...updateKdc.paths);
   bridges.push(...municipalBridges(crossings.terrain,updateMunicipal.matches));
   const updatePaving = pavingMeshes(crossings.paving.concat(southPaving(), hospitalPaving()), crossings.terrain, scene, { Triangles, decode, texture, grain });
@@ -2208,6 +2252,7 @@ export async function createWorld(canvas, data, progress) {
   const updateMobile=mobileMesh(districtGround,scene,Triangles,collision);
   const updateLamps = streetLamps(lamps, districtGround, scene);
   const updateGrowth = groundGrowth(scene,districtGround,season);
+  await treesReady;
   const updateFoliage = foliage(data.treeCells,districtGround,scene,gardenTrees,garden,season);
   const replacedFence=mosqueFence.flat().join(',');
   const mapFences=(data.fences ?? []).filter(fence=>!municipalFenceReplacements.has(fence[3].join(',')) && fence[3].join(',')!==replacedFence && !hasMillWall(fence[3]));
@@ -2256,7 +2301,7 @@ export async function createWorld(canvas, data, progress) {
       if (x < left || x > right || z < top || z > bottom) return false;
       if (walkOutline && !inside(x, z, walkOutline) && !greenhouseWalkable(x, z)) return false;
       if (!forecourt.allowed(x,z,feet))return false;
-      if (!bridgeAt(bridges, x, z) && waterRings.some(ring => inArea(x, z, ring))) return false;
+      if (!bridgeAt(bridges, x, z) && waterRings.some(q => x>=q.l && x<=q.r && z>=q.t && z<=q.b && inArea(x,z,q.rings)) && !westWaterCrossing(x,z)) return false;
       return !collision.near(x, z).some(rings => {
         if(rings.era&&rings.era!==collision.era)return false;
         if(rings.park && !updateMunicipal.matches(rings.park))return false;
@@ -2290,6 +2335,11 @@ export async function createWorld(canvas, data, progress) {
       skyDome.position.copy(camera.position);
       water.material.uniforms.time.value = time;
       const { x, y, z } = camera.position;
+      // Across the valley the old haze obscured even the near escarpment
+      // in a narrow lens. Fade to the usual density in the wide walking view.
+      const valleyLens=clamp((53-camera.fov)/32,0,1);
+      const valleyView=clamp((2550-Math.hypot(x-1265,z-875))/710,0,1);
+      scene.fog.density=.00045-.00021*valleyLens*valleyView;
       takman.update(x,z,time);
       const gardenChanged = garden.update(x,y,z,time);
       if(garden.farTrees)garden.farTrees.visible=!garden.root.visible;
@@ -2319,6 +2369,8 @@ export async function createWorld(canvas, data, progress) {
         works.update(x, z);
         earthworks.update(x, z);
         updateLyamino(x, z);
+        valley.update(x,z);
+        updateCemeteries(x,z,y);
         updateLyaminoSouth(x, z);
         waterWorks.update(x, z);
         updateBread(x, z);
@@ -2334,7 +2386,9 @@ export async function createWorld(canvas, data, progress) {
         museum.update(x, z);
         updateSkalnyMine(x, z);
         updateSkalny(x, z);
-        updateEast(x,z,y);
+        crossings.terrain.west.move?.(x,z);
+      updateWest(x,z,y);
+      updateEast(x,z,y);
         updateBridges(x, z, y);
         updateStation(x, z);
         updatePeninsula(x, z);

@@ -1,6 +1,8 @@
 // The wooded outskirts are stored in 168 m cells. Decode only when a cell enters view.
 // Six bytes: two signed centimetre offsets, decimetres of height, species and tint.
+import { westernTrees } from './west_forest.js';
 export function readTrees(cx,cz,s) {
+  if(s.startsWith(':w:'))return westernTrees(s);
   const horizon=s[0]==='^';
   if(!horizon&&s[0]!==':')return JSON.parse(s);
   const bytes=atob(s.slice(1));

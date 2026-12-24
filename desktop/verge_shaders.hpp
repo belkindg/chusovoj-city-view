@@ -5,9 +5,11 @@ float3 forestFloor(float3 p,float3 tint,float dist){
   float2 x=p.xz;
   float broad=noise(x*.077+3.9);
   float tuft=noise(x*.362);
-  int2 grid=int2(floor((x-outdoor.zw+float2(tuft-.5,broad-.5)*3.5)/6.+.5));
+  float2 sampleAt=(x-outdoor.zw+float2(tuft-.5,broad-.5)*3.5)/6.+.5;
+  int2 grid=int2(floor(sampleAt));
   uint k=forestCover.Load(int3(grid,0));
-  if(k==0||k==19||k==20||k==30)return tint;
+  bool neutral=k==0||k==19||k==20||k==30;
+  if(neutral&&x.x>= -4300.)return tint;
   float2 uv=float2(dot(x,float2(.797,.604)),dot(x,float2(-.604,.797)));
   float waves=noise(x*.026+7.5);
   float variation=.32*waves+.43*broad+.25*tuft;
@@ -24,16 +26,29 @@ float3 forestFloor(float3 p,float3 tint,float dist){
   }else if(k==10||k==11){
     float row=.5+.5*cos(uv.y*5.+.27*waves);
     float furrow=.53*noise(uv*float2(.013,.23))+.31*waves+.16*row*(1.-smoothstep(82.,212.,dist));
-    ground*=.805+.382*furrow;
+    if(x.x< -4300.){
+      float swath=noise(uv*float2(.019,.082)+float2(broad,waves)*.42);
+      float crop=.42*waves+.38*broad+.20*swath;
+      float r=(.066*(row-.5)+.102*(swath-.5))*(1.-smoothstep(38.,163.,dist));
+      ground*=.91+.18*crop+r;
+    }else ground*=.805+.382*furrow;
   }else if(k==8||k==9||k==12||k==14||k==23||k==27||k==29){
     float wild=smoothstep(.23,.69,tuft*.43+broad*.42+.15*waves);
     ground=lerp(tint,lerp(float3(.649,.603,.327),float3(.378,.522,.201),wild),.64);
     ground*=.829+.352*bright;
     if(k==29)ground=lerp(tint,ground,.57);
-  }else if(k<7||k==13||k==22||k==24){
+  }else if((k>0&&k<7)||k==13||k==22||k==24){
     float litter=smoothstep(.29,.72,tuft*.55+broad*.45);
     ground=lerp(tint,lerp(float3(.379,.265,.174),float3(.332,.448,.167),litter),.64*(1.-smoothstep(14.,184.,dist)));
     ground*=.81+.415*bright;
+  }
+  if(x.x< -4300.&&!neutral){
+    float2 d=frac(sampleAt)-.5;
+    int2 stepTo=int2(sign(d));
+    uint a=forestCover.Load(int3(grid+int2(stepTo.x,0),0));
+    uint b=forestCover.Load(int3(grid+int2(0,stepTo.y),0));
+    float edge=max(a==k?0.:abs(d.x),b==k?0.:abs(d.y));
+    ground=lerp(ground,tint,smoothstep(.02,.50,edge));
   }
   float grit=1.;
   [branch] if(dist<175.){

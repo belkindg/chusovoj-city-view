@@ -1,4 +1,5 @@
 import { eastFences } from './city_east_fences.js';
+import valley from './arkhipovka.json';
 import parcels from './city_yards.json';
 import { yardColor, heightOfFence, observedFence } from './city_fences.js';
 import streets from './city_streetprep.json';
@@ -222,7 +223,7 @@ function gardenBed(batch,at,row,id){
   }
 }
 export function drawGarden(c,s,id){
-  const yard=layout[id]??parcels[id];if(!yard)return;
+  const yard=valley.courts[id]??layout[id]??parcels[id];if(!yard)return;
   const [road,entry,panels,flowers,driveways]=yard;
   const color=yardColor(s.enclosure[1])||(picketColors[s.id]?paint(picketColors[s.id]):tones[(s.id*7)%tones.length]);
   const h=heightOfFence(s.enclosure,.93+(s.id%6)*.082);

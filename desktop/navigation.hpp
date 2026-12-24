@@ -67,7 +67,7 @@ inline bool match(const wstring& line,const wstring& word){
   }
 }
 struct Spot{
-  wstring title,note,search,simple,areaPin;
+  wstring title,note,search,simple,areaPin,surveyView,village;
   float x,z,floor,heading,pitch,fov,fly,eye;
   u32 mask,room;
   bool garden=false,upper=false;
@@ -174,8 +174,12 @@ struct Guide{
     places.resize(f.get<u32>());priority=f.get<u32>();
     for(auto& s:places){
       s.title=f.text();s.note=f.text();auto text=f.text();
+      auto comparison=text.find(wchar_t(30));
+      if(comparison!=wstring::npos){s.surveyView=text.substr(comparison+1);text.resize(comparison);}
       auto pos=text.find(wchar_t(31));
       if(pos!=wstring::npos){s.areaPin=text.substr(pos+1);text.resize(pos);}
+      auto village=text.find(wchar_t(29));
+      if(village!=wstring::npos){s.village=normalise(text.substr(village+1));text.resize(village);}
       s.search=normalise(text);s.simple=normalise(s.title);
       s.x=f.get<float>();s.z=f.get<float>();s.floor=f.get<float>();s.heading=f.get<float>()*deg;
       s.pitch=f.get<float>()*deg;s.fov=f.get<float>();s.fly=f.get<float>();s.eye=f.get<float>();
@@ -223,12 +227,33 @@ struct Guide{
   }
   vector<int> search(wstring q)const{
     q=normalise(q);
+    // Short names also work before a street address or an archive number.
+    for(const wchar_t* key:{L"городки",L"в ч городки",L"вч городки",L"верхне чусовские городки"}){
+      const wstring name(key);
+      if(q==name||q.starts_with(name+L" ")){
+        q.replace(0,name.size(),L"верхнечусовские городки");
+        break;
+      }
+    }
     if(q==L"поселки"&&std::any_of(places.begin(),places.end(),[](const auto& p){return p.mask&historicEast;}))q=L"расцвет";
     else if(q==L"прежний вид")q=L"поселки";
     auto parts=terms(q);
+    if(parts.size()>=2&&parts[0]==L"голубята"&&parts[1]==L"береговая"){
+      q.replace(q.find(parts.front()),parts.front().size(),L"андрюково");
+      parts.front()=L"андрюково";
+    }
+    const bool around=q==L"окрестности городков";
+    const bool west=around||q==L"запад"||q==L"деревни запада";
+    const auto full=L" "+q+L" ";
     vector<std::pair<int,int>> matches;
     for(int i=0;i<int(places.size());i++){
       auto& p=places[i];bool byTitle=true,found=true;
+      if(west&&(p.areaPin.empty()||!p.surveyView.starts_with(L"west_")||
+         (around&&p.search.find(q)==wstring::npos)))continue;
+      if(!p.village.empty()){
+        if(p.village==q||full.find(L" "+p.village+L" ")==wstring::npos)continue;
+        if(p.simple.starts_with(L"архив ")&&full.find(L" архив ")==wstring::npos)continue;
+      }
       // Категории указателя отмечены в поисковом поле каждого места.
       if((q==L"леса и скалы"||q==L"старый город пешком")&&p.search.find(q)==wstring::npos)continue;
       if((q==L"расцвет"||q==L"расцвет поселков")&&!(p.mask&historicEast))continue;
@@ -242,10 +267,20 @@ struct Guide{
         q.find(p.simple)!=wstring::npos?45:p.search.find(q)!=wstring::npos?35:15;
       if(!q.empty()&&p.simple==q&&(p.mask&historicEast))score++;
       if((q==L"100"&&p.simple.starts_with(L"сосновая 100"))||
-         (q==L"архиповка"&&p.simple.starts_with(L"архиповка скалы")))score=105;
+         (q==L"архиповка"&&p.simple==L"архиповка")||
+         ((q==L"станционная"||q==L"станционная гора")&&p.simple==L"гора станционная"))score=105;
+      if((q==L"чехов"||q==L"чехова"||q==L"чеховка"||q==L"библиотека"||q==L"библиотека чехова")
+         &&p.simple==L"библиотека им а п чехова")score=110;
       if((q==L"дкж"&&p.simple==L"перекресток у дкж")||
          ((q==L"механическая"||q==L"механическая ленина"||q==L"ленина механическая")&&p.simple==L"ленина и механическая")||
          (q==L"дворы старого города"&&p.simple==L"двор у октябрьской 6"))score=110;
+      if(!p.surveyView.empty()&&(p.simple==q||
+         ((q==L"жд вокзал"||q==L"ж д вокзал"||q==L"железнодорожный вокзал"||q==L"вокзал")&&p.surveyView==L"vksq")||
+         ((q==L"снт"||q==L"сады"||q==L"садовые участки")&&p.surveyView==L"gRyab")||
+         (q==L"карьеры"&&p.surveyView==L"qka")||
+         (parts.size()==1&&((parts[0]==L"космонавтов"&&p.surveyView==L"kos4")||
+          (parts[0]==L"чайковского"&&p.surveyView==L"tch8n")||
+          (parts[0]==L"лысьвенская"&&p.surveyView==L"lys80")))))score=108;
       matches.emplace_back(-score,i);
     }
     if(!parts.empty())std::sort(matches.begin(),matches.end());

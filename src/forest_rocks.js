@@ -77,7 +77,7 @@ export function fragment(batch,x,z,y,w,h,d,theta,r,green=0){
   }
 }
 
-export function outcrops(ground,scene,{Triangles,collision},formations) {
+export function outcrops(ground,scene,{Triangles,collision},formations,landmark=false) {
   const rock=stoneFace(),cells=new Map();
   function at(x,z){return ground.heightAt(x,z);}
   function buffers(x,z){
@@ -145,7 +145,7 @@ export function outcrops(ground,scene,{Triangles,collision},formations) {
         for(let k=1;k<row.length;k++){
           const a=prev[k-1],b=row[k-1],c=row[k],e=prev[k];
           const phase=Math.sin((c[0][1]+dip*s)*1.1+.67*notch);
-          const tone=(comb?1.12:.85)+.12*phase+.14*sample(s,k)+r()*.12;
+          const tone=(comb?1.12:landmark?1.22:.85)+.12*phase+.14*sample(s,k)+r()*.12;
           const buried=k<3||k>count+1;
           const color=buried&&r()<.29?choose(lichen,r):stone[phase>.43?2:phase<-.6?3:((id*2+5)%8)];
           if(r()>.5){tri(a,b,c,tint(color,tone));tri(a,c,e,tint(color,tone+.04));}
@@ -222,7 +222,9 @@ export function outcrops(ground,scene,{Triangles,collision},formations) {
     for(const key of ['body','rubble']){
       if(!c[key].position.length)continue;
       const mesh=c[key].mesh(rock);mesh.name=key==='body'?'Известняковые уступы':'Осыпь под скалой';
-      mesh.castShadow=true;scene.add(mesh);
+      mesh.castShadow=true;
+      if(landmark&&key==='body')mesh.userData.cliffFace=true;
+      scene.add(mesh);
       if(key==='rubble')show.push([mesh,c.x,c.z]);
     }
   }

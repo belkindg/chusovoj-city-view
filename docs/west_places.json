@@ -1,0 +1,4071 @@
+{
+  "checked": "2026-12-24",
+  "area": {
+    "centers_xz": {
+      "Верхнечусовские Городки": [
+        -41066.04,
+        13850.91
+      ],
+      "Андрюково": [
+        -39619.27,
+        5781.22
+      ],
+      "Брагино": [
+        -38211.22,
+        9198.51
+      ],
+      "Глазуново": [
+        -39921.1,
+        7175.07
+      ],
+      "Никифорово": [
+        -36149.64,
+        9670.08
+      ],
+      "Успенка": [
+        -43550.41,
+        8772.06
+      ]
+    },
+    "radius_m": 10000,
+    "outline_xz": [
+      [
+        -49510,
+        -11070
+      ],
+      [
+        19390,
+        -11070
+      ],
+      [
+        19390,
+        6378
+      ],
+      [
+        -13100,
+        6378
+      ],
+      [
+        -15400,
+        10500
+      ],
+      [
+        -16600,
+        11700
+      ],
+      [
+        -20000,
+        11950
+      ],
+      [
+        -21600,
+        11250
+      ],
+      [
+        -22800,
+        10800
+      ],
+      [
+        -25150,
+        11550
+      ],
+      [
+        -25150,
+        14500
+      ],
+      [
+        -26000,
+        16950
+      ],
+      [
+        -27550,
+        18100
+      ],
+      [
+        -30900,
+        18900
+      ],
+      [
+        -32200,
+        20450
+      ],
+      [
+        -34550,
+        22300
+      ],
+      [
+        -36300,
+        24140
+      ],
+      [
+        -41600,
+        24420
+      ],
+      [
+        -45500,
+        23810
+      ],
+      [
+        -47800,
+        22050
+      ],
+      [
+        -50200,
+        20300
+      ],
+      [
+        -52800,
+        17100
+      ],
+      [
+        -54100,
+        13900
+      ],
+      [
+        -54100,
+        4100
+      ],
+      [
+        -52350,
+        1250
+      ],
+      [
+        -50100,
+        -1800
+      ],
+      [
+        -49510,
+        -2450
+      ]
+    ],
+    "initial_west": {
+      "bbox_lonlat": [
+        56.9640699553,
+        58.2349901761,
+        57.6458958852,
+        58.3916332314
+      ],
+      "bbox_xz": [
+        -49510,
+        -11070,
+        -9510,
+        6378
+      ],
+      "south_spur_xz": [
+        [
+          -43300,
+          6378
+        ],
+        [
+          -42150,
+          7650
+        ],
+        [
+          -41250,
+          9250
+        ],
+        [
+          -38800,
+          9400
+        ],
+        [
+          -38550,
+          9590
+        ],
+        [
+          -37780,
+          9590
+        ],
+        [
+          -37400,
+          8570
+        ],
+        [
+          -35000,
+          7170
+        ],
+        [
+          -33700,
+          6378
+        ]
+      ],
+      "unit": "метры",
+      "municipalities": "Чусовской муниципальный округ"
+    },
+    "unit": "метры",
+    "municipalities": "Чусовской муниципальный округ"
+  },
+  "method": [
+    "Статус и названия сверены по реестру АГКГН Пермского края и перечню округа. Застройка уточнена по картам и спутниковым снимкам.",
+    "Яндекс — эллипсоидальная проекция Меркатора, e=0.0818191908426. Google — сферическая Web Mercator. Сначала вычислялись географические координаты, затем местные x и z. Северу соответствует уменьшение z.",
+    "Порог 10 км по расстоянию в метрах на игровой сетке до ближайшего из шести центров. Координаты x=(lon−57.808)×58666, z=(58.29225−lat)×111387. Географические координаты WGS84.",
+    "Статус и тип населённого пункта по статье 2 устава Чусовского округа. Одноимённые Центральный и Заозерье выбраны по принадлежности к бывшему Никифоровскому сельскому поселению.",
+    "Для границы круга использован центр survey_center. Для восьми названий есть выписки из АГКГН в местной выборке. Для остальных положение взято из OpenStreetMap, номера реестра не добавлялись.",
+    "Исторические подписи O-40-067 сопоставлены по километровой сетке СК-42 с архивными снимками. Положения урочищ ориентировочны. Участки без видимых построек не служат основанием для размещения домов.",
+    "В ссылках на Esri указаны версии мозаики. Даты съёмки отдельных участков определены по метаданным SRC_DATE. Соседние участки мозаики могут иметь разные даты."
+  ],
+  "counts": {
+    "registered_total": 44,
+    "centers_within_10km": 26,
+    "inside": 43,
+    "partial": 1,
+    "by_kind": {
+      "деревня": 39,
+      "рабочий посёлок (пгт)": 1,
+      "посёлок": 3,
+      "село": 1
+    },
+    "additional_clusters": 3,
+    "tracts": 22,
+    "historic": 15,
+    "rail": 5
+  },
+  "places": [
+    {
+      "name": "Глазуново",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.127768,
+      "lat": 58.227306,
+      "x": -39906.5,
+      "z": 7233.9,
+      "register": {
+        "number": "0737325",
+        "name": "Глазуново",
+        "sheet": "O-40-067",
+        "page": 60,
+        "lon": 57.1266667,
+        "lat": 58.2283333
+      },
+      "reference_center": {
+        "x": -39906.5,
+        "z": 7233.9,
+        "lon": 57.1277678,
+        "lat": 58.2273062,
+        "url": "https://ru.wikipedia.org/wiki/Глазуново_(Пермский_край)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.127768%2C58.227306&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.227306,57.127768,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763478",
+        "osm_area": "https://www.openstreetmap.org/way/82711242"
+      },
+      "notes": "Западный берег Усолки южнее Тимкино. Напротив находилась деревня Чесноково.",
+      "sector": "south",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "GKGN"
+      ],
+      "survey_center": {
+        "x": -39921.1,
+        "z": 7175.1,
+        "lon": 57.127519,
+        "lat": 58.2278343,
+        "url": "https://www.openstreetmap.org/node/671763478",
+        "nearest": "Глазуново",
+        "distance_m": 0.0,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Андрюково",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.1343219,
+      "lat": 58.2397843,
+      "x": -39522.0,
+      "z": 5844.0,
+      "register": {
+        "number": "0737329",
+        "name": "Андрюково",
+        "sheet": "O-40-067",
+        "page": 60,
+        "lon": 57.1333333,
+        "lat": 58.24
+      },
+      "reference_center": {
+        "x": -39547.6,
+        "z": 5896.5,
+        "lon": 57.1338855,
+        "lat": 58.2393129,
+        "url": "https://ru.wikipedia.org/wiki/Андрюково_(Пермский_край)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1343219%2C58.2397843&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2397843,57.1343219,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763483"
+      },
+      "notes": "К западу от основной группы лежат дворы бывшей деревни Голубята.",
+      "parts": [
+        {
+          "name": "Голубята",
+          "lon": 57.1264979,
+          "lat": 58.2406282,
+          "x": -39981.0,
+          "z": 5750.0
+        }
+      ],
+      "sector": "south",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "GKGN"
+      ],
+      "survey_center": {
+        "x": -39619.3,
+        "z": 5781.2,
+        "lon": 57.1326639,
+        "lat": 58.2403479,
+        "url": "https://www.openstreetmap.org/node/671763483",
+        "nearest": "Андрюково",
+        "distance_m": 0.0,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Тимкино",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.137451,
+      "lat": 58.232945,
+      "x": -39338.4,
+      "z": 6605.8,
+      "register": {
+        "number": "0737327",
+        "name": "Тимкино",
+        "sheet": "O-40-067",
+        "page": 61,
+        "lon": 57.1366667,
+        "lat": 58.235
+      },
+      "reference_center": {
+        "x": -39338.4,
+        "z": 6605.8,
+        "lon": 57.1374515,
+        "lat": 58.2329451,
+        "url": "https://ru.wikipedia.org/wiki/Тимкино_(Пермский_край)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.137451%2C58.232945&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.232945,57.137451,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763484"
+      },
+      "notes": "Между Андрюково и Глазуново на Усолке.",
+      "parts": [
+        {
+          "name": "Северный двор",
+          "lon": 57.1358901,
+          "lat": 58.2350979,
+          "x": -39430.0,
+          "z": 6366.0
+        }
+      ],
+      "sector": "south",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "GKGN"
+      ],
+      "survey_center": {
+        "x": -39410.5,
+        "z": 6380.6,
+        "lon": 57.1362227,
+        "lat": 58.2349667,
+        "url": "https://www.openstreetmap.org/node/671763484",
+        "nearest": "Андрюково",
+        "distance_m": 634.7,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Брагино",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.1458618,
+      "lat": 58.2106247,
+      "x": -38845.0,
+      "z": 9092.0,
+      "register": {
+        "number": "0737323",
+        "name": "Брагино",
+        "sheet": "O-40-067",
+        "page": 60,
+        "lon": 57.1466667,
+        "lat": 58.2083333
+      },
+      "reference_center": {
+        "x": -38800.3,
+        "z": 9186.9,
+        "lon": 57.1466237,
+        "lat": 58.2097727,
+        "url": "https://ru.wikipedia.org/wiki/Брагино_(Чусовской_район)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1458618%2C58.2106247&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2106247,57.1458618,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/962974355",
+        "osm_area": "https://www.openstreetmap.org/way/82711248"
+      },
+      "notes": "Группы дворов у Усолки. Подпись «Новая» у западной группы на листе O-40-067 относится к этому участку.",
+      "parts": [
+        {
+          "name": "Южный двор",
+          "lon": 57.1462879,
+          "lat": 58.2081289,
+          "x": -38820.0,
+          "z": 9370.0
+        },
+        {
+          "name": "Восточный двор",
+          "lon": 57.1562937,
+          "lat": 58.2093858,
+          "x": -38233.0,
+          "z": 9230.0
+        },
+        {
+          "name": "Новая",
+          "x": -38844,
+          "z": 9394,
+          "lon": 57.1458788,
+          "lat": 58.2079134,
+          "source": "O067",
+          "approximate_radius_m": 140
+        }
+      ],
+      "sector": "south",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "GKGN",
+        "O067"
+      ],
+      "survey_center": {
+        "x": -38211.2,
+        "z": 9198.5,
+        "lon": 57.156665,
+        "lat": 58.2096685,
+        "url": "https://www.openstreetmap.org/node/962974355",
+        "nearest": "Брагино",
+        "distance_m": 0.0,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Шушпанка",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.3222843,
+      "lat": 58.2678306,
+      "x": -28495.0,
+      "z": 2720.0,
+      "register": {
+        "number": "0737317",
+        "name": "Шушпанка",
+        "sheet": "O-40-067",
+        "page": 61,
+        "lon": 57.3416667,
+        "lat": 58.275
+      },
+      "reference_center": {
+        "lon": 57.322747,
+        "lat": 58.268364,
+        "x": -28467.9,
+        "z": 2660.6,
+        "url": "https://ru.wikipedia.org/wiki/Шушпанка_(деревня)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.3222843%2C58.2678306&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2678306,57.3222843,16z/data=!3m1!1e3"
+      },
+      "notes": "Одна деревня из двух обособленных частей. Основная справочная точка находится в западной, реестровая — в восточной. Южнее проходит современная трасса.",
+      "parts": [
+        {
+          "name": "Глухая Шушпанка",
+          "lon": 57.3222843,
+          "lat": 58.2678306,
+          "x": -28495.0,
+          "z": 2720.0
+        },
+        {
+          "name": "Горная Шушпанка",
+          "lon": 57.3406083,
+          "lat": 58.2743395,
+          "x": -27420.0,
+          "z": 1995.0
+        }
+      ],
+      "sector": "main_strip"
+    },
+    {
+      "name": "Мохнутино",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.425245,
+      "lat": 58.284246,
+      "x": -22454.7,
+      "z": 891.5,
+      "register": {
+        "number": "0737315",
+        "name": "Мохнутино",
+        "sheet": "O-40-067",
+        "page": 61,
+        "lon": 57.425,
+        "lat": 58.285
+      },
+      "reference_center": {
+        "lon": 57.425245,
+        "lat": 58.284246,
+        "x": -22454.7,
+        "z": 891.5,
+        "url": "https://ru.wikipedia.org/wiki/Мохнутино"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.425245%2C58.284246&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.284246,57.425245,16z/data=!3m1!1e3"
+      },
+      "notes": "На левом берегу Боярки у автодороги.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Кучино",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.431443,
+      "lat": 58.267422,
+      "x": -22091.1,
+      "z": 2765.5,
+      "register": {
+        "number": "0737316",
+        "name": "Кучино",
+        "sheet": "O-40-067",
+        "page": 61,
+        "lon": 57.4316667,
+        "lat": 58.2683333
+      },
+      "reference_center": {
+        "lon": 57.431443,
+        "lat": 58.267422,
+        "x": -22091.1,
+        "z": 2765.5,
+        "url": "https://ru.wikipedia.org/wiki/Кучино_(Пермский_край)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.431443%2C58.267422&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.267422,57.431443,16z/data=!3m1!1e3"
+      },
+      "notes": "Правобережье Чусовой. Комплекс «Пермь-36» к югу от жилого ядра.",
+      "parts": [
+        {
+          "name": "Музей «Пермь-36»",
+          "lon": 57.4299275,
+          "lat": 58.2634226,
+          "x": -22180.0,
+          "z": 3211.0
+        }
+      ],
+      "sector": "main_strip"
+    },
+    {
+      "name": "Тёмная",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.43861,
+      "lat": 58.29444,
+      "x": -21670.6,
+      "z": -243.9,
+      "register": {
+        "number": "0737314",
+        "name": "Темная",
+        "sheet": "O-40-067",
+        "page": 61,
+        "lon": 57.44,
+        "lat": 58.295
+      },
+      "reference_center": {
+        "lon": 57.43861,
+        "lat": 58.29444,
+        "x": -21670.6,
+        "z": -243.9,
+        "url": "https://ru.wikipedia.org/wiki/Темная_(Пермский_край)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.43861%2C58.29444&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.29444,57.43861,16z/data=!3m1!1e3"
+      },
+      "notes": "Севернее основной автодороги у Рассошки.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Борисово",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.4738201,
+      "lat": 58.2850319,
+      "x": -19605.0,
+      "z": 804.0,
+      "register": {
+        "number": "0345540",
+        "name": "Борисово",
+        "sheet": "O-40-067",
+        "page": 60,
+        "lon": 57.4783333,
+        "lat": 58.285
+      },
+      "reference_center": {
+        "lon": 57.472478,
+        "lat": 58.284979,
+        "x": -19683.7,
+        "z": 809.9,
+        "url": "https://ru.wikipedia.org/wiki/Борисово_(Чусовской_район)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.4738201%2C58.2850319&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2850319,57.4738201,16z/data=!3m1!1e3"
+      },
+      "notes": "Правобережье Чусовой. Не путать с урочищем у Усолки.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Копально",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.5079966,
+      "lat": 58.292654,
+      "x": -17600.0,
+      "z": -45.0,
+      "register": {
+        "number": "0345487",
+        "name": "Копально",
+        "sheet": "O-40-068",
+        "page": 60,
+        "lon": 57.5083333,
+        "lat": 58.2916667
+      },
+      "reference_center": {
+        "lon": 57.51306,
+        "lat": 58.29472,
+        "x": -17303.0,
+        "z": -275.1,
+        "url": "https://ru.wikipedia.org/wiki/Копально"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.5079966%2C58.292654&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.292654,57.5079966,16z/data=!3m1!1e3"
+      },
+      "notes": "Между рекой и трассой. Точка в жилом ядре вблизи Школьной улицы.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Лещёвка",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.5158376,
+      "lat": 58.2684411,
+      "x": -17140.0,
+      "z": 2652.0,
+      "register": {
+        "number": "0796704",
+        "name": "Лещевка",
+        "sheet": "O-40-068",
+        "page": 61,
+        "lon": 57.525,
+        "lat": 58.2666667
+      },
+      "reference_center": {
+        "lon": 57.51778,
+        "lat": 58.26778,
+        "x": -17026.0,
+        "z": 2725.6,
+        "url": "https://ru.wikipedia.org/wiki/Лещевка_(Пермский_край)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.5158376%2C58.2684411&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2684411,57.5158376,16z/data=!3m1!1e3"
+      },
+      "notes": "Дома вдоль Куликовки и дорог на левобережье. В современных картах отмечены верхняя и нижняя части.",
+      "parts": [
+        {
+          "name": "Нижняя Лещёвка",
+          "lon": 57.5029681,
+          "lat": 58.2695813,
+          "x": -17895.0,
+          "z": 2525.0
+        },
+        {
+          "name": "Средняя Лещёвка",
+          "lon": 57.5210365,
+          "lat": 58.2670406,
+          "x": -16835.0,
+          "z": 2808.0
+        },
+        {
+          "name": "Верхняя Лещёвка",
+          "lon": 57.5275139,
+          "lat": 58.2729749,
+          "x": -16455.0,
+          "z": 2147.0
+        }
+      ],
+      "sector": "main_strip"
+    },
+    {
+      "name": "Казаево",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.579378,
+      "lat": 58.289299,
+      "x": -13412.3,
+      "z": 328.7,
+      "register": {
+        "number": "0796692",
+        "name": "Казаево",
+        "sheet": "O-40-068",
+        "page": 60,
+        "lon": 57.58,
+        "lat": 58.29
+      },
+      "reference_center": {
+        "lon": 57.579378,
+        "lat": 58.289299,
+        "x": -13412.3,
+        "z": 328.7,
+        "url": "https://ru.wikipedia.org/wiki/Казаево_(Чусовской_район)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.579378%2C58.289299&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.289299,57.579378,16z/data=!3m1!1e3"
+      },
+      "notes": "Правобережье Чусовой у устья Брусуна.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Брусун",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.5969408,
+      "lat": 58.3446798,
+      "x": -12382.0,
+      "z": -5840.0,
+      "register": {
+        "number": "0807769",
+        "name": "Брусун",
+        "sheet": "O-40-056",
+        "page": 60,
+        "lon": 57.5983333,
+        "lat": 58.345
+      },
+      "reference_center": {
+        "lon": 57.59667,
+        "lat": 58.345,
+        "x": -12397.9,
+        "z": -5875.7,
+        "url": "https://ru.wikipedia.org/wiki/Брусун"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.5969408%2C58.3446798&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3446798,57.5969408,16z/data=!3m1!1e3"
+      },
+      "notes": "Действующая деревня на восточной площадке. Одноимённый посёлок при мастерских примерно в 3 км западнее упразднён.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Калино",
+      "kind": "рабочий посёлок (пгт)",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.610388,
+      "lat": 58.250219,
+      "x": -11593.1,
+      "z": 4681.7,
+      "register": {
+        "number": "0345475",
+        "name": "Калино",
+        "sheet": "O-40-068",
+        "page": 60,
+        "lon": 57.61,
+        "lat": 58.25
+      },
+      "reference_center": {
+        "lon": 57.610388,
+        "lat": 58.250219,
+        "x": -11593.1,
+        "z": 4681.7,
+        "url": "https://ru.wikipedia.org/wiki/Калино_(Чусовской_район)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.610388%2C58.250219&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.250219,57.610388,16z/data=!3m1!1e3"
+      },
+      "notes": "Железнодорожный узел. Самостоятельный рабочий посёлок, отличен от деревни Нижнее Калино и села Верхнее Калино.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Нижнее Калино",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.61778,
+      "lat": 58.29139,
+      "x": -11159.4,
+      "z": 95.8,
+      "register": {
+        "number": "0345479",
+        "name": "Нижнее Калино",
+        "sheet": "O-40-068",
+        "page": 61,
+        "lon": 57.62,
+        "lat": 58.29
+      },
+      "reference_center": {
+        "lon": 57.61778,
+        "lat": 58.29139,
+        "x": -11159.4,
+        "z": 95.8,
+        "url": "https://ru.wikipedia.org/wiki/Нижнее_Калино"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.61778%2C58.29139&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.29139,57.61778,16z/data=!3m1!1e3"
+      },
+      "notes": "Правый берег, Береговая и Солнечная улицы.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Мульково",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.6189638,
+      "lat": 58.2821052,
+      "x": -11090.0,
+      "z": 1130.0,
+      "register": {
+        "number": "0345495",
+        "name": "Мульково",
+        "sheet": "O-40-068",
+        "page": 61,
+        "lon": 57.6233333,
+        "lat": 58.2816667
+      },
+      "reference_center": {
+        "lon": 57.619838,
+        "lat": 58.28145,
+        "x": -11038.7,
+        "z": 1203.0,
+        "url": "https://ru.wikipedia.org/wiki/Мульково_(Чусовской_район)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.6189638%2C58.2821052&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2821052,57.6189638,16z/data=!3m1!1e3"
+      },
+      "notes": "Левый берег напротив Нижнего Калино. Дома стоят в две линии вдоль дороги и реки.",
+      "parts": [
+        {
+          "name": "Игошево",
+          "lon": 57.6117194,
+          "lat": 58.280983,
+          "x": -11515.0,
+          "z": 1255.0
+        }
+      ],
+      "sector": "main_strip"
+    },
+    {
+      "name": "Заречка",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.623449,
+      "lat": 58.316901,
+      "x": -10826.9,
+      "z": -2745.8,
+      "register": {
+        "number": "0796701",
+        "name": "Заречка",
+        "sheet": "O-40-068",
+        "page": 60,
+        "lon": 57.625,
+        "lat": 58.3166667
+      },
+      "reference_center": {
+        "lon": 57.623449,
+        "lat": 58.316901,
+        "x": -10826.9,
+        "z": -2745.8,
+        "url": "https://ru.wikipedia.org/wiki/Заречка_(Чусовской_район)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.623449%2C58.316901&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.316901,57.623449,16z/data=!3m1!1e3"
+      },
+      "notes": "Солнечная улица на правобережье Чусовой.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Мичурино",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.63944,
+      "lat": 58.31361,
+      "x": -9888.7,
+      "z": -2379.2,
+      "register": {
+        "number": "0796697",
+        "name": "Мичурино",
+        "sheet": "O-40-068",
+        "page": 61,
+        "lon": 57.64,
+        "lat": 58.3133333
+      },
+      "reference_center": {
+        "lon": 57.63944,
+        "lat": 58.31361,
+        "x": -9888.7,
+        "z": -2379.2,
+        "url": "https://ru.wikipedia.org/wiki/Мичурино_(Пермский_край)"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.63944%2C58.31361&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.31361,57.63944,16z/data=!3m1!1e3"
+      },
+      "notes": "Набережная улица до развилки Мартелово и Верхнего Калино. Севернее жилой части хозяйственные дворы.",
+      "sector": "main_strip"
+    },
+    {
+      "name": "Мартелово",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "east_partial",
+      "lon": 57.6437822,
+      "lat": 58.3169387,
+      "x": -9634.0,
+      "z": -2750.0,
+      "register": {
+        "number": "0796696",
+        "name": "Мартелово",
+        "sheet": "O-40-068",
+        "page": 61,
+        "lon": 57.65,
+        "lat": 58.3216667
+      },
+      "reference_center": {
+        "lon": 57.650875,
+        "lat": 58.321013,
+        "x": -9217.9,
+        "z": -3203.8,
+        "url": "https://ru.wikipedia.org/wiki/Мартелово"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.6437822%2C58.3169387&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3169387,57.6437822,16z/data=!3m1!1e3"
+      },
+      "notes": "Часть Нагорной улицы, дома у дороги и пилорама западнее ручья входят в полосу. Остальная деревня лежит восточнее новой полосы.",
+      "parts": [
+        {
+          "name": "Пилорама",
+          "lon": 57.6399299,
+          "lat": 58.3190036,
+          "x": -9860.0,
+          "z": -2980.0
+        }
+      ],
+      "sector": "main_strip"
+    },
+    {
+      "name": "Косогор",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -52394.5,
+      "z": 3779.0,
+      "lon": 56.9149021,
+      "lat": 58.2583231,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.9149021%2C58.2583231&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2583231,56.9149021,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763259",
+        "osm_area": "https://www.openstreetmap.org/way/82995482"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Центр за пределами круга. Ближайший край по контуру OSM в 9 930 м от Успенки. Садовые дворы севернее показаны как часть Косогора.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "O066",
+        "google"
+      ],
+      "survey_center": {
+        "x": -52394.5,
+        "z": 3779.0,
+        "lon": 56.9149021,
+        "lat": 58.2583231,
+        "url": "https://www.openstreetmap.org/node/671763259",
+        "nearest": "Успенка",
+        "distance_m": 10156.2,
+        "within_10_km": false
+      },
+      "parts": [
+        {
+          "name": "Северные усадьбы",
+          "x": -52500,
+          "z": 2680,
+          "lon": 56.9131035,
+          "lat": 58.2681897,
+          "source": "google",
+          "approximate_radius_m": 240
+        }
+      ]
+    },
+    {
+      "name": "Заозерье",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -52245.7,
+      "z": 15503.2,
+      "lon": 56.9174389,
+      "lat": 58.1530666,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.9174389%2C58.1530666&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1530666,56.9174389,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/961202019",
+        "osm_area": "https://www.openstreetmap.org/way/82586928"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Бывшее Никифоровское сельское поселение. Включено как западное продолжение маршрута за пределами 10 км.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -52245.7,
+        "z": 15503.2,
+        "lon": 56.9174389,
+        "lat": 58.1530666,
+        "url": "https://www.openstreetmap.org/node/961202019",
+        "nearest": "Успенка",
+        "distance_m": 10996.2,
+        "within_10_km": false
+      }
+    },
+    {
+      "name": "Куликово",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -48929.2,
+      "z": 14657.4,
+      "lon": 56.9739701,
+      "lat": 58.16066,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.9739701%2C58.16066&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.16066,56.9739701,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763344",
+        "osm_area": "https://www.openstreetmap.org/way/82995477"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Деревня на западном участке. Южнее отдельной группой стоят дворы Черемшанки.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -48929.2,
+        "z": 14657.4,
+        "lon": 56.9739701,
+        "lat": 58.16066,
+        "url": "https://www.openstreetmap.org/node/671763344",
+        "nearest": "Верхнечусовские Городки",
+        "distance_m": 7904.4,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Пеньки",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -45454.7,
+      "z": 16025.6,
+      "lon": 57.0331955,
+      "lat": 58.1483765,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0331955%2C58.1483765&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1483765,57.0331955,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/965587545",
+        "osm_area": "https://www.openstreetmap.org/way/82995481"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Застройка у воды. Урочище Верхние Пеньки находится севернее.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "O067"
+      ],
+      "survey_center": {
+        "x": -45454.7,
+        "z": 16025.6,
+        "lon": 57.0331955,
+        "lat": 58.1483765,
+        "url": "https://www.openstreetmap.org/node/965587545",
+        "nearest": "Верхнечусовские Городки",
+        "distance_m": 4897.9,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Вилижная",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -44592.9,
+      "z": 10508.5,
+      "lon": 57.0478856,
+      "lat": 58.1979081,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0478856%2C58.1979081&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1979081,57.0478856,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/961149941",
+        "osm_area": "https://www.openstreetmap.org/way/82586500"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Береговая застройка к западу от Новосёловки.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -44592.9,
+        "z": 10508.5,
+        "lon": 57.0478856,
+        "lat": 58.1979081,
+        "url": "https://www.openstreetmap.org/node/961149941",
+        "nearest": "Успенка",
+        "distance_m": 2025.3,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Успенка",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -43550.4,
+      "z": 8772.1,
+      "lon": 57.065655,
+      "lat": 58.213497,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.065655%2C58.213497&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.213497,57.065655,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763428"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "На берегу Чусовой. Восточнее расположены обособленные участки СНТ «Берег».",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "GKGN"
+      ],
+      "survey_center": {
+        "x": -43550.4,
+        "z": 8772.1,
+        "lon": 57.065655,
+        "lat": 58.213497,
+        "url": "https://www.openstreetmap.org/node/671763428",
+        "nearest": "Успенка",
+        "distance_m": 0.0,
+        "within_10_km": true
+      },
+      "register": {
+        "number": "0345519",
+        "name": "Успенка",
+        "sheet": "O-40-067",
+        "page": 61,
+        "lon": 57.065,
+        "lat": 58.2133333
+      },
+      "reference_center": {
+        "x": -43295.5,
+        "z": 9161.6,
+        "lon": 57.0700001,
+        "lat": 58.2099998,
+        "url": "https://ru.wikipedia.org/wiki/Успенка_(Пермский_край)"
+      }
+    },
+    {
+      "name": "Комаришка",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -42977.8,
+      "z": 14871.0,
+      "lon": 57.0754154,
+      "lat": 58.1587427,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0754154%2C58.1587427&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1587427,57.0754154,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/959623597"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "На листе O-40-067 эта часть застройки у реки Комарихи подписана «Первомайский». Впоследствии называлась Первомайкой.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "O067",
+        "ru_koma"
+      ],
+      "survey_center": {
+        "x": -42977.8,
+        "z": 14871.0,
+        "lon": 57.0754154,
+        "lat": 58.1587427,
+        "url": "https://www.openstreetmap.org/node/959623597",
+        "nearest": "Верхнечусовские Городки",
+        "distance_m": 2166.9,
+        "within_10_km": true
+      },
+      "aliases": [
+        "Первомайский",
+        "Первомайка"
+      ]
+    },
+    {
+      "name": "Новосёловка",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -42778.2,
+      "z": 10825.5,
+      "lon": 57.0788179,
+      "lat": 58.1950614,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0788179%2C58.1950614&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1950614,57.0788179,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763422",
+        "osm_area": "https://www.openstreetmap.org/way/82449511"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Между Вилижной и Загорьем. На картах также встречается написание «Новосёловка».",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -42778.2,
+        "z": 10825.5,
+        "lon": 57.0788179,
+        "lat": 58.1950614,
+        "url": "https://www.openstreetmap.org/node/671763422",
+        "nearest": "Успенка",
+        "distance_m": 2193.9,
+        "within_10_km": true
+      },
+      "aliases": [
+        "Новоселовка"
+      ]
+    },
+    {
+      "name": "Берёзовка",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -42532.8,
+      "z": 22793.2,
+      "lon": 57.083001,
+      "lat": 58.087619,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.083001%2C58.087619&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.087619,57.083001,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763332",
+        "osm_area": "https://www.openstreetmap.org/way/82542008"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Деревня западнее станции Комарихинская и к югу от железной дороги.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -42532.8,
+        "z": 22793.2,
+        "lon": 57.083001,
+        "lat": 58.087619,
+        "url": "https://www.openstreetmap.org/node/671763332",
+        "nearest": "Верхнечусовские Городки",
+        "distance_m": 9061.8,
+        "within_10_km": true
+      },
+      "aliases": [
+        "Березовка"
+      ]
+    },
+    {
+      "name": "Загорье",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -41672.1,
+      "z": 11198.8,
+      "lon": 57.0976714,
+      "lat": 58.1917108,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0976714%2C58.1917108&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1917108,57.0976714,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763466",
+        "osm_area": "https://www.openstreetmap.org/way/53047422"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Бывшая деревня Карьер, отделившаяся от Верхнечусовских Городков. Старое название относится к той же группе домов.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "O067"
+      ],
+      "survey_center": {
+        "x": -41672.1,
+        "z": 11198.8,
+        "lon": 57.0976714,
+        "lat": 58.1917108,
+        "url": "https://www.openstreetmap.org/node/671763466",
+        "nearest": "Верхнечусовские Городки",
+        "distance_m": 2720.5,
+        "within_10_km": true
+      },
+      "aliases": [
+        "Карьер"
+      ]
+    },
+    {
+      "name": "Верхнечусовские Городки",
+      "kind": "посёлок",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -41066.0,
+      "z": 13850.9,
+      "lon": 57.1080027,
+      "lat": 58.1679006,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1080027%2C58.1679006&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1679006,57.1080027,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671267812",
+        "osm_area": "https://www.openstreetmap.org/way/52987620"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Современный посёлок у станции Уралнефть. Затопленные участки исторических Городков исключены.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "oldvol"
+      ],
+      "survey_center": {
+        "x": -41066.0,
+        "z": 13850.9,
+        "lon": 57.1080027,
+        "lat": 58.1679006,
+        "url": "https://www.openstreetmap.org/node/671267812",
+        "nearest": "Верхнечусовские Городки",
+        "distance_m": 0.0,
+        "within_10_km": true
+      },
+      "parts": [
+        {
+          "name": "Станция Уралнефть",
+          "x": -40988.5,
+          "z": 13248.5,
+          "lon": 57.1093243,
+          "lat": 58.1733091,
+          "url": "https://www.openstreetmap.org/node/10127313647"
+        }
+      ]
+    },
+    {
+      "name": "Комарихинский",
+      "kind": "посёлок",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -40347.0,
+      "z": 21960.1,
+      "lon": 57.1202591,
+      "lat": 58.0950983,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1202591%2C58.0950983&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.0950983,57.1202591,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671267776",
+        "osm_area": "https://www.openstreetmap.org/way/82456954"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Жилой посёлок у станции Комарихинская. Станция отмечена отдельно как транспортный объект.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -40347.0,
+        "z": 21960.1,
+        "lon": 57.1202591,
+        "lat": 58.0950983,
+        "url": "https://www.openstreetmap.org/node/671267776",
+        "nearest": "Верхнечусовские Городки",
+        "distance_m": 8141.0,
+        "within_10_km": true
+      },
+      "parts": [
+        {
+          "name": "Станция Комарихинская",
+          "x": -40342.0,
+          "z": 21763.5,
+          "lon": 57.1203439,
+          "lat": 58.096864,
+          "url": "https://www.openstreetmap.org/node/6446568519"
+        }
+      ]
+    },
+    {
+      "name": "Красная Горка",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.13587,
+      "lat": 58.197491,
+      "x": -39431.2,
+      "z": 10554.9,
+      "register": {
+        "number": "0737324",
+        "name": "Красная Горка",
+        "sheet": "O-40-067",
+        "page": 60,
+        "lon": 57.1383333,
+        "lat": 58.1983333
+      },
+      "reference_center": {
+        "x": -39431.2,
+        "z": 10554.9,
+        "lon": 57.1358696,
+        "lat": 58.1974912,
+        "url": "https://ru.wikipedia.org/wiki/Красная_Горка_(Пермский_край)"
+      },
+      "reference_population": {
+        "people": 42,
+        "as_of": "2021-09-01",
+        "source": "district"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.13587%2C58.197491&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.197491,57.13587,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763480"
+      },
+      "notes": "За Брагино по дороге к монастырю на Митейной горе.",
+      "sector": "south",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "GKGN"
+      ],
+      "survey_center": {
+        "x": -39327.3,
+        "z": 10473.7,
+        "lon": 57.1376408,
+        "lat": 58.1982202,
+        "url": "https://www.openstreetmap.org/node/671763480",
+        "nearest": "Брагино",
+        "distance_m": 1694.6,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Ведерниково",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -37656.5,
+      "z": 10574.9,
+      "lon": 57.1661204,
+      "lat": 58.1973114,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1661204%2C58.1973114&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1973114,57.1661204,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763481",
+        "osm_area": "https://www.openstreetmap.org/way/82711241"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Деревня между Брагино и Никифорово.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -37656.5,
+        "z": 10574.9,
+        "lon": 57.1661204,
+        "lat": 58.1973114,
+        "url": "https://www.openstreetmap.org/node/671763481",
+        "nearest": "Брагино",
+        "distance_m": 1484.0,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Шалыги",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -37512.8,
+      "z": 16878.6,
+      "lon": 57.1685709,
+      "lat": 58.1407185,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1685709%2C58.1407185&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1407185,57.1685709,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671268000",
+        "osm_area": "https://www.openstreetmap.org/way/82714660"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Поселение на левом берегу Чусовой к юго-востоку от Верхнечусовских Городков.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "O067"
+      ],
+      "survey_center": {
+        "x": -37512.8,
+        "z": 16878.6,
+        "lon": 57.1685709,
+        "lat": 58.1407185,
+        "url": "https://www.openstreetmap.org/node/671268000",
+        "nearest": "Верхнечусовские Городки",
+        "distance_m": 4668.3,
+        "within_10_km": true
+      },
+      "aliases": [
+        "Шелыги"
+      ]
+    },
+    {
+      "name": "Никифорово",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -36149.6,
+      "z": 9670.1,
+      "lon": 57.191806,
+      "lat": 58.2054348,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.191806%2C58.2054348&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2054348,57.191806,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763482",
+        "osm_area": "https://www.openstreetmap.org/way/82711252"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "К западу от основной группы дворов подходит дорога со стороны Брагино. Дальше на юг ведёт путь к Казанскому источнику.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -36149.6,
+        "z": 9670.1,
+        "lon": 57.191806,
+        "lat": 58.2054348,
+        "url": "https://www.openstreetmap.org/node/671763482",
+        "nearest": "Никифорово",
+        "distance_m": 0.0,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Березник",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -35231.6,
+      "z": 15639.6,
+      "lon": 57.207454,
+      "lat": 58.151842,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.207454%2C58.151842&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.151842,57.207454,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763389",
+        "osm_area": "https://www.openstreetmap.org/way/82714262"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Небольшая деревня между Шалыгами и Сёлами. В уставе указана как Березник.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -35231.6,
+        "z": 15639.6,
+        "lon": 57.207454,
+        "lat": 58.151842,
+        "url": "https://www.openstreetmap.org/node/671763389",
+        "nearest": "Никифорово",
+        "distance_m": 6039.7,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Сёла",
+      "kind": "село",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -33288.0,
+      "z": 14528.6,
+      "lon": 57.240585,
+      "lat": 58.161816,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.240585%2C58.161816&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.161816,57.240585,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763407",
+        "osm_area": "https://www.openstreetmap.org/way/82712704"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Село у Селянки. На восточной окраине расположены хозяйственные площадки.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -33288.0,
+        "z": 14528.6,
+        "lon": 57.240585,
+        "lat": 58.161816,
+        "url": "https://www.openstreetmap.org/node/671763407",
+        "nearest": "Никифорово",
+        "distance_m": 5638.7,
+        "within_10_km": true
+      },
+      "aliases": [
+        "Села"
+      ]
+    },
+    {
+      "name": "Ключи",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -33067.0,
+      "z": 16866.8,
+      "lon": 57.2443515,
+      "lat": 58.1408248,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2443515%2C58.1408248&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1408248,57.2443515,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763390",
+        "osm_area": "https://www.openstreetmap.org/way/82714057"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Деревня южнее села Сёла.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -33067.0,
+        "z": 16866.8,
+        "lon": 57.2443515,
+        "lat": 58.1408248,
+        "url": "https://www.openstreetmap.org/node/671763390",
+        "nearest": "Никифорово",
+        "distance_m": 7829.1,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Попово",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -31245.9,
+      "z": 10514.2,
+      "lon": 57.2753932,
+      "lat": 58.1978564,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2753932%2C58.1978564&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1978564,57.2753932,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763503",
+        "osm_area": "https://www.openstreetmap.org/way/82711331"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Деревня на берегу Чусовой. К юго-западу отдельное урочище Среднее Попово.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "O067"
+      ],
+      "survey_center": {
+        "x": -31245.9,
+        "z": 10514.2,
+        "lon": 57.2753932,
+        "lat": 58.1978564,
+        "url": "https://www.openstreetmap.org/node/671763503",
+        "nearest": "Никифорово",
+        "distance_m": 4975.9,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Плёсо",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -29993.0,
+      "z": 13066.7,
+      "lon": 57.2967506,
+      "lat": 58.1749407,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2967506%2C58.1749407&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1749407,57.2967506,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763421",
+        "osm_area": "https://www.openstreetmap.org/way/82714432"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Деревня у излучины Чусовой. В уставе указана как Плесо.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -29993.0,
+        "z": 13066.7,
+        "lon": 57.2967506,
+        "lat": 58.1749407,
+        "url": "https://www.openstreetmap.org/node/671763421",
+        "nearest": "Никифорово",
+        "distance_m": 7031.5,
+        "within_10_km": true
+      },
+      "aliases": [
+        "Плесо"
+      ]
+    },
+    {
+      "name": "Байкалово",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -29948.1,
+      "z": 15869.7,
+      "lon": 57.2975152,
+      "lat": 58.1497762,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2975152%2C58.1497762&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1497762,57.2975152,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763415",
+        "osm_area": "https://www.openstreetmap.org/way/82712953"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Деревня на Селянке. Выше по долине отмечено урочище Мурашово.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "O067"
+      ],
+      "survey_center": {
+        "x": -29948.1,
+        "z": 15869.7,
+        "lon": 57.2975152,
+        "lat": 58.1497762,
+        "url": "https://www.openstreetmap.org/node/671763415",
+        "nearest": "Никифорово",
+        "distance_m": 8769.0,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Центральный",
+      "kind": "посёлок",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.316919,
+      "lat": 58.221543,
+      "x": -28809.8,
+      "z": 7875.8,
+      "register": {
+        "number": "0737318",
+        "name": "Центральный",
+        "sheet": "O-40-067",
+        "page": 61,
+        "lon": 57.3183333,
+        "lat": 58.2216667
+      },
+      "reference_center": {
+        "x": -28809.8,
+        "z": 7875.8,
+        "lon": 57.3169183,
+        "lat": 58.2215434,
+        "url": "https://ru.wikipedia.org/wiki/Центральный_(Никифоровское_сельское_поселение)"
+      },
+      "reference_population": {
+        "people": 168,
+        "as_of": "2021-09-01",
+        "source": "district"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.316919%2C58.221543&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.221543,57.316919,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763556",
+        "osm_area": "https://www.openstreetmap.org/way/82549540"
+      },
+      "notes": "Посёлок бывшего Никифоровского сельского поселения, к северо-западу от бывшего Камсплава.",
+      "sector": "south",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "GKGN",
+        "kam_mem"
+      ],
+      "survey_center": {
+        "x": -28728.9,
+        "z": 7959.5,
+        "lon": 57.3182968,
+        "lat": 58.220792,
+        "url": "https://www.openstreetmap.org/node/671763556",
+        "nearest": "Никифорово",
+        "distance_m": 7615.3,
+        "within_10_km": true
+      },
+      "aliases": [
+        "Центральная Шушпанка"
+      ]
+    },
+    {
+      "name": "Забегаево",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "x": -28724.6,
+      "z": 16360.3,
+      "lon": 57.3183711,
+      "lat": 58.1453721,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.3183711%2C58.1453721&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1453721,57.3183711,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671763526",
+        "osm_area": "https://www.openstreetmap.org/way/82712954"
+      },
+      "relation": "inside",
+      "sector": "south",
+      "notes": "Положение близ границы круга. В игровой сетке центр в 9 994,5 м от Никифорово, ближайший край застройки по OSM в 9 756 м.",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm"
+      ],
+      "survey_center": {
+        "x": -28724.6,
+        "z": 16360.3,
+        "lon": 57.3183711,
+        "lat": 58.1453721,
+        "url": "https://www.openstreetmap.org/node/671763526",
+        "nearest": "Никифорово",
+        "distance_m": 9994.5,
+        "within_10_km": true
+      }
+    },
+    {
+      "name": "Вереино",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "inside",
+      "lon": 57.43194,
+      "lat": 58.22194,
+      "x": -22061.9,
+      "z": 7831.6,
+      "register": {
+        "number": "0737428",
+        "name": "Вереино",
+        "sheet": "O-40-067",
+        "page": 60,
+        "lon": 57.4316667,
+        "lat": 58.2233333
+      },
+      "reference_center": {
+        "x": -22061.9,
+        "z": 7831.6,
+        "lon": 57.4319406,
+        "lat": 58.2219402,
+        "url": "https://ru.wikipedia.org/wiki/Вереино"
+      },
+      "reference_population": {
+        "people": 185,
+        "as_of": "2021-09-01",
+        "source": "district"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.43194%2C58.22194&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.22194,57.43194,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/671268139",
+        "osm_area": "https://www.openstreetmap.org/way/82455829"
+      },
+      "notes": "На левом берегу Чусовой. Включено вместе с подъездной дорогой. К западу находятся бывшие Малышата.",
+      "sector": "south_link",
+      "sources": [
+        "charter",
+        "status",
+        "south_osm",
+        "GKGN"
+      ],
+      "survey_center": {
+        "x": -22215.1,
+        "z": 7739.2,
+        "lon": 57.4293292,
+        "lat": 58.2227697,
+        "url": "https://www.openstreetmap.org/node/671268139",
+        "nearest": "Никифорово",
+        "distance_m": 14067.7,
+        "within_10_km": false
+      }
+    }
+  ],
+  "other_current_clusters": [
+    {
+      "name": "Экопоселение Кушма",
+      "kind": "дачный потребительский кооператив",
+      "relation": "inside",
+      "lon": 56.9957237,
+      "lat": 58.2433215,
+      "x": -47653.0,
+      "z": 5450.0,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.9957237%2C58.2433215&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2433215,56.9957237,16z/data=!3m1!1e3"
+      },
+      "sources": [
+        "kushma",
+        "yamap",
+        "google"
+      ],
+      "notes": "Обособленная современная застройка по обе стороны кольцевого проезда в лесу. Самостоятельного населённого пункта с таким названием в реестре нет. Отличается от подписи исчезнувшей деревни Кушма в GeoNames.",
+      "extent_xz": [
+        -48210,
+        4980,
+        -47280,
+        5800
+      ]
+    },
+    {
+      "name": "СНТ Берег",
+      "kind": "садоводческое товарищество",
+      "x": -42233.7,
+      "z": 8405.3,
+      "lon": 57.0880992,
+      "lat": 58.2167897,
+      "approximate_radius_m": 100,
+      "nearest": "Успенка",
+      "distance_m": 1366.8,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0880992%2C58.2167897&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2167897,57.0880992,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/way/902203137",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.0880992%2C58.2167897%2C17"
+      },
+      "notes": "Отдельные участки вдоль грунтового проезда к востоку от Успенки. Виден рост числа построек между июнем 2012 и июлем 2023 года.",
+      "sources": [
+        "charter",
+        "south_osm",
+        "w1431",
+        "w13192"
+      ],
+      "extent_xz": [
+        -42729.8,
+        8242.8,
+        -41845.7,
+        8638.2
+      ],
+      "relation": "inside"
+    },
+    {
+      "name": "Черемшанка",
+      "kind": "застройка на месте бывшей деревни",
+      "x": -49590.2,
+      "z": 16368.3,
+      "lon": 56.9627029,
+      "lat": 58.1453002,
+      "approximate_radius_m": 175,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 8888.1,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.9627029%2C58.1453002&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1453002,56.9627029,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/569315",
+        "osm": "https://www.openstreetmap.org/node/671763343",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=56.9627029%2C58.1453002%2C17"
+      },
+      "notes": "Обособленные дворы у воды южнее Куликово видны и зимой 2007 года, и летом 2021 года. Устав не выделяет их в отдельную административную единицу.",
+      "sources": [
+        "charter",
+        "parishes",
+        "geonames",
+        "south_osm",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 569315,
+      "extent_xz": [
+        -49740,
+        16220,
+        -49320,
+        16540
+      ],
+      "relation": "inside"
+    }
+  ],
+  "nearby_outside": [
+    {
+      "name": "Верхнее Калино",
+      "kind": "село",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "outside_east",
+      "lon": 57.65944,
+      "lat": 58.31083,
+      "x": -8715.4,
+      "z": -2069.6,
+      "register": {
+        "number": "0345472",
+        "name": "Верхнее Калино",
+        "sheet": "O-40-068",
+        "page": 60,
+        "lon": 57.6616667,
+        "lat": 58.3116667
+      },
+      "reference_center": {
+        "lon": 57.65944,
+        "lat": 58.31083,
+        "x": -8715.4,
+        "z": -2069.6,
+        "url": "https://ru.wikipedia.org/wiki/Верхнее_Калино"
+      },
+      "reference_population": {
+        "people": 867,
+        "as_of": "2021-09-01",
+        "source": "district"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.65944%2C58.31083&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.31083,57.65944,16z/data=!3m1!1e3"
+      },
+      "notes": "За ручьём к востоку от Мичурино. Подъезд идёт из новой полосы. Само село относится к старой части карты."
+    },
+    {
+      "name": "Шипицино",
+      "kind": "деревня",
+      "municipality": "Чусовской муниципальный округ",
+      "relation": "outside_east",
+      "lon": 57.656345,
+      "lat": 58.300816,
+      "x": -8897.0,
+      "z": -954.1,
+      "register": {
+        "number": "0796698",
+        "name": "Шипицино",
+        "sheet": "O-40-068",
+        "page": 61,
+        "lon": 57.6583333,
+        "lat": 58.3
+      },
+      "reference_center": {
+        "lon": 57.656345,
+        "lat": 58.300816,
+        "x": -8897.0,
+        "z": -954.1,
+        "url": "https://ru.wikipedia.org/wiki/Шипицино_(Чусовской_городской_округ)"
+      },
+      "reference_population": {
+        "people": 3,
+        "as_of": "2021-09-01",
+        "source": "district"
+      },
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.656345%2C58.300816&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.300816,57.656345,16z/data=!3m1!1e3"
+      },
+      "notes": "На левом берегу Чусовой, за восточной границей полосы. Не путать с Мульково."
+    },
+    {
+      "name": "Усть-Шалашная",
+      "kind": "деревня",
+      "x": -56348.7,
+      "z": -120.7,
+      "lon": 56.8474999,
+      "lat": 58.2933336,
+      "approximate_radius_m": 350,
+      "nearest": "Успенка",
+      "distance_m": 15584.5,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.8474999%2C58.2933336&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2933336,56.8474999,16z/data=!3m1!1e3"
+      },
+      "notes": "Северо-западнее Косогора на другом участке берега. За пределами контура и всех шести кругов.",
+      "sources": [
+        "ustsh",
+        "ustsh2"
+      ],
+      "relation": "outside"
+    },
+    {
+      "name": "СТ Шалаш",
+      "kind": "садовые участки",
+      "x": -55523.8,
+      "z": -631.5,
+      "lon": 56.8615608,
+      "lat": 58.2979194,
+      "approximate_radius_m": 260,
+      "nearest": "Успенка",
+      "distance_m": 15224.6,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.8615608%2C58.2979194&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2979194,56.8615608,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/way/766611462"
+      },
+      "notes": "За западной границей, у Усть-Шалашной.",
+      "sources": [
+        "south_osm"
+      ],
+      "relation": "outside"
+    },
+    {
+      "name": "Веретье",
+      "kind": "загородный посёлок",
+      "x": -55268.4,
+      "z": 2163.4,
+      "lon": 56.8659143,
+      "lat": 58.2728276,
+      "approximate_radius_m": 450,
+      "nearest": "Успенка",
+      "distance_m": 13453.1,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.8659143%2C58.2728276&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2728276,56.8659143,16z/data=!3m1!1e3"
+      },
+      "notes": "На полуострове рядом с Усть-Шалашной, западнее контура. Усадьбы на северном подъезде к Косогору расположены восточнее.",
+      "sources": [
+        "veretie",
+        "vergeo"
+      ],
+      "relation": "outside"
+    },
+    {
+      "name": "Шалашная",
+      "kind": "деревня",
+      "x": -52579.2,
+      "z": -922.1,
+      "lon": 56.9117529,
+      "lat": 58.3005285,
+      "approximate_radius_m": 250,
+      "nearest": "Успенка",
+      "distance_m": 13247.5,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.9117529%2C58.3005285&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3005285,56.9117529,16z/data=!3m1!1e3"
+      },
+      "notes": "За западным контуром. Отдельная деревня в Чусовском округе.",
+      "sources": [
+        "charter",
+        "status"
+      ],
+      "relation": "outside"
+    },
+    {
+      "name": "Вереинский",
+      "kind": "посёлок разъезда",
+      "x": -13830.5,
+      "z": 10413.8,
+      "lon": 57.5722502,
+      "lat": 58.1987579,
+      "approximate_radius_m": 250,
+      "nearest": "Никифорово",
+      "distance_m": 22331.5,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.5722502%2C58.1987579&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1987579,57.5722502,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8309768",
+        "osm": "https://www.openstreetmap.org/node/671268287"
+      },
+      "notes": "За восточной границей добавленной дороги. Отличается от деревни Вереино.",
+      "sources": [
+        "charter",
+        "status",
+        "geonames",
+        "south_osm"
+      ],
+      "geonames_id": 8309768,
+      "relation": "outside"
+    }
+  ],
+  "tracts": [
+    {
+      "name": "Поддувалье",
+      "kind": "урочище",
+      "lon": 57.624602,
+      "lat": 58.325116,
+      "x": -10759.2,
+      "z": -3660.8,
+      "approximate_radius_m": 55,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.624602%2C58.325116&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.325116,57.624602,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "podduvalye",
+        "yamap"
+      ],
+      "notes": "Современная адресная привязка по комплексу «Ермак», территория Урочище Поддувалье, 1. Координаты у кафе."
+    },
+    {
+      "name": "Верхняя Шалашная",
+      "kind": "урочище",
+      "lon": 57.0437,
+      "lat": 58.3557,
+      "x": -44838.4,
+      "z": -7067.5,
+      "approximate_radius_m": 300,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0437%2C58.3557&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3557,57.0437,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O055"
+      ],
+      "notes": "На историческом листе «ур. Верх. Шалашная» возле развалин на лесовозной дороге."
+    },
+    {
+      "name": "Бараки Верх. Усолки",
+      "kind": "урочище",
+      "lon": 57.105,
+      "lat": 58.338,
+      "x": -41242.2,
+      "z": -5096.0,
+      "approximate_radius_m": 550,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.105%2C58.338&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.338,57.105,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O055"
+      ],
+      "notes": "В верхней части Усолки. На листе подпись сокращена."
+    },
+    {
+      "name": "Старый Куб",
+      "kind": "урочище",
+      "lon": 57.379,
+      "lat": 58.384,
+      "x": -25167.7,
+      "z": -10219.8,
+      "approximate_radius_m": 480,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.379%2C58.384&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.384,57.379,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O055"
+      ],
+      "notes": "На листе «ур. Стар. Куб» к востоку от долины Сухана."
+    },
+    {
+      "name": "Плоское",
+      "kind": "урочище",
+      "lon": 57.1232,
+      "lat": 58.3068,
+      "x": -40174.5,
+      "z": -1620.7,
+      "approximate_radius_m": 300,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1232%2C58.3068&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3068,57.1232,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O067",
+        "geonames"
+      ],
+      "geonames_id": 508899,
+      "notes": "У переправы через Усолку."
+    },
+    {
+      "name": "Борисово",
+      "kind": "урочище",
+      "lon": 57.1202,
+      "lat": 58.2639,
+      "x": -40350.5,
+      "z": 3157.8,
+      "approximate_radius_m": 300,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1202%2C58.2639&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2639,57.1202,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O067",
+        "geonames"
+      ],
+      "geonames_id": 8061462,
+      "notes": "Обособленная поляна к северу от Андрюково. Одноимённая жилая деревня значительно восточнее."
+    },
+    {
+      "name": "Волчата",
+      "kind": "урочище",
+      "lon": 57.081,
+      "lat": 58.2584,
+      "x": -42650.2,
+      "z": 3770.4,
+      "approximate_radius_m": 300,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.081%2C58.2584&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2584,57.081,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O067",
+        "geonames"
+      ],
+      "geonames_id": 472848,
+      "notes": "К западу от долины Усолки."
+    },
+    {
+      "name": "Южаковка",
+      "kind": "урочище",
+      "lon": 57.2942,
+      "lat": 58.2705,
+      "x": -30142.6,
+      "z": 2422.7,
+      "approximate_radius_m": 470,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2942%2C58.2705&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2705,57.2942,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O067"
+      ],
+      "notes": "Западнее Шушпанки в долине одноимённой речки."
+    },
+    {
+      "name": "Северуха",
+      "kind": "урочище",
+      "lon": 57.3595,
+      "lat": 58.3104,
+      "x": -26311.7,
+      "z": -2021.7,
+      "approximate_radius_m": 530,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.3595%2C58.3104&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3104,57.3595,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O067"
+      ],
+      "notes": "К северо-востоку от деревни Шушпанка, у Северухи."
+    },
+    {
+      "name": "Луговая Шушпанка",
+      "kind": "урочище",
+      "lon": 57.351,
+      "lat": 58.2357,
+      "x": -26810.4,
+      "z": 6298.9,
+      "approximate_radius_m": 650,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.351%2C58.2357&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2357,57.351,15z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.351%2C58.2357%2C16"
+      },
+      "sources": [
+        "O067",
+        "w1431",
+        "w13192"
+      ],
+      "notes": "Низина к северо-востоку от Центрального. На старом листе обозначено урочище, на снимках лес и заболоченные прогалины.",
+      "nearest": "Никифорово",
+      "distance_m": 9929.1,
+      "within_10_km": true
+    },
+    {
+      "name": "Малый Брусун",
+      "kind": "урочище",
+      "lon": 57.599,
+      "lat": 58.3352,
+      "x": -12261.2,
+      "z": -4784.1,
+      "approximate_radius_m": 450,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.599%2C58.3352&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3352,57.599,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O056",
+        "geonames"
+      ],
+      "geonames_id": 530252,
+      "notes": "На старом листе южнее деревни Брусун, у излучины малой реки."
+    },
+    {
+      "name": "Степковка",
+      "kind": "урочище",
+      "lon": 57.5475,
+      "lat": 58.2985,
+      "x": -15282.5,
+      "z": -696.2,
+      "approximate_radius_m": 480,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.5475%2C58.2985&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2985,57.5475,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O068"
+      ],
+      "notes": "Между старицей и озером Чёрное, восточнее Копально."
+    },
+    {
+      "name": "Кушма",
+      "kind": "урочище",
+      "lon": 57.0154,
+      "lat": 58.2389,
+      "x": -46498.7,
+      "z": 5942.5,
+      "approximate_radius_m": 530,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0154%2C58.2389&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2389,57.0154,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "google",
+        "geonames"
+      ],
+      "geonames_id": 8061464,
+      "notes": "Точка справочника в низине у ручья. Уточнение современного ДПК существенно западнее по снимкам и карте."
+    },
+    {
+      "name": "Дьяково",
+      "kind": "урочище",
+      "x": -43900,
+      "z": 6550,
+      "lon": 57.059696,
+      "lat": 58.233446,
+      "approximate_radius_m": 650,
+      "nearest": "Успенка",
+      "distance_m": 2249.4,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.059696%2C58.233446&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.233446,57.059696,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/563832",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.059696%2C58.233446%2C17"
+      },
+      "notes": "У брода в долине ручья. При сопоставлении подписи и точки GeoNames видны опушка, луг и посевы. На доступных снимках отдельных дворов не различить.",
+      "sources": [
+        "O067",
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 563832
+    },
+    {
+      "name": "Замельничное",
+      "kind": "урочище",
+      "x": -45780.9,
+      "z": 7355.8,
+      "lon": 57.0276349,
+      "lat": 58.2262118,
+      "approximate_radius_m": 450,
+      "nearest": "Успенка",
+      "distance_m": 2642.1,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0276349%2C58.2262118&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2262118,57.0276349,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.0276349%2C58.2262118%2C17"
+      },
+      "notes": "Поле и край леса у долины речки Вилижной. Устойчивых очертаний дворов нет.",
+      "sources": [
+        "O067",
+        "w1431",
+        "w13192"
+      ]
+    },
+    {
+      "name": "Пахотки",
+      "kind": "урочище",
+      "x": -46340,
+      "z": 8415,
+      "lon": 57.0181047,
+      "lat": 58.2167026,
+      "approximate_radius_m": 500,
+      "nearest": "Успенка",
+      "distance_m": 2812.3,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0181047%2C58.2167026&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2167026,57.0181047,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8061465",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.0181047%2C58.2167026%2C17"
+      },
+      "notes": "На листе O-40-067 подпись западнее Вилижной. На снимках поляна и просека, крыши не различимы.",
+      "sources": [
+        "O067",
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 8061465
+    },
+    {
+      "name": "Верхние Пеньки",
+      "kind": "урочище",
+      "x": -46132.5,
+      "z": 15013.1,
+      "lon": 57.0216416,
+      "lat": 58.1574668,
+      "approximate_radius_m": 450,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 5198.0,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0216416%2C58.1574668&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1574668,57.0216416,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.0216416%2C58.1574668%2C17"
+      },
+      "notes": "Выше современной деревни Пеньки. Остались зарастающий луг и колеи.",
+      "sources": [
+        "O067",
+        "w1431",
+        "w13192"
+      ]
+    },
+    {
+      "name": "Шаргино",
+      "kind": "урочище",
+      "x": -37214.0,
+      "z": 13340.4,
+      "lon": 57.1736632,
+      "lat": 58.1724838,
+      "approximate_radius_m": 450,
+      "nearest": "Никифорово",
+      "distance_m": 3821.5,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1736632%2C58.1724838&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1724838,57.1736632,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.1736632%2C58.1724838%2C17"
+      },
+      "notes": "К северу от Заболотья у дороги через поля. Сохранившейся группы домов не видно.",
+      "sources": [
+        "O067",
+        "w1431",
+        "w13192"
+      ]
+    },
+    {
+      "name": "Среднее Попово",
+      "kind": "урочище",
+      "x": -32684.5,
+      "z": 11650.0,
+      "lon": 57.2508715,
+      "lat": 58.1876597,
+      "approximate_radius_m": 450,
+      "nearest": "Никифорово",
+      "distance_m": 3990.9,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2508715%2C58.1876597&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1876597,57.2508715,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.2508715%2C58.1876597%2C17"
+      },
+      "notes": "Между дорогой и рекой к юго-западу от Попово. Поля, небольшая долина, подъезд к броду.",
+      "sources": [
+        "O067",
+        "w1431",
+        "w13192"
+      ]
+    },
+    {
+      "name": "Мурашово",
+      "kind": "урочище",
+      "x": -30158.9,
+      "z": 15274.1,
+      "lon": 57.293922,
+      "lat": 58.1551236,
+      "approximate_radius_m": 450,
+      "nearest": "Никифорово",
+      "distance_m": 8203.3,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.293922%2C58.1551236&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1551236,57.293922,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.293922%2C58.1551236%2C17"
+      },
+      "notes": "К северу от Байкалово. На снимках видны поля и долина водотока.",
+      "sources": [
+        "O067",
+        "w1431",
+        "w13192"
+      ]
+    },
+    {
+      "name": "Пальники",
+      "kind": "урочище",
+      "x": -34698.4,
+      "z": 21162.4,
+      "lon": 57.2165433,
+      "lat": 58.1022601,
+      "approximate_radius_m": 800,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 9695.6,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2165433%2C58.1022601&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1022601,57.2165433,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8061492",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.2165433%2C58.1022601%2C17"
+      },
+      "notes": "Подпись на западной части старых полей южнее железной дороги. Справочная точка GeoNames дальше на восток и вне круга. На снимках видны зарастающие поля.",
+      "sources": [
+        "O067",
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 8061492
+    },
+    {
+      "name": "Большакова Гора",
+      "kind": "урочище",
+      "x": -34526.1,
+      "z": 22248.0,
+      "lon": 57.2194802,
+      "lat": 58.0925139,
+      "approximate_radius_m": 550,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 10643.4,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2194802%2C58.0925139&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.0925139,57.2194802,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.2194802%2C58.0925139%2C17"
+      },
+      "notes": "У южной границы участка, к югу от Пальников. У дороги луг и пруд, отдельных дворов не видно.",
+      "sources": [
+        "O067",
+        "w1431",
+        "w13192"
+      ]
+    }
+  ],
+  "former": [
+    {
+      "name": "Чесноково",
+      "kind": "бывшая деревня",
+      "x": -39318.9,
+      "z": 7121.7,
+      "lon": 57.1377839,
+      "lat": 58.2283135,
+      "approximate_radius_m": 250,
+      "nearest": "Глазуново",
+      "distance_m": 604.6,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1377839%2C58.2283135&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2283135,57.1377839,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8061412",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.1377839%2C58.2283135%2C17"
+      },
+      "notes": "На восточном берегу Усолки напротив Глазуново. На съёмках 2012 и 2023 годов видны поляна, полосы кустарника и колеи. Светлые пятна на поле не имеют контура сохранившейся крыши.",
+      "sources": [
+        "perm82",
+        "O067",
+        "geonames",
+        "w1431",
+        "w239",
+        "w13192"
+      ],
+      "geonames_id": 8061412
+    },
+    {
+      "name": "Бобровка",
+      "kind": "упразднённый посёлок",
+      "lon": 57.2965,
+      "lat": 58.3143,
+      "x": -30007.7,
+      "z": -2456.1,
+      "approximate_radius_m": 300,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2965%2C58.3143&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3143,57.2965,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O067",
+        "closure",
+        "google",
+        "geonames"
+      ],
+      "geonames_id": 856494,
+      "notes": "Никифоровский сельсовет, на старой лесной дороге. Упразднён в 2000 году, теперь лес. Одноимённый современный посёлок находится севернее карты."
+    },
+    {
+      "name": "Брусун",
+      "kind": "упразднённый посёлок",
+      "lon": 57.5478,
+      "lat": 58.3485,
+      "x": -15264.9,
+      "z": -6265.5,
+      "approximate_radius_m": 300,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.5478%2C58.3485&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3485,57.5478,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O056",
+        "closure",
+        "google",
+        "geonames"
+      ],
+      "geonames_id": 573829,
+      "notes": "Площадка у бывших мастерских, сейчас лес и просветы. В 2000 году упразднён посёлок, одноимённая деревня восточнее сохранилась."
+    },
+    {
+      "name": "Куб",
+      "kind": "бывший посёлок",
+      "lon": 57.3182,
+      "lat": 58.3596,
+      "x": -28734.6,
+      "z": -7501.9,
+      "approximate_radius_m": 300,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.3182%2C58.3596&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3596,57.3182,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O055",
+        "google",
+        "geonames"
+      ],
+      "geonames_id": 540085,
+      "notes": "На старом листе нежилой у долины Сухана, на снимке лес."
+    },
+    {
+      "name": "Сычи",
+      "kind": "бывшая деревня",
+      "x": -38511,
+      "z": 4983,
+      "lon": 57.151555,
+      "lat": 58.2475141,
+      "approximate_radius_m": 25,
+      "nearest": "Андрюково",
+      "distance_m": 1365.8,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.151555%2C58.2475141&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2475141,57.151555,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8061468",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=239&mapCenter=57.151555%2C58.2475141%2C17"
+      },
+      "notes": "Двор на опушке виден на съёмке 28.06.2012 и 22.08.2016. Светлая крыша и поворот заезда с востока. На снимке 31.07.2023 видна площадка на месте дома.",
+      "sources": [
+        "perm82",
+        "O067",
+        "google",
+        "geonames",
+        "w239",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 8061468,
+      "extent_xz": [
+        -38525,
+        4966,
+        -38435,
+        5018
+      ],
+      "parts": [
+        {
+          "name": "Двор по съёмке 22.08.2016",
+          "x": -38511,
+          "z": 4983,
+          "lon": 57.151555,
+          "lat": 58.2475141,
+          "source": "w239"
+        }
+      ]
+    },
+    {
+      "name": "Голубята",
+      "kind": "историческая часть поселения",
+      "x": -39981,
+      "z": 5750,
+      "lon": 57.1264979,
+      "lat": 58.2406282,
+      "approximate_radius_m": 210,
+      "nearest": "Андрюково",
+      "distance_m": 363.1,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1264979%2C58.2406282&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2406282,57.1264979,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8061411",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.1264979%2C58.2406282%2C17"
+      },
+      "notes": "В справочнике 1982 года отдельная деревня. Сохранившиеся дворы относятся к западной группе у Андрюково. Точка GeoNames смещена к ядру Андрюково.",
+      "sources": [
+        "perm82",
+        "O067",
+        "google",
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 8061411,
+      "extent_xz": [
+        -40040,
+        5660,
+        -39715,
+        5815
+      ]
+    },
+    {
+      "name": "Боярка",
+      "kind": "бывшая деревня",
+      "lon": 57.4121,
+      "lat": 58.2806,
+      "x": -23225.9,
+      "z": 1297.7,
+      "approximate_radius_m": 300,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.4121%2C58.2806&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2806,57.4121,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O067",
+        "google",
+        "geonames"
+      ],
+      "geonames_id": 8309764,
+      "notes": "У тракта западнее Мохнутино. На старом листе уже нежилая."
+    },
+    {
+      "name": "Остров",
+      "kind": "историческая деревня",
+      "lon": 57.486,
+      "lat": 58.2811,
+      "x": -18890.5,
+      "z": 1242.0,
+      "approximate_radius_m": 300,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.486%2C58.2811&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2811,57.486,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O067",
+        "google",
+        "geonames"
+      ],
+      "geonames_id": 8061480,
+      "notes": "Поле на противоположном от Борисово берегу, плотной застройки на снимке нет."
+    },
+    {
+      "name": "Казённая",
+      "kind": "историческая точка",
+      "lon": 57.636,
+      "lat": 58.3152,
+      "x": -10090.6,
+      "z": -2556.3,
+      "approximate_radius_m": 240,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.636%2C58.3152&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.3152,57.636,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O068"
+      ],
+      "notes": "На старом листе «Казенная (нежил.)», рядом с современной хозяйственной площадкой Мичурино."
+    },
+    {
+      "name": "Камсплав",
+      "kind": "упразднённый посёлок",
+      "x": -27803.1,
+      "z": 9578.0,
+      "lon": 57.3340781,
+      "lat": 58.2062615,
+      "approximate_radius_m": 250,
+      "nearest": "Никифорово",
+      "distance_m": 8347.0,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.3340781%2C58.2062615&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2062615,57.3340781,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8061477",
+        "osm": "https://www.openstreetmap.org/node/671763554",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.3340781%2C58.2062615%2C17"
+      },
+      "notes": "Лесосплавной посёлок. Исключён из перечня в 2011 году. На одной архивной мозаике к западу от центра различимы два двора съёмки июля 2007 года и третий на соседнем зимнем участке февраля 2005 года.",
+      "sources": [
+        "O067",
+        "perm82",
+        "kam_law",
+        "kam_mem",
+        "geonames",
+        "south_osm",
+        "w1431",
+        "w239",
+        "w13192"
+      ],
+      "geonames_id": 8061477,
+      "extent_xz": [
+        -28256,
+        9199.7,
+        -27563.5,
+        9951.5
+      ],
+      "parts": [
+        {
+          "name": "Западный двор",
+          "x": -28107,
+          "z": 9255,
+          "lon": 57.328898,
+          "lat": 58.2091613,
+          "source": "w1431",
+          "date": "2007-07-13"
+        },
+        {
+          "name": "Следующий двор",
+          "x": -28055,
+          "z": 9300,
+          "lon": 57.3297843,
+          "lat": 58.2087573,
+          "source": "w1431",
+          "date": "2007-07-13"
+        },
+        {
+          "name": "Отдельный двор с оградой",
+          "x": -27933,
+          "z": 9412,
+          "lon": 57.3318639,
+          "lat": 58.2077518,
+          "source": "w1431",
+          "date": "2005-02-20"
+        }
+      ]
+    },
+    {
+      "name": "Сангородок",
+      "kind": "историческая часть застройки",
+      "x": -28470,
+      "z": 8820,
+      "lon": 57.3227104,
+      "lat": 58.2130666,
+      "approximate_radius_m": 500,
+      "nearest": "Никифорово",
+      "distance_m": 7726.5,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.3227104%2C58.2130666&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2130666,57.3227104,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.3227104%2C58.2130666%2C17"
+      },
+      "notes": "По местным воспоминаниям между Центральным и Камсплавом находились лечебные корпуса и школа. Положение приблизительное. Две поляны у дороги не дают подтверждённых контуров домов.",
+      "sources": [
+        "kam_mem",
+        "w1431",
+        "w239",
+        "w13192"
+      ]
+    },
+    {
+      "name": "Заболотье",
+      "kind": "бывшая деревня",
+      "x": -36817.3,
+      "z": 13941.1,
+      "lon": 57.1804253,
+      "lat": 58.1670909,
+      "approximate_radius_m": 380,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 4249.7,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1804253%2C58.1670909&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1670909,57.1804253,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/way/309699059",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=239&mapCenter=57.1804253%2C58.1670909%2C17"
+      },
+      "notes": "На месте старой подписи по снимкам различимы поле и опушка. Западнее у Казанского источника сохраняются две деревянные постройки. Их кровли видны на снимках и подтверждены наземным фото.",
+      "sources": [
+        "O067",
+        "parishes",
+        "kaz_source",
+        "kaz_photo",
+        "google",
+        "south_osm",
+        "w239",
+        "w13192"
+      ],
+      "parts": [
+        {
+          "name": "Источник Казанской иконы Божией Матери",
+          "x": -37129,
+          "z": 13870,
+          "lon": 57.1751121,
+          "lat": 58.1677292,
+          "source": "kaz_photo",
+          "extent_xz": [
+            -37139,
+            13858,
+            -37121,
+            13879
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Малышата",
+      "kind": "бывшая деревня",
+      "x": -23610.1,
+      "z": 8157.7,
+      "lon": 57.4055505,
+      "lat": 58.2190125,
+      "approximate_radius_m": 230,
+      "nearest": "Никифорово",
+      "distance_m": 12630.4,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.4055505%2C58.2190125&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2190125,57.4055505,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/530334",
+        "osm": "https://www.openstreetmap.org/node/671763565",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.4055505%2C58.2190125%2C17"
+      },
+      "notes": "К западу от Вереино, за пределами 10 км. На зимней съёмке 20.02.2005 видны ограды и группы дворов у берега и в глубине. На 30.07.2023 часть строений сохраняется.",
+      "sources": [
+        "O067",
+        "perm82",
+        "mal_old",
+        "charter",
+        "geonames",
+        "south_osm",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 530334,
+      "extent_xz": [
+        -23900,
+        7820,
+        -23240,
+        8440
+      ],
+      "parts": [
+        {
+          "name": "У реки",
+          "x": -23378,
+          "z": 7915,
+          "lon": 57.4095068,
+          "lat": 58.2211914
+        },
+        {
+          "name": "Западные дворы",
+          "x": -23795,
+          "z": 8250,
+          "lon": 57.4023988,
+          "lat": 58.2181839
+        },
+        {
+          "name": "У дороги",
+          "x": -23400,
+          "z": 8195,
+          "lon": 57.4091318,
+          "lat": 58.2186777
+        },
+        {
+          "name": "К южной опушке",
+          "x": -23565,
+          "z": 8407,
+          "lon": 57.4063193,
+          "lat": 58.2167744
+        }
+      ]
+    },
+    {
+      "name": "Зуевка",
+      "kind": "бывшая деревня",
+      "x": -22141,
+      "z": 7052.8,
+      "lon": 57.4305923,
+      "lat": 58.228932,
+      "approximate_radius_m": 230,
+      "nearest": "Никифорово",
+      "distance_m": 14251.0,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.4305923%2C58.228932&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.228932,57.4305923,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8061478",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.4305923%2C58.228932%2C17"
+      },
+      "notes": "На листе O-40-067 севернее Вереино отмечена как нежилая. На доступных снимках луг, дорога у берега, перелесок. Сохранившиеся дома южнее относятся к Вереино.",
+      "sources": [
+        "O067",
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 8061478
+    },
+    {
+      "name": "Карасье",
+      "kind": "бывшая деревня",
+      "x": -50494.5,
+      "z": -196.4,
+      "lon": 56.9472885,
+      "lat": 58.2940132,
+      "approximate_radius_m": 350,
+      "nearest": "Успенка",
+      "distance_m": 11342.6,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=56.9472885%2C58.2940132&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2940132,56.9472885,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/552695",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=56.9466834%2C58.2928425%2C17"
+      },
+      "notes": "У Шалашной к северу от Косогора. На листе O-40-066 указано как нежилое. В марте 2007 и июле 2023 года в окрестностях старых дворов видны группы деревьев на поляне. Крыши домов по снимкам не подтверждены.",
+      "sources": [
+        "O066",
+        "geonames",
+        "w1431",
+        "w239",
+        "w13192"
+      ],
+      "geonames_id": 552695
+    }
+  ],
+  "unconfirmed": [
+    {
+      "name": "Елтышева",
+      "kind": "только справочная точка",
+      "lon": 57.13333,
+      "lat": 58.25,
+      "x": -39580.2,
+      "z": 4706.1,
+      "approximate_radius_m": 1200,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.13333%2C58.25&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.25,57.13333,15z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.13333%2C58.25%2C16"
+      },
+      "sources": [
+        "O067",
+        "geonames",
+        "w1431",
+        "w13192",
+        "parishes"
+      ],
+      "geonames_id": 467637,
+      "notes": "В приходской сводке указано Елтышево. Справочная точка Yeltysheva округлена до минуты, на снимках поля и колея.",
+      "nearest": "Андрюково",
+      "distance_m": 1075.8,
+      "within_10_km": true
+    },
+    {
+      "name": "Романовичи",
+      "kind": "только справочная точка",
+      "lon": 57.16667,
+      "lat": 58.26667,
+      "x": -37624.3,
+      "z": 2849.3,
+      "approximate_radius_m": 1200,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.16667%2C58.26667&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.26667,57.16667,15z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.16667%2C58.26667%2C16"
+      },
+      "sources": [
+        "O067",
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 501480,
+      "notes": "Округлённая справочная точка. На доступных снимках лес с небольшими прогалинами, признаков отдельной застройки не видно.",
+      "nearest": "Андрюково",
+      "distance_m": 3546.3,
+      "within_10_km": true
+    },
+    {
+      "name": "Куимово",
+      "kind": "только справочная точка",
+      "lon": 57.05,
+      "lat": 58.35,
+      "x": -44468.8,
+      "z": -6432.6,
+      "approximate_radius_m": 1200,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.05%2C58.35&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.35,57.05,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O055",
+        "geonames"
+      ],
+      "geonames_id": 539762,
+      "notes": "Грубая точка у урочища Верхняя Шалашная. Самостоятельного действующего поселения не найдено."
+    },
+    {
+      "name": "Лаки",
+      "kind": "только справочная точка",
+      "lon": 57.63333,
+      "lat": 58.33333,
+      "x": -10247.2,
+      "z": -4575.8,
+      "approximate_radius_m": 1200,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.63333%2C58.33333&z=15&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.33333,57.63333,15z/data=!3m1!1e3"
+      },
+      "sources": [
+        "O056",
+        "O068",
+        "geonames"
+      ],
+      "geonames_id": 537109,
+      "notes": "Грубая точка до целой минуты. На картах полоса леса у дороги."
+    },
+    {
+      "name": "Спирята",
+      "kind": "справочная точка",
+      "x": -37624.3,
+      "z": 8418.6,
+      "lon": 57.1666694,
+      "lat": 58.2166703,
+      "approximate_radius_m": 1200,
+      "nearest": "Брагино",
+      "distance_m": 976.1,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1666694%2C58.2166703&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2166703,57.1666694,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/489674",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.1666694%2C58.2166703%2C17"
+      },
+      "notes": "Координаты GeoNames округлены до минуты. На месте роща и поля. Отдельный современный объект у трассы восточнее не подтверждает границы деревни.",
+      "sources": [
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 489674
+    },
+    {
+      "name": "Рассохи",
+      "kind": "справочная точка",
+      "x": -36646.9,
+      "z": 8418.6,
+      "lon": 57.1833298,
+      "lat": 58.2166703,
+      "approximate_radius_m": 1200,
+      "nearest": "Никифорово",
+      "distance_m": 1346.7,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1833298%2C58.2166703&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2166703,57.1833298,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/502776",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.1833298%2C58.2166703%2C17"
+      },
+      "notes": "Координаты округлены до минуты. В приходской сводке встречается вариант «Россохи». На снимках у справочной точки видны поля, сельскохозяйственные площадки и лес.",
+      "sources": [
+        "parishes",
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 502776
+    },
+    {
+      "name": "Марково",
+      "kind": "справочная точка",
+      "x": -35668.9,
+      "z": 6562.9,
+      "lon": 57.2000005,
+      "lat": 58.2333302,
+      "approximate_radius_m": 1200,
+      "nearest": "Никифорово",
+      "distance_m": 3144.1,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2000005%2C58.2333302&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2333302,57.2000005,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/529104",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.2000005%2C58.2333302%2C17"
+      },
+      "notes": "Координаты округлены до минуты. В приходской сводке встречается название «Маркова». У точки лес и небольшая прогалина.",
+      "sources": [
+        "parishes",
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 529104
+    },
+    {
+      "name": "Бовина",
+      "kind": "справочная точка",
+      "x": -26869.0,
+      "z": 10275.5,
+      "lon": 57.3500005,
+      "lat": 58.1999996,
+      "approximate_radius_m": 1200,
+      "nearest": "Никифорово",
+      "distance_m": 9300.4,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.3500005%2C58.1999996&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1999996,57.3500005,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/571869",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.3500005%2C58.1999996%2C17"
+      },
+      "notes": "Справочная точка восточнее Камсплава у Чусовой. Отдельная группа дворов по снимкам не подтверждается.",
+      "sources": [
+        "geonames",
+        "w1431",
+        "w13192"
+      ],
+      "geonames_id": 571869
+    }
+  ],
+  "sources": {
+    "podduvalye": {
+      "title": "Гостиница «Ермак» в урочище Поддувалье. Карточка с адресом.",
+      "url": "https://travel.yandex.ru/hotels/perm-krai/ermak-1/"
+    },
+    "GKGN": {
+      "title": "Роскадастр. Реестр АГКГН 202.21 Пермского края на 23.12.2025, стр. 60–61 (Чусовой), 63–65 (Добрянка и соседи)",
+      "url": "https://kadastr.ru/upload/export_kadastr_files/%D0%9F%D0%B5%D1%80%D0%BC%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D1%80%D0%B0%D0%B9_202%D0%BD%D0%BF.pdf#page=60"
+    },
+    "district": {
+      "title": "Населённые пункты Чусовского муниципального округа. Для численности по сёлам и деревням использована опубликованная сводная таблица со ссылкой на муниципальный перечень на 01.09.2021, для рабочего посёлка на Росстат, 01.01.2025.",
+      "url": "https://ru.wikipedia.org/wiki/Чусовской_муниципальный_округ#Населённые_пункты"
+    },
+    "municipal": {
+      "title": "Первичный перечень от 01.09.2021, ссылка из сводной таблицы. Напрямую недоступен.",
+      "url": "https://chusokrug.ru/okrug/perechen-naselennykh-punktov"
+    },
+    "status": {
+      "title": "Приложение к постановлению Правительства Пермского края № 709-п от 10.10.2019, пункты 20.1–20.8, состав бывших муниципальных образований.",
+      "url": "https://base.garant.ru/72842974/a561883a869c3f065f67e98041daebaa/"
+    },
+    "closure": {
+      "title": "Закон Пермской области № 1215-182 от 09.12.2000 об упразднении посёлков Брусун и Бобровка.",
+      "url": "https://base.garant.ru/16107699/"
+    },
+    "kushma": {
+      "title": "ДПК «Экопоселение Кушма». Сведения кооператива.",
+      "url": "https://kushma.ru/about/"
+    },
+    "geonames": {
+      "title": "GeoNames, выгрузка по России RU.zip от 24.12.2026. Справочные точки урочищ и бывших населённых пунктов, не источник действующего статуса.",
+      "url": "https://download.geonames.org/export/dump/",
+      "license": "CC BY 4.0"
+    },
+    "yamap": {
+      "title": "Яндекс Карты. Схема и спутниковая подложка.",
+      "url": "https://yandex.ru/maps/?ll=57.30498%2C58.31331&z=11"
+    },
+    "google": {
+      "title": "Google Maps. Спутниковая подложка.",
+      "url": "https://www.google.com/maps/@58.31331,57.30498,11z/data=!3m1!1e3"
+    },
+    "O054": {
+      "title": "Исторический топографический лист O-40-054, 1:100 000, СК-42.",
+      "url": "https://mapo40.narod.ru/map1/index054.html"
+    },
+    "O055": {
+      "title": "Исторический топографический лист O-40-055, 1:100 000, СК-42.",
+      "url": "https://mapo40.narod.ru/map1/index055.html"
+    },
+    "O056": {
+      "title": "Исторический топографический лист O-40-056, 1:100 000, СК-42.",
+      "url": "https://mapo40.narod.ru/map1/index056.html"
+    },
+    "O066": {
+      "title": "Исторический топографический лист O-40-066, 1:100 000, СК-42.",
+      "url": "https://mapo40.narod.ru/map1/index066.html"
+    },
+    "O067": {
+      "title": "Исторический топографический лист O-40-067, 1:100 000, СК-42.",
+      "url": "https://mapo40.narod.ru/map1/index067.html"
+    },
+    "O068": {
+      "title": "Исторический топографический лист O-40-068, 1:100 000, СК-42.",
+      "url": "https://mapo40.narod.ru/map1/index068.html"
+    },
+    "charter": {
+      "title": "Устав Чусовского муниципального округа. Решение Думы № 182 от 19.02.2026 в редакции от 16.07.2026, статья 2, часть 3.",
+      "url": "https://base.garant.ru/72572941/"
+    },
+    "perm82": {
+      "title": "Пермская область. Административно-территориальное деление. Пермь, 1982. Чусовской район, с. 199–201.",
+      "url": "https://ru.scribd.com/document/1009610516/Пермская-Область-Адм-территориальное-Деление-Пермь-1982"
+    },
+    "kam_law": {
+      "title": "Закон Пермского края № 863-ПК от 07.12.2011, статья 18. Исключение Камсплава из перечня Никифоровского сельского поселения.",
+      "url": "https://base.garant.ru/16173283/a573badcfa856325a7f6c5597efaaedf/"
+    },
+    "mal_old": {
+      "title": "Пермский край. Приказ от 16.02.2015 № Пр-27-07/01-11. Привязка селища у бывшей деревни Малышата и Вереино.",
+      "url": "https://base.garant.ru/32716683/"
+    },
+    "ru_koma": {
+      "title": "Комаришка. Исторические названия на карте и в решениях Чусовской городской Думы.",
+      "url": "https://ru.wikipedia.org/wiki/Комаришка"
+    },
+    "kam_mem": {
+      "title": "Уральский следопыт. Воспоминания о Центральном, Сангородке и Камсплаве.",
+      "url": "https://uralstalker.com/uarch/us/2018/09/46/"
+    },
+    "kaz_source": {
+      "title": "Монастырский вестник. Казанский источник близ бывшей деревни Заболотье.",
+      "url": "https://monasterium.ru/monastyri/svjatiny/svyatoy-istochnik-na-meste-obreteniya-ikony-bozhiey-materi-kazanskaya-verkhne-chusovskaya-kazanskaya/"
+    },
+    "kaz_photo": {
+      "title": "Яндекс Карты. Источник Казанской Божьей Матери. Фотографии и положение построек.",
+      "url": "https://yandex.com/maps/org/istochnik_kazanskoy_bozhyey_materi/229634869613/"
+    },
+    "parishes": {
+      "title": "Чусовская и Калино-Камасинская волости. Сводка названий в приходах. Вспомогательный указатель исторических вариантов написания.",
+      "url": "https://forum.vgd.ru/post/7749/159256/p5042234.htm"
+    },
+    "oldvol": {
+      "title": "Верхнечусовские Городки. История переноса при наполнении водохранилища.",
+      "url": "https://permwaterpilot.ru/vgorodki"
+    },
+    "ustsh": {
+      "title": "Усть-Шалашная. Положение относительно устья Шалашной.",
+      "url": "https://ru.wikipedia.org/wiki/Усть-Шалашная"
+    },
+    "ustsh2": {
+      "title": "Деревня Усть-Шалашная. Координаты справочника.",
+      "url": "https://www.komandirovka.ru/cities/ust-shalashnaya/"
+    },
+    "veretie": {
+      "title": "Расположение резиденции «Веретье» на полуострове у Усть-Шалашной.",
+      "url": "https://lbmgroup.ru/veretie"
+    },
+    "vergeo": {
+      "title": "Веретье. Ориентир по координатам справочной точки.",
+      "url": "https://www.komandirovka.ru/cities/veretje/"
+    },
+    "south_osm": {
+      "title": "Участники OpenStreetMap. Точки, контуры поселений, дороги и железнодорожные объекты.",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0"
+    },
+    "wayback": {
+      "title": "Esri World Imagery Wayback. Дата публикации слоя отличается от даты съёмки.",
+      "url": "https://livingatlas.arcgis.com/wayback/"
+    },
+    "w1431": {
+      "title": "Esri World Imagery Wayback, версия 1431 от 16.09.2015.",
+      "url": "https://www.arcgis.com/home/item.html?id=a07d33935177469d976ce63c185ef81e"
+    },
+    "w239": {
+      "title": "Esri World Imagery Wayback, версия 239 от 29.11.2018.",
+      "url": "https://www.arcgis.com/home/item.html?id=4ddb842700dd40d1979686244837ae19"
+    },
+    "w13192": {
+      "title": "Esri World Imagery Wayback, версия 13192 от 18.12.2025.",
+      "url": "https://www.arcgis.com/home/item.html?id=929ed51e5c11448c8ff82ef637bf42d6"
+    }
+  },
+  "rail": [
+    {
+      "name": "Комарихинская",
+      "kind": "станция",
+      "x": -40342.0,
+      "z": 21763.5,
+      "lon": 57.1203439,
+      "lat": 58.096864,
+      "approximate_radius_m": 90,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 7945.6,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1203439%2C58.096864&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.096864,57.1203439,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/545939",
+        "osm": "https://www.openstreetmap.org/node/6446568519"
+      },
+      "notes": "На северной стороне посёлка Комарихинский.",
+      "sources": [
+        "O067",
+        "geonames",
+        "south_osm"
+      ],
+      "geonames_id": 545939
+    },
+    {
+      "name": "Каменка",
+      "kind": "остановочный пункт",
+      "x": -43733.6,
+      "z": 21711.2,
+      "lon": 57.0625326,
+      "lat": 58.0973333,
+      "approximate_radius_m": 50,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 8300.6,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0625326%2C58.0973333&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.0973333,57.0625326,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8061496",
+        "osm": "https://www.openstreetmap.org/node/914848118"
+      },
+      "notes": "Прежнее название «73 км».",
+      "sources": [
+        "O067",
+        "geonames",
+        "south_osm"
+      ],
+      "geonames_id": 8061496
+    },
+    {
+      "name": "Уралнефть",
+      "kind": "станция",
+      "x": -40988.5,
+      "z": 13248.5,
+      "lon": 57.1093243,
+      "lat": 58.1733091,
+      "approximate_radius_m": 75,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 607.4,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1093243%2C58.1733091&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1733091,57.1093243,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/478842",
+        "osm": "https://www.openstreetmap.org/node/10127313647"
+      },
+      "notes": "В пределах Верхнечусовских Городков.",
+      "sources": [
+        "O067",
+        "geonames",
+        "south_osm"
+      ],
+      "geonames_id": 478842
+    },
+    {
+      "name": "83 км",
+      "kind": "бывший остановочный пункт",
+      "x": -35619,
+      "z": 20726,
+      "lon": 57.2008511,
+      "lat": 58.106178,
+      "approximate_radius_m": 45,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 8771.4,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.2008511%2C58.106178&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.106178,57.2008511,16z/data=!3m1!1e3",
+        "geonames": "https://www.geonames.org/8061491",
+        "osm": "https://www.openstreetmap.org/way/1106759247",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.2008511%2C58.106178%2C17"
+      },
+      "notes": "Небольшой путевой павильон различим к северу от путей на снимке 13.07.2007. На 31.07.2023 видна открытая площадка.",
+      "sources": [
+        "O067",
+        "geonames",
+        "south_osm",
+        "w1431",
+        "w239",
+        "w13192"
+      ],
+      "geonames_id": 8061491
+    },
+    {
+      "name": "Путевой пост 70 км",
+      "kind": "станция",
+      "x": -46090.8,
+      "z": 22741.8,
+      "lon": 57.0223531,
+      "lat": 58.0880812,
+      "approximate_radius_m": 90,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 10212.5,
+      "within_10_km": false,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0223531%2C58.0880812&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.0880812,57.0223531,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/914847873"
+      },
+      "notes": "В пределах южной карты за границей радиуса, западнее Каменки.",
+      "sources": [
+        "O067",
+        "south_osm"
+      ]
+    }
+  ],
+  "checked_sites": [
+    {
+      "name": "Нижний Чусовской городок",
+      "kind": "затопленная историческая застройка",
+      "x": -43004,
+      "z": 9226,
+      "lon": 57.0749689,
+      "lat": 58.2094217,
+      "approximate_radius_m": 700,
+      "nearest": "Успенка",
+      "distance_m": 710.4,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0749689%2C58.2094217&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2094217,57.0749689,16z/data=!3m1!1e3",
+        "osm": "https://www.openstreetmap.org/node/1088994784"
+      },
+      "notes": "Ориентир у памятника Ермаку. При наполнении водохранилища прежняя застройка ушла под воду. Справочная точка GeoNames 521151 восточнее не использована для размещения дворов.",
+      "sources": [
+        "oldvol",
+        "south_osm"
+      ],
+      "relation": "inside"
+    },
+    {
+      "name": "Западная группа у дороги к Шалыгам",
+      "kind": "проверенный участок",
+      "x": -39060,
+      "z": 15344,
+      "lon": 57.142197,
+      "lat": 58.154496,
+      "approximate_radius_m": 300,
+      "nearest": "Верхнечусовские Городки",
+      "distance_m": 2500.7,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.142197%2C58.154496&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.154496,57.142197,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.142197%2C58.154496%2C17"
+      },
+      "notes": "На листе O-40-067 видны отдельные знаки строений. На месте западной группы сегодня поля и кустарники. Сохранившихся крыш в доступном архиве не обнаружено.",
+      "sources": [
+        "O067",
+        "w1431",
+        "w239",
+        "w13192"
+      ],
+      "relation": "inside"
+    },
+    {
+      "name": "Восточнее Кушмы у трассы",
+      "kind": "техническая площадка",
+      "x": -46285,
+      "z": 4760,
+      "lon": 57.0190422,
+      "lat": 58.2495161,
+      "approximate_radius_m": 95,
+      "nearest": "Успенка",
+      "distance_m": 4855.4,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.0190422%2C58.2495161&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2495161,57.0190422,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.0190422%2C58.2495161%2C17"
+      },
+      "notes": "Отдельная огороженная площадка на снимке Google. На более ранних кадрах лес. Оснований учитывать как дачный посёлок нет.",
+      "sources": [
+        "google",
+        "w1431",
+        "w13192"
+      ],
+      "relation": "inside"
+    },
+    {
+      "name": "Рабочая площадка восточнее Сёл",
+      "kind": "технический объект",
+      "x": -32357,
+      "z": 14810,
+      "lon": 57.256454,
+      "lat": 58.1592901,
+      "approximate_radius_m": 70,
+      "nearest": "Никифорово",
+      "distance_m": 6387.7,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.256454%2C58.1592901&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.1592901,57.256454,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.256454%2C58.1592901%2C17"
+      },
+      "notes": "Обособленная площадка у дороги и хозяйственных угодий. На снимках несколько компактных строений в ограде.",
+      "sources": [
+        "w1431",
+        "w239",
+        "w13192"
+      ],
+      "relation": "inside"
+    },
+    {
+      "name": "Поворот к Никифорово",
+      "kind": "придорожная застройка",
+      "x": -37467,
+      "z": 8098,
+      "lon": 57.1693507,
+      "lat": 58.2195485,
+      "approximate_radius_m": 60,
+      "nearest": "Брагино",
+      "distance_m": 1328.5,
+      "within_10_km": true,
+      "maps": {
+        "ym": "https://yandex.ru/maps/?ll=57.1693507%2C58.2195485&z=16&l=sat%2Cskl",
+        "gm": "https://www.google.com/maps/@58.2195485,57.1693507,16z/data=!3m1!1e3",
+        "archive": "https://livingatlas.arcgis.com/wayback/#active=1431&mapCenter=57.1693507%2C58.2195485%2C17"
+      },
+      "notes": "Корпус под красной кровлей у перекрёстка. Принадлежность к историческим Спирятам не установлена.",
+      "sources": [
+        "w1431",
+        "w13192"
+      ],
+      "relation": "inside"
+    }
+  ],
+  "observations": {
+    "Сычи": [
+      {
+        "source": "w1431",
+        "acquired": "2012-06-28",
+        "tic_m": 0.5,
+        "longitude": 57.1515721,
+        "latitude": 58.247559,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6362083.9033214515%2C8019502.74095096&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/17/39306/86344"
+      },
+      {
+        "source": "w239",
+        "acquired": "2016-08-22",
+        "tic_m": 0.31,
+        "longitude": 57.1515721,
+        "latitude": 58.247559,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2018_r16/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=57.1515721%2C58.247559&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/239/17/39306/86344"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.1515721,
+        "latitude": 58.247559,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6362083.9033214515%2C8019502.74095096&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/17/39306/86344"
+      }
+    ],
+    "Малышата": [
+      {
+        "source": "w1431",
+        "acquired": "2005-02-20",
+        "tic_m": 1,
+        "longitude": 57.4061659,
+        "latitude": 58.2167924,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6390425.15549263%2C8012997.398542222&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/16/19664/43218"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-30",
+        "tic_m": 0.31,
+        "longitude": 57.4061659,
+        "latitude": 58.2167924,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6390425.15549263%2C8012997.398542222&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/16/19664/43218"
+      }
+    ],
+    "Камсплав, западный участок": [
+      {
+        "source": "w1431",
+        "acquired": "2007-07-13",
+        "tic_m": 1,
+        "longitude": 57.328898,
+        "latitude": 58.2091613,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6381823.732211163%2C8011384.738387761&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/17/39333/86408"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.328898,
+        "latitude": 58.2091613,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6381823.732211163%2C8011384.738387761&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/17/39333/86408"
+      }
+    ],
+    "Камсплав, юго-восточный участок": [
+      {
+        "source": "w1431",
+        "acquired": "2005-02-20",
+        "tic_m": 1,
+        "longitude": 57.3318639,
+        "latitude": 58.2077518,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6382153.8946888605%2C8011086.910401519&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/17/39334/86409"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.3318639,
+        "latitude": 58.2077518,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6382153.8946888605%2C8011086.910401519&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/17/39334/86409"
+      }
+    ],
+    "Зуевка": [
+      {
+        "source": "w1431",
+        "acquired": "2005-02-20",
+        "tic_m": 1,
+        "longitude": 57.431598,
+        "latitude": 58.2300973,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6393256.243914042%2C8015809.917073397&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/16/19659/43223"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-30",
+        "tic_m": 0.31,
+        "longitude": 57.431598,
+        "latitude": 58.2300973,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6393256.243914042%2C8015809.917073397&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/16/19659/43223"
+      }
+    ],
+    "Чесноково": [
+      {
+        "source": "w1431",
+        "acquired": "2012-06-28",
+        "tic_m": 0.5,
+        "longitude": 57.1384469,
+        "latitude": 58.229002,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6360622.812741095%2C8015578.342129076&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/17/39319/86339"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.1384469,
+        "latitude": 58.229002,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6360622.812741095%2C8015578.342129076&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/17/39319/86339"
+      }
+    ],
+    "Новая у Брагино": [
+      {
+        "source": "w1431",
+        "acquired": "2012-06-28",
+        "tic_m": 0.5,
+        "longitude": 57.1458618,
+        "latitude": 58.2079134,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6361448.235633263%2C8011121.055954539&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/16/19667/43171"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.1458618,
+        "latitude": 58.2079134,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6361448.235633263%2C8011121.055954539&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/16/19667/43171"
+      }
+    ],
+    "Между Центральным и Камсплавом": [
+      {
+        "source": "w1431",
+        "acquired": "2007-07-13",
+        "tic_m": 1,
+        "longitude": 57.3208354,
+        "latitude": 58.2151494,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6380926.207684818%2C8012650.158423904&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/17/39329/86405"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.3208354,
+        "latitude": 58.2151494,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6380926.207684818%2C8012650.158423904&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/17/39329/86405"
+      }
+    ],
+    "Источник у Заболотья": [
+      {
+        "source": "w1431",
+        "acquired": "2007-07-13",
+        "tic_m": 1,
+        "longitude": 57.1751121,
+        "latitude": 58.1677292,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6364704.364134361%2C8002635.045599684&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/17/39362/86352"
+      },
+      {
+        "source": "w239",
+        "acquired": "2016-08-22",
+        "tic_m": 0.31,
+        "longitude": 57.1751121,
+        "latitude": 58.1677292,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2018_r16/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6364704.364134361%2C8002635.045599684&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/239/17/39362/86352"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.1751121,
+        "latitude": 58.1677292,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6364704.364134361%2C8002635.045599684&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/17/39362/86352"
+      }
+    ],
+    "Черемшанка": [
+      {
+        "source": "w1431",
+        "acquired": "2007-03-12",
+        "tic_m": 1,
+        "longitude": 56.9627063,
+        "latitude": 58.1453029,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6341059.458640114%2C7997903.276696303&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/16/19688/43137"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2021-07-09",
+        "tic_m": 0.5,
+        "longitude": 56.9627063,
+        "latitude": 58.1453029,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6341059.458640114%2C7997903.276696303&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/16/19688/43137"
+      }
+    ],
+    "Голубята": [
+      {
+        "source": "w1431",
+        "acquired": "2012-06-28",
+        "tic_m": 0.5,
+        "longitude": 57.1264979,
+        "latitude": 58.2406282,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6359292.6561457915%2C8018036.788427957&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/16/19655/43167"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.1264979,
+        "latitude": 58.2406282,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6359292.6561457915%2C8018036.788427957&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/16/19655/43167"
+      }
+    ],
+    "СНТ Берег": [
+      {
+        "source": "w1431",
+        "acquired": "2012-06-28",
+        "tic_m": 0.5,
+        "longitude": 57.0881111,
+        "latitude": 58.2167924,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6355019.457117203%2C8012997.398542222&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/16/19664/43160"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.0881111,
+        "latitude": 58.2167924,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6355019.457117203%2C8012997.398542222&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/16/19664/43160"
+      }
+    ],
+    "83 км": [
+      {
+        "source": "w1431",
+        "acquired": "2007-07-13",
+        "tic_m": 1,
+        "longitude": 57.2008511,
+        "latitude": 58.106178,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6367569.61650749%2C7989655.368821207&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/17/39404/86362"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 57.2008511,
+        "latitude": 58.106178,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6367569.61650749%2C7989655.368821207&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/17/39404/86362"
+      }
+    ],
+    "Карасье": [
+      {
+        "source": "w1431",
+        "acquired": "2007-03-12",
+        "tic_m": 1,
+        "longitude": 56.9466834,
+        "latitude": 58.2928425,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2015_r15/MapServer/6/query?f=json&geometryType=esriGeometryPoint&geometry=6339275.79757133%2C8029087.836967282&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/1431/17/39275/86269"
+      },
+      {
+        "source": "w13192",
+        "acquired": "2023-07-31",
+        "tic_m": 0.46,
+        "longitude": 56.9466834,
+        "latitude": 58.2928425,
+        "metadata": "https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2025_r12/MapServer/5/query?f=json&geometryType=esriGeometryPoint&geometry=6339275.79757133%2C8029087.836967282&inSR=3857&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=%2A",
+        "tile": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13192/17/39275/86269"
+      }
+    ]
+  }
+}

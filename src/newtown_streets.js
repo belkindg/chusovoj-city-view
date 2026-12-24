@@ -3,6 +3,8 @@ import plan from './newtown_streets.json';
 import { roadFinishes } from './newtown_streets_surface.js';
 import { streetEdges } from './newtown_streets_edges.js';
 import { outsideCrossingMasks } from './earthworks.js';
+import {mallLayout} from './komm_boulevard.js';
+import { kommPassages } from './komm_entries_roads.js';
 
 // New Town. Road axes and pavement outlines come from the same prepared OSM
 // snapshot as city.paving, including the small driveway corrections. The new
@@ -71,6 +73,8 @@ export function newtownStreetLayout(data){
   const strips=rows.slice(1).map((_,i)=>[north[i],north[i+1],south[i+1],south[i]]);
   const margins=rows.slice(1).map((_,i)=>strips[i].map(([x,z],j)=>[x,z+(j<2?-1.6:1.6)]));
   const encode=points=>Buffer.from(new Float32Array(points).buffer).toString('base64');
+  kommPassages(data,encode,outsideCrossingMasks);
+  mallLayout(data,encode,outsideCrossingMasks);
   for(const tile of data.paving){
     if(!tile[2])continue;
     // A paving tile fits into 12 x 12 terrain grid cells, i.e. 216 m.
@@ -109,6 +113,8 @@ export function newtownStreetLayout(data){
   const posts=[[474.1,3118.67],[511.28,3120.04],[561,3121.98],[590.78,3123.16],[626.77,3124.54],[664.5,3125.97]];
   for(const post of data.streetLamps||[]){
     const [x,z]=post;
+    // Keep the span attached, but take its end mast out of the СОК boarding area.
+    if(x===-430.85&&z===2240.77)post.splice(0,2,-435.68,2226.54);
     const i=[511.28,547.26,590.78,626.77].indexOf(x);
     if(z>3133&&z<3141&&i!==-1)post.splice(0,3,...posts[i+1],-1.609);
   }

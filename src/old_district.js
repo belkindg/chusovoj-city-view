@@ -1,4 +1,5 @@
 import { cornerHouse,cornerId } from './newtown_yunosti_corner.js';
+import valley from './arkhipovka.json';
 import estates from './city_estates.json';
 import * as THREE from 'three';
 import entries from './old_district.json';
@@ -22,7 +23,7 @@ export function oldDistrict(scene,ground,{Triangles,collision}){
   const materials=finishes(),cells=new Map(),near=new Map(),size=104;
   const key=(x,z,h)=>Math.floor(x/h)+','+Math.floor(z/h);
   function add(id,ring){
-    const spec=entries[id]??estates[id];
+    const spec=valley.properties[id]??entries[id]??estates[id];
     if(!spec)return false;
     const [x,z]=ring[0];
     const a=key(x,z,340),b=key(x,z,size);
@@ -54,7 +55,7 @@ export function oldDistrict(scene,ground,{Triangles,collision}){
         const s=measureHouse(spec,ring,c.at);
         const draw=s.id>=3001&&s.id<=3071?kamgesEstate:drawHouse;
         if(draw(c,s)!==false)drawGarden(c,s,id);
-        distribution(c,id);
+        if(!valley.clear.includes(id))distribution(c,id);
         allotment(c,id);
         oldYardLife(c,s,id);
       }

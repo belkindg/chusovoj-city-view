@@ -1,5 +1,6 @@
 // Centres and bearings are in world metres. Roof and bed outlines come
 // from overhead imagery. Vegetation and joinery are approximate.
+import valley from './arkhipovka.json';
 import parcels from './city_gardens.json';
 import { beam } from './plant.js';
 import { paint, tone } from './newtown_forms.js';
@@ -91,7 +92,9 @@ function shed(c,kind,p,ground,l,w,seed){
 }
 
 export function allotment(c,id){
-  const items=parcels[id];
+  const before=valley.clear.includes(id)?null:parcels[id];
+  const extra=valley.gardens[id];
+  const items=before&&extra?[...before,...extra]:before||extra;
   if(!items)return;
   for(const [kind,x,z,dx,dz,l,w] of items){
     const xy=(u,v)=>[x+dx*u-dz*v,z+dz*u+dx*v];

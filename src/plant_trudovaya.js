@@ -646,7 +646,7 @@ function forecourt(batch,near,at) {
   // Representative parked cars. Both flights, the pavement and the
   // carriageway remain open. The wheel plane follows the local slope.
   for(const [s,q,course,model,paint] of [
-    [8.7,-6.62,239,'vaz2109','#ad3c39'], [26.8,-6.6,241,'vaz2107','#d3d2c7'],
+    [8.7,-6.62,239,'vaz2109','#ad3c39'], [26.8,-6.2,241,'vaz2107','#d3d2c7'],
     [-4.42,7.58,56,'vaz2107','#c5c9ca'],[1.08,7.62,32,'vaz2109','#414951'],
     [5.2,7.58,4,'niva','#64746b'], [8.74,7.57,183,'vaz2107','#c1bca4'],
     [12.36,7.68,12,'vaz2109','#643a34'],[24,6.21,61,'vaz2107','#b5bcbd']

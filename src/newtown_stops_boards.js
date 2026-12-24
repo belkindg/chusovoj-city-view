@@ -123,7 +123,8 @@ export function streetBoards(c){
     // A long name on a 15 cm fascia needs considerably more horizontal
     // texels than a square crossing sign. Allow the lettering its own rows.
     const long=k.startsWith('name:')||k.startsWith('Школа')||k==='ЮБИЛЕЙНАЯ';
-    const i=long?strip++:square++,sx=long?512:128,sy=long?84:128;
+    // Four rows of paired nameplates fit below the six rows of road signs.
+    const i=long?strip++:square++,sx=long?512:128,sy=long?64:128;
     const x=i%(w/sx)*sx,y=(long?768:0)+Math.floor(i*sx/w)*sy;
     if(y+sy>(long?w:768))throw Error('Новый город. Слишком много указателей на листе');
     ctx.save();ctx.translate(x+3,y+3);ctx.scale((sx-6)/100,(sy-6)/100);artwork(ctx,k);ctx.restore();

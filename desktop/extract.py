@@ -23,7 +23,7 @@ class Files(BaseHTTPRequestHandler):
   with f.open('rb') as src:shutil.copyfileobj(src,self.wfile,1024*1024)
  def do_POST(self):
   name=self.path.split('/')[-1]
-  if self.path!='/'+token+'/'+name or name not in ('raster','meshes','trees','info','textures','plan','peak','stats','extras','addtex','addstats','motion'):return self.send_error(404)
+  if self.path!='/'+token+'/'+name or name not in ('raster','meshes','trees','info','textures','plan','peak','west','stats','extras','addtex','addstats','motion'):return self.send_error(404)
   size=int(self.headers['Content-Length'])
   if not 0<=size<=64*1024*1024:return self.send_error(413)
   n=int(self.headers['X-Chunk'])

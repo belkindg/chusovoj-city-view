@@ -8,10 +8,10 @@ const metal=paint('#45484a'),ceramic=paint('#c3caba'),wire=paint('#343938');
 const concrete=paint('#989389'),wood=paint('#705b45'),shoe=paint('#68655e');
 const porcelain=[[-.59,0],[.59,0],[-.19,-.46],[.19,-.46]];
 
-export function distribution(c,id){
-  if(!points[id])return;
+export function distribution(c,id,posts=points[id]){
+  if(!posts)return;
   const {b,at}=c;
-  for(const [x,z,dx,dz,h,features,foot,tails] of points[id]){
+  for(const [x,z,dx,dz,h,features,foot,tails] of posts){
     const y=at(x,z),body=features&1?wood:concrete;
     const pt=(r,v)=>[x+dx*r,y+v,z+dz*r];
     beam(b,pt(0,-.14),pt(0,h+.04),.192,.188,body);

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { beam, pipe, shell } from './plant.js';
 import { track } from './plant_shops.js';
 import { drawSlagTrack } from './plant_site.js';
+import { zakuryeBridge } from './suspension.js';
 import layout from './bridges.json';
 
 const { clamp, lerp } = THREE.MathUtils;
@@ -72,10 +73,10 @@ function alignment(points, height) {
   return { length, knots, project, point, sample, walking };
 }
 
-function bridgeWay(roads, kind, ends) {
+function bridgeWay(roads, kind, ends, suspension = false) {
   const matches = (a, b) => distance(a, ends[0]) < 0.2 && distance(b, ends[1]) < 0.2;
   for (const road of roads) {
-    if (road[0] !== kind || !road[3] || road[4]) continue;
+    if (road[0] !== kind || !road[3] || !!road[4] !== suspension) continue;
     const points = pairs(road[5]);
     if (points.length < 2) continue;
     if (matches(points[0], points.at(-1))) return { road, points };
@@ -772,6 +773,7 @@ export function rebuildBridges({ roads, overpasses, at, water, scene, Triangles,
     [CHUS, (batch, spec) => chusRoad(batch, roads, overpasses, at, water, spec)],
     [USVA, (batch, spec) => usvaRoad(batch, roads, at, water, spec)],
     [SLAG, (batch, spec) => slagRail(batch, roads, at, water, spec)],
+    ['230729791', (batch, spec) => zakuryeBridge(batch, bridgeWay(roads, 'path', spec.ends, true), at, water, spec)],
   ];
   for (const [id, build] of builders) {
     const spec = layout[id];

@@ -91,6 +91,8 @@ export function villageBatches(ground,scene,{Triangles,polygon,collision,texture
   scene.add(group);
   const base={at,polygon,collision},far={},cells=new Map(),visible=[];
   for(const key of ['b','log','brick','plaster','boards','letters','fence','slate','street','loose','rubber'])far[key]=new Triangles();
+  if(materials.metal)far.metal=new Triangles();
+  if(materials.cuts)far.cuts=new Triangles();
   function cell(x,z){
     const i=Math.floor((x-12000)/220),j=Math.floor((z+5500)/220),id=65536*i+j;
     let target=cells.get(id);

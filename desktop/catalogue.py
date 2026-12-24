@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,struct,math,re,sys
 import numpy as np
+import shapely as sh
 root=Path(__file__).resolve().parents[1]
 out=root/'.build/dec19-desktop'
 d=json.loads((out/'info.raw').read_text('utf8'))
@@ -40,6 +41,30 @@ order.extend(s for s in source if id(s) not in added)
 if not any(s.get('entryAlbum') for s in source):
  order.extend(json.loads((root/'src/entrance_views.json').read_text('utf8')))
 
+def walking_water(rows):
+ # Only the carriageway itself is traversable over a pipe or a ford.
+ # Keep both shores blocked outside the road, as in westWaterCrossing().
+ slots=[]
+ for _,x,z,width,angle,_ in json.loads((root/'src/west_roads.json').read_bytes())['drains']:
+  c,s=math.cos(angle),math.sin(angle)
+  slots.append(sh.Polygon([(x+c*u-s*v,z+s*u+c*v) for u,v in
+                           ((-6,-width/2),(6,-width/2),(6,width/2),(-6,width/2))]))
+ cuts=sh.union_all(slots)
+ for rings in rows:
+  xy=[np.asarray(r).reshape(-1,2) for r in rings]
+  if not rings or len(xy[0])<3 or xy[0][:,0].min()>cuts.bounds[2]:
+   yield rings
+   continue
+  poly=sh.Polygon(xy[0],xy[1:])
+  if not poly.intersects(cuts):
+   yield rings
+   continue
+  for part in sh.get_parts(poly.difference(cuts)):
+   if part.geom_type=='Polygon':
+    yield [list(map(list,list(r.coords)[:-1])) for r in [part.exterior,*part.interiors]]
+
+d['water']=list(walking_water(d['water']))
+
 def pts(points):
  if points and not isinstance(points[0],list):points=list(zip(points[::2],points[1::2]))
  u(len(points))
@@ -60,7 +85,9 @@ def save(f):
   room=rooms.get(s.get('studio'),{})
   s0=' '.join(str(s.get(k)or '')for k in ['title','subtitle','aliases','search'])
   # Optional short map caption follows the searchable string. Keep the guide's field layout.
+  if s.get('village'):s0+='\x1d'+s['village']
   if s.get('areaPin'):s0+='\x1f'+s['areaPin']
+  if s.get('surveyView'):s0+='\x1e'+s['surveyView']
   string(s['title']);string(s.get('subtitle'));string(s0)
   x=s['x'];z=s['z']
   if not s.get('garden'):
@@ -68,7 +95,7 @@ def save(f):
   floor=room.get('base',s.get('floor',-5000))
   fly=s.get('fly',0)
   if s.get('aerial') and not fly:fly=-1
-  floats(x,z,floor,s['heading'],s.get('pitch',-2.5 if not fly else 0),s.get('fov',64),fly,1.57 if s.get('garden') else 1.7)
+  floats(x,z,floor,s['heading'],s.get('pitch',-2.5 if not fly else 0),s.get('fov',64),fly,1.57 if s.get('garden') else s.get('viewLift',1.7))
   u(phase.get(s.get('park'),0)|phase.get(s.get('shop'),0)|phase.get(s.get('era'),0))
   u(room.get('phase',0))
  u(len(d['cards']))

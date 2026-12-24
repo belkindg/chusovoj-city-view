@@ -114,7 +114,9 @@ function insulator(batch, a, b) {
   }
 }
 
+import { kalinoYardRows } from './west_rail.js';
 const yardRows = [
+  ...kalinoYardRows,
   // Antabary: carry all four wires over the fan with a shared crossbeam.
   { start: [-3948.5,-6651.4],end: [-3554.6,-5836.8],half:25,step:54,first:38 },
   { start: [-1218, 1440], end: [-1145, 1443.2], half: 16, step: 51.5, local: true },
@@ -190,7 +192,8 @@ function stationRacks(batch, wires, ground, avoid, railClearance) {
       const place = () => {
         if (group.length < 2 || group.some(({ run, s }) => run.rows.some(r => Math.abs(r - s) < 23))) return;
         const as = q => [p[0] + q * normal[0], 0, p[1] + q * normal[1]];
-        const side = (q, sign) => [2.75, 3.4, 4.3, 5.6].map(d => as(q + sign * d))
+        const offsets = p[0] < -9600 ? [2.75,3.4,4.3,5.6,6.83,7.68] : [2.75,3.4,4.3,5.6];
+        const side = (q, sign) => offsets.map(d => as(q + sign * d))
           .find(v => !avoid(v[0], v[2]) && railClearance(...xy(v)) > 2.12);
         const a = side(group[0].q, -1), b = side(group.at(-1).q, 1);
         if (!a || !b || group.at(-1).q - group[0].q > 94) return;

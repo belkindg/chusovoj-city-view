@@ -2,11 +2,11 @@
 // Dimensions and facade numbers refer to the individual footprint in newtown_blocks.
 import { block, plane, wallFrame, hippedRoof } from './architecture.js';
 import { beam, shell, disc } from './plant.js';
-import { loggia } from './newtown_flats.js';
+import { tower2 } from './komm_2_tower.js';
 import { gate } from './newtown_garages.js';
 import { flat, gable, paint, tone, frames, clamp, levels, solid, steps, drain, shaft, plaque, xz, pad, rect, mix, glass, metal, zinc, shadow, trim } from './newtown_forms.js';
 import { entry, light, displayPane, unit, board, sideRamp } from './newtown_shops.js';
-import { letters, marketLogo } from './newtown_shops_signs.js';
+import { letters, marketLogo, alleyMural } from './newtown_shops_signs.js';
 import { pharmacies, troika, cornerCafe } from './newtown_shops_kiosks.js';
 import { flowerStrip, registryGate, lionShop } from './newtown_shops_details.js';
 
@@ -52,93 +52,121 @@ function doorway(c,f,u,y,w,col,hood=true,d=.077,shared=false){
   apron(c,f,u,w+1.78,4.14);
 }
 
-// Коммунистическая 2/1. The mapped address is a node within the footprint.
-// Four double stacks face the street, two more face the service drive.
-function tower(c,r){
-  const {b}=c,Y=levels(c.at,r).base,pitch=2.796,h=26.456;
-  const col='#ccc8ba',all=solid(c,r,Y,h,col,'plaster',.83,'#a8a193');
-  flat(c,r,Y,h,'#716e66',metal,.17);
-  for(const [j,f] of all.entries()){
-    const L=f.length;
-    const plinth=j===5?4.08:.85;
-    const count=Math.round(L/.62);
-    // Small tiles on the blank gable. Use local detail at street level.
-    c.detail(q=>{
-      const t=paint('#9d9a90');
-      for(let i=1;i<count;i++){
-        const x=i*L/count;plane(q,f,x-.017,x+.017,plinth,h-.19,.016,t);
-      }
-      for(let v=plinth+.596;v<h-.21;v+=.596)plane(q,f,0,L,v,v+.03,.019,t);
-    });
-    for(let i=1;i<9;i++){
-      const t=.84+i*pitch;
-      plane(b,f,0,L,t-.02,t+.042,.021,paint('#b3afa5'));
-    }
-    if(j===4||j===0){
-      const west=j===4,mid=west?L*.503:L*.522,spacing=west?1.72:1.968;
-      const boxes=west?[[3.633,5.961],[9.745,5.997],[L-9.632,5.91],[L-3.337,5.865]]:[[6.034,5.895],[L-6.138,5.921]];
-      for(const [idx,[u,w]]of boxes.entries()){
-        const off=west&&[0,3].includes(idx)?0:.812;
-        const P=wallFrame(xz(f.point(u-w/2,0,off)),xz(f.point(u+w/2,0,off)),Y);
-        if(off)block(b,f,u-w/2,u+w/2,.523,h,-.087,off,paint('#d2cbbd'));
-        loggia(c,P,w/2,w-.125,.822,pitch,9,3*idx+7*j,'#cec8b9','tower');
-        for(let k=0;k<9;k++){
-          const y=.878+k*pitch;
-          for(let v=.299;v<w;v+=.52)plane(b,P,v-.018,v+.018,y,y+.863,1.254,paint('#a49e95'));
-        }
-      }
-      if(!west){
-        const base=landing(c,f,mid,.62,2.02);
-        entry(c,f,mid,base,1.52,2.268,'#505c55',.12,true);
-        plaque(c,f,mid+1.13,2.593,.193,'2/1',.992,.425);
-        apron(c,f,mid,3.87,6.21);
-        for(let k=1;k<9;k++)light(c,f,mid,1.097+k*pitch,1.81,1.336,3,k+2,trim,0,true);
-        for(const v of [1.423,L-1.445])for(let k=0;k<9;k++)light(c,f,v,1.74+k*pitch,1.36,1.426,2,k);
-        block(b,f,mid-2.076,mid+2.076,h-.16,h+1.226,-4.82,.142,paint(col));
-        block(b,f,mid-2.174,mid+2.174,h+1.19,h+1.39,-4.87,.226,metal);
-        for(const t of [-1,1])plane(b,f,mid+t*1.15-.279,mid+t*1.15+.279,h+.28,h+.669,.191,shadow);
-      }else{
-        for(let k=0;k<9;k++)for(const v of [-1,1])light(c,f,mid+v*spacing,1.744+k*pitch,1.417,1.466,2,12+k+v,trim);
-        for(const x of [2.7,9.2,L-8.77,L-3.167])shaft(c,f,x,h,1.3,.836,-1.343,'#b2ad9e');
-      }
-    }
-    if(j===2)loggia(c,f,L/2,L-.496,.822,pitch,9,12,'#c9c5b8','tower');
-    if(j===3){
-      plaque(c,f,1.154,3.561,.089,'2/1',1.416,.556);
-      for(const [a,t,u,d]of [[-.07,2.807,L,2.807],[L-1.915,.29,L-1.915,2.802]]){
-        beam(b,f.point(a,t,.193),f.point(u,d,.193),.093,.093,basalt);
-      }
-    }
-    for(let u=1.13;u<L-.747;u+=2.981)plane(b,f,u-.13,u+.13,h-.509,h-.246,.047,shadow);
+// Угол пристройки № 1. У дверей полоса уходит на северный фасад,
+// два наружных вытяжных канала поднимаются над кровлей.
+export function groceryAnnex(c,walls){
+  const {b}=c,f=walls[3],side=walls[2],u=f.length*.061;
+  const dark=paint('#427d3a'),green=paint('#368638'),light=paint('#ded1bc');
+  for(const [w,l,r] of [[f,-.142,f.length+.09],[side,side.length-8.983,side.length+.156]]){
+    block(b,w,l,r,2.771,3.764,-.032,.182,green);
+    for(let a=r-.796;a>l;a-=1.149)plane(b,w,a-.017,a+.017,2.779,3.741,.202,dark);
   }
+  for(const x of [5.129,16.502,28.374]){
+    marketLogo(c,f,x,3.278,.229,.793,'Пятёрочка');
+    if(x<10)continue;
+    letters(c,f,x-2.396,3.246,.246,3.796,.711,'Пятёрочка','#f6f5eb','round','#305d37');
+  }
+  // Стыки навесных плит на верхнем этаже и небольшие серебристые отливы.
+  c.detail(q=>{
+    for(const w of [f,side]){
+      for(let x=.024;x<w.length-.071;x+=1.496)plane(q,w,x,x+.019,3.777,7.293,.019,light);
+      for(const y of [4.192,5.749,7.083])plane(q,w,.016,w.length-.025,y,y+.028,.021,light);
+    }
+  });
+  block(b,f,u-1.614,u+1.593,-.258,2.832,-.029,.186,dark);
+  entry(c,f,u,landing(c,f,u,.103),1.987,2.291,'#378338',.237,false,true);
+  board(c,f,u+1.273,1.814,.215,.391);
+  apron(c,f,u+.535,4.895,5.916,'#aba69c');
+  for(const x of [7.832,8.357]){
+    block(b,side,x-.204,x+.197,.651,6.611,-.052,.389,metal);
+    beam(b,side.point(x,6.538,.233),side.point(x,7.293,.996),.421,.408,zinc);
+    block(b,side,x-.215,x+.218,7.253,8.612,.788,1.196,zinc);
+    block(b,side,x-.252,x+.251,8.627,8.714,.722,1.261,metal);
+  }
+  for(const x of [4.141,5.657,9.454])unit(c,side,x,3.268,.245);
 }
 
-// Коммунистическая 2/2, the low shop attached to the five-storey wing.
-function diy(c,r){
-  const {b}=c,Y=levels(c.at,r).base,T=4.318;
-  const [,,f,g]=solid(c,r,Y,T,'#c8c6ba','plaster',.685,'#b1aba4');
-  flat(c,r,Y,T,'#756c63',zinc);
-  const L=f.length;
+// Коммунистическая, 2/2. В августе 2025-го оранжевая облицовка заняла
+// южную часть пристройки. Линия входа проходит примерно в 25,6 м от торца.
+function monetkaAnnex(c,r){
+  const {b}=c,Y=levels(c.at,r).base,H=4.318;
+  const [,,f,g]=solid(c,r,Y,H,'#cdc9bf','plaster',.685,'#a8a298');
+  flat(c,r,Y,H,'#706c66',zinc);
+  const w=f.length,u=25.635,a=2.68,e=33.115;
+  const orange=paint('#e57726'),green=paint('#579242');
   for(const t of [g,f]){
-    block(b,t,0,t.length,T-.361,T-.083,-.08,.21,paint('#d9d3c6'));
-    for(const m of [.453,t.length-.45])drain(c,t,m,.16,T);
+    block(b,t,0,t.length,H-.291,H-.059,-.08,.106,paint('#d9d3c6'));
+    for(const m of [.38,t.length-.393])drain(c,t,m,.16,H);
   }
-  const u=7.437,fill=paint('#bd9188');
-  curtain(c,f,.481,15.26,.948,3.436,6,1,.046,trim,'#575756');
-  doorway(c,f,u,landing(c,f,u,.693),1.945,'#e1dbcf',false,.192);
-  plaque(c,f,7.78,3.994,.321,'ФАБРИКА РЕМОНТА',14.38,1.003,'#d6c9b7','#b92b23');
-  const labels=['ПАНЕЛИ','КАФЕЛЬ','ЛИНОЛЕУМ','ЛАМИНАТ','САНТЕХНИКА','ДВЕРИ'];
-  const dx=(L-15.64)/labels.length;
-  for(const [i,k]of labels.entries()){
-    const t=15.56+(i+.5)*dx;
-    plane(b,f,t-dx*.457,t+dx*.457,1.127,3.687,.047,fill);
-    plane(b,f,t-dx*.432,t+dx*.432,1.29,3.526,.077,paint('#ccc9bd'));
-    plaque(c,f,t,2.359,.147,k,dx*.735,.694,'#ccc9bd','#ae6a5e');
-    light(c,f,t,.341,1.386,.412,1,i);
+  block(b,f,a,e,.109,H-.085,-.041,.128,paint('#ede9de'));
+  block(b,f,a,e,-.105,.54,.114,.158,green);
+  block(b,f,a,e,2.973,H+.046,.115,.272,orange);
+  for(let x=e;x<w-.2;x+=7.593)block(b,f,x-.151,x+.151,.675,H+.79,-.042,.362,paint('#d8d3c6'));
+  for(let x=e+3.738;x<w-1;x+=7.593)light(c,f,x,.238,1.24,.372,1,1);
+  c.detail(q=>{
+    for(let x=a+.67;x<e;x+=1.239){
+      plane(q,f,x-.012,x+.012,.55,2.972,.154,paint('#cfc9bd'));
+      plane(q,f,x-.014,x+.014,2.987,H+.042,.284,paint('#c56720'));
+    }
+    for(const y of [1.48,2.283])plane(q,f,a,e,y,y+.018,.157,paint('#d3cdc2'));
+    plane(q,f,a,e,3.569,3.591,.285,paint('#c56720'));
+  });
+  curtain(c,f,12.39,18.267,.613,2.708,5,1,.202,trim,'#494f4b');
+  plane(b,f,12.44,18.173,2.196,2.249,.346,trim);
+  marketLogo(c,f,14.929,1.002,.362,.534,'Монетка');
+  // Красно-коричневый навес подвального приямка и сетка у холодильников.
+  const roof=paint('#914937');
+  block(b,f,34.618,37.677,-.233,1.726,.033,1.314,paint('#d2c9ac'));
+  b.quad(f.point(34.48,2.132,.045),f.point(37.832,2.132,.045),
+    f.point(37.832,1.688,1.485),f.point(34.48,1.688,1.485),roof);
+  for(let x=34.56;x<37.84;x+=.178)
+    beam(b,f.point(x,2.143,.049),f.point(x,1.699,1.484),.027,.037,tone(roof,.77));
+  block(b,f,8.743,12.31,.17,2.903,.146,1.579,paint('#c6c5b9'));
+  for(let x=8.81;x<12.27;x+=.857)block(b,f,x-.02,x+.02,.184,2.921,1.57,1.626,trim);
+  for(let y=.232;y<2.914;y+=.309)plane(b,f,8.754,12.294,y,y+.018,1.607,tone(zinc,1.12));
+  const deck=landing(c,f,u,.427,2.761),lo=deck+2.455;
+  block(b,f,u-1.922,u+1.897,-.381,lo,.102,.581,orange);
+  const floor=entry(c,f,u,deck,2.162,2.197,'#d15c1f',.606,false,true,true);
+  steps(c,f,u,floor,4.36,.344,1.818,true);
+  sideRamp(c,f,u+2.18,u+7.292,floor,.74,2.072);
+  block(b,f,u-3.018,u+2.262,lo-.041,H+.105,.127,2.235,orange);
+  for(const x of [u-2.724,u+1.998])block(b,f,x-.074,x+.074,floor-.584,lo,1.847,1.984,orange);
+  letters(c,f,u-.869,3.547,2.263,4.051,.97,'монетка','#fffced','slant','#a24621');
+  marketLogo(c,f,u+1.517,3.795,2.312,1.071,'Монетка');
+  board(c,f,u+1.49,1.932,.612,.456);
+  apron(c,f,u+1.235,13.477,5.685);
+  const edge=(x,d)=>xz(f.point(x,0,d));
+  pad(c,[edge(u-1.265,5.641),edge(u+1.285,5.641),[-502.496,1847.172],[-504.412,1849.748]],'#aaa69b',.06);
+}
+
+// «Домино». На ортопроекции с Коммунистической второй этаж начинается
+// примерно в десяти метрах от южного торца. Севернее видна низкая крыша.
+function domino(c,r,s){
+  const {b}=c,Y=levels(c.at,r).base,H=3.845,walls=solid(c,r,Y,H,'#a45335','brick',.524,'#d8d3c2');
+  const f=walls[s.front],w=f.length;
+  flat(c,r,Y,H,'#756b62',metal,.076);
+  const cut=10.553,ratio=cut/w;
+  const upper=[mix(r[3],r[0],ratio),mix(r[2],r[1],ratio),r[2],r[3]];
+  const attic=solid(c,upper,Y,6.261,'#eadcca','plaster',H+.03,'#b6a798',H-.035);
+  flat(c,upper,Y,6.261,'#756963',trim,.147);
+  for(const wall of attic)siding(c,wall,H+.069,6.203,.185,'#c9b8a0',false);
+  light(c,attic[3],6.924,4.309,1.291,1.456,2,4,trim,.027);
+  for(const x of [6.882,12.153,20.574])light(c,f,x,1.376,1.397,1.416,2,Math.round(x));
+  const u=s.door*w,red=paint('#84393a');
+  for(const [a,d,D]of [[0,u-1.783,.612],[u-1.783,u+1.783,1.208],[u+1.783,w,.612]]){
+    block(b,f,a,d,3.064,4.007,-.154,D,red);
+    for(let x=a+.106;x<d-.141;x+=.422)plane(b,f,x,x+.209,3.069,4.006,D+.017,trim);
+    block(b,f,a,d,2.991,3.092,-.216,D+.033,metal);
   }
-  gate(c,f,22.62,.211,2.821,1.5,'#b1a99c',true,0,.115);
-  block(b,f,20.82,24.58,1.893,2.128,-.1,1.622,paint('#954641'));
-  apron(c,f,u,12.21,4.96);
+  block(b,f,u-1.727,u+1.727,-.369,3.037,-.085,.68,paint('#9c4f33'));
+  letters(c,f,u,3.518,1.259,3.391,.784,s.label.toUpperCase(),'#faf6ed','serif','#43201e');
+  const deck=entry(c,f,u,landing(c,f,u,.596,2.013),1.176,2.196,'#d7d3c3',.739,false,true,true);
+  steps(c,f,u,deck,3.645,.202,1.873,true);
+  apron(c,f,u,3.528,6.34);
+  for(const wall of [walls[1],walls[2]]){
+    for(const t of [.288,.671])light(c,wall,wall.length*t,1.424,1.534,1.412,2,1);
+    drain(c,wall,.335,.034,H,zinc,.194);
+  }
 }
 
 function shoppingGlass(c,r){
@@ -356,6 +384,7 @@ export function publicBuilding(c,r,s,key){
   const use=s.form==='tower'||s.form==='sanatorium'?'residence':
     ['office','workshop','college','library','registry','youth','gasOffice','firestation','roundHall'].includes(s.form)?'stair':'shop';
   c={...c,use};
+  if(key==='224884407')return domino(c,r,s);
   if(key==='230723027')return pharmacies(c,r,s);
   if(key==='229885923')return troika(c,r,s);
   if(key==='224365077')return cornerCafe(c,r,s);
@@ -363,8 +392,8 @@ export function publicBuilding(c,r,s,key){
   switch(s.form){
     case 'southFuel':return fillingStation(c,r,false);
     case 'westFuel':return fillingStation(c,r,true);
-    case 'tower':return tower(c,r);
-    case 'diy':return diy(c,r);
+    case 'tower':return tower2(c,r,landing,apron);
+    case 'monetkaAnnex':return monetkaAnnex(c,r);
     case 'glassMall':return shoppingGlass(c,r);
     case 'shelter':return shelter(c,r);
     case 'library':return library(c,r);
@@ -434,6 +463,56 @@ function publicRoof(c,r,Y,s,all){
     }
   }
 }
+// Коммунистическая, 18. Два входа в глубине общей ниши и ступенчатый
+// парапет из красного кирпича, северная часть надстраивается по центру.
+function enterpriseCentre(c,f,s){
+  const {b}=c,H=s.height,w=f.length,m=w/2,l=m-6.73,r=m+6.73;
+  const lime=paint('#dfd8c7'),ochre=paint('#c5af87'),brick=paint(s.accent);
+  block(b,f,-.082,w+.062,H-.746,H+.188,-.112,.366,brick);
+  block(b,f,l,r,H-.763,H+.872,-.129,.704,brick);
+  block(b,f,l-.046,r+.046,H+.825,H+.976,-.156,.791,metal);
+  for(const [a,d] of [[0,l],[r,w]]){
+    block(b,f,a,d,.424,H-.749,-.021,.256,lime);
+    for(let i=0;i<4;i++){
+      const x=a+(i+.5)*(d-a)/4;
+      block(b,f,x-.888,x+.888,.493,H-.762,.237,.287,ochre);
+      for(const y of [.934,4.829])light(c,f,x,y,1.471,1.652,2,i,trim,.329);
+    }
+  }
+  for(const q of [l,r])block(b,f,q-.335,q+.335,.21,H-.742,-.054,.766,lime);
+  block(b,f,l,r,3.559,H-.74,-.053,.722,lime);
+  for(const dx of [-5.13,-2.812,-1.171,1.384,3.023,5.297]){
+    light(c,f,m+dx,4.921,1.31,1.718,2,4,trim,.751);
+  }
+  for(let y=H-.651;y<=H+.86;y+=.109)plane(b,f,l,r,y,y+.018,.708,paint('#ce9175'));
+  plaque(c,f,m,4.153,.874,'ЦЕНТР ИНВЕСТИЦИЙ, ПОДДЕРЖКИ И РАЗВИТИЯ ПРЕДПРИНИМАТЕЛЬСТВА',
+    10.99,.841,'#305b80','#f1f5f1');
+  const deck=Math.max(landing(c,f,m-3.293,.482,2.889),landing(c,f,m+3.293,.482,2.889));
+  steps(c,f,m,deck,12.261,0,2.873,true);
+  for(const side of [-1,1]){
+    const x=m+side*3.293;
+    entry(c,f,x,deck,1.373,2.119,'#edece4',.057,false,true,true);
+    board(c,f,x+side*1.024,2.256,.093,.435);
+    const a=m+side*5.793;
+    for(const d of [.918,2.71])beam(b,f.point(a,deck,d),f.point(a,deck+.917,d),.059,.059,zinc);
+    for(const y of [.517,.905])beam(b,f.point(a,deck+y,.893),f.point(a,deck+y,2.795),.057,.057,zinc);
+    const [px,,pz]=f.point(m+side*6.924,0,5.283),y=c.at(px,pz);
+    shell(b,px,pz,y-.291,y+2.367,.073,.06,metal,8);
+    for(const offset of [-.572,.572]){
+      const [x,,z]=f.point(m+side*6.924+offset,0,5.283);
+      beam(b,[px,y+2.249,pz],[x,y+2.249,z],.086,.083,metal);
+      shell(b,x,z,y+2.243,y+2.413,.067,.118,metal,8);
+      for(let j=0;j<6;j++){
+        const rad=i=>.218*Math.sin(i*Math.PI/6);
+        const h=i=>y+2.554-.218*Math.cos(i*Math.PI/6);
+        shell(b,x,z,h(j),h(j+1),rad(j),rad(j+1),white,8);
+      }
+    }
+  }
+  apron(c,f,m,14.637,5.281);
+  flowerStrip(c,f,.72,l-.865,1.583,1.268,2);
+}
+
 function officeFront(c,f,j,s){
   const {b}=c,H=s.height,n=s.floors,w=f.length,m=w/2,front=j===s.front,step=s.rhythm||3.177;
   const pitch=(H-(s.style==='shutters'?1.616:.721))/n;
@@ -510,6 +589,7 @@ function officeFront(c,f,j,s){
     return;
   }
   const admin=s.style==='admin';
+  if(admin&&front)return enterpriseCentre(c,f,s);
   if(admin||nursery){
     const spans=Math.max(1,Math.floor(w/step));
     for(let i=0;i<=spans;i++){
@@ -569,6 +649,45 @@ function officeFront(c,f,j,s){
 }
 function workshopFront(c,f,j,s){
   const b=c.b,H=s.height,w=f.length;
+  if(s.style==='komm7'){
+    block(b,f,0,w,H-.347,H+.08,-.126,.116,paint('#968573'));
+    if(j===s.front){
+      // На юге трое тёмных гаражных ворот, без наддверных окон.
+      for(let i=0;i<s.gates;i++){
+        const u=(i+.5)*w/s.gates;
+        gate(c,f,u,landing(c,f,u,.058,.21),4.076,2.831,s.accent,false,i);
+        apron(c,f,u,5.632,4.852);
+      }
+      block(b,f,0,w,3.516,4.05,-.067,.117,trim);
+    }else if(j===6){
+      for(const x of [4.253,7.416,10.579,13.742]){
+        const col=paint('#885043');
+        light(c,f,x,1.325,2.477,2.246,3,3,zinc);
+        for(let u=x-1.18;u<=x+1.19;u+=.121)
+          plane(b,f,u,u+.057,1.302,3.613,.177,col);
+        for(let y=1.31;y<3.64;y+=.548)plane(b,f,x-1.23,x+1.23,y,y+.055,.181,col);
+      }
+    }else if(j===4){
+      entry(c,f,w*.224,.138,1.21,2.166,'#575b5b',.104,true);
+      for(const x of [w*.44,w*.69,w*.84])light(c,f,x,2.971,1.93,.54,2,4,zinc);
+      // Невысокая решётчатая мачта над крайним отсеком.
+      const point=(u,y,d)=>f.point(w*.734+u,H+y,d-5.765);
+      for(let i=0;i<9;i++){
+        const y=1.472*i,r=.328-.014*i;
+        for(const [x,d]of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+          beam(b,point(x*r,y,d*r),point(x*(r-.014),y+1.472,d*(r-.014)),.062,.062,metal);
+          beam(b,point(x*r,y,d*r),point(d*(r-.014),y+1.472,-x*(r-.014)),.033,.033,metal);
+        }
+      }
+      beam(b,point(0,13.161,0),point(0,14.878,0),.063,.063,metal);
+      for(const y of [10.81,12.44])for(const x of [-1,1]){
+        beam(b,point(0,y,0),point(x*.71,y,0),.062,.062,metal);
+        beam(b,point(x*.71,y-.614,0),point(x*.71,y+.458,0),.127,.134,zinc);
+      }
+    }else if(j===2)rowLights(c,f,1.267,w-.758,3.042,.669,5.225,2.21,zinc);
+    if(w>12)drain(c,f,.322,.038,H,metal);
+    return;
+  }
   const main=j===s.front,extra=s.sideGates?.includes(j),parts=s.style==='parts',auto=s.form==='auto',door=s.style==='shutters';
   const end=main||extra||auto&&j===0;
   cornice(c,f,H);
@@ -705,6 +824,15 @@ function retail(c,f,j,s){
   }
   if(!slate)plane(b,f,0,w,.04,low?.361:.426,.047,base);
   if(front&&isLion)return lionShop(c,f,s,top);
+  if(isLion&&j===2){
+    // Красная дверь на южной стене выходит в разрыв между двумя магазинами.
+    const u=w-1.641;
+    entry(c,f,u,landing(c,f,u,.286,1.158),1.207,2.074,'#742f2e',.084,false);
+    board(c,f,u+1.012,2.017,.074,.46);
+    light(c,f,w-5.292,1.132,1.023,1.39,1,7,trim,.043);
+    apron(c,f,u,2.27,2.286);
+    return;
+  }
   if(slate){
     // The annex has a wall of pale horizontal siding. The street door
     // is next to the red fascia of the neighbouring shop on the right.
@@ -922,34 +1050,51 @@ function market(c,f,j,s){
     for(let i=.24;i<w;i+=6.37)block(b,f,i-.084,i+.084,.41,H,-.022,.133,tone(s.accent,.91));
     if(w>12)rowLights(c,f,1.056,w-1.041,.832,.937,5.088,3.891,metal);
   }else if(disc && front){
-    curtain(c,f,.862,w-.831,.644,hi,9,2,.046,trim,'#47595e');
-    block(b,f,.388,w*.397,3.324,4.927,-.121,.311,paint('#d44229'));
+    // № 11. Две витрины между простенками. Справа красный козырёк
+    // вынесен над стеклянным тамбуром почти до края входной площадки.
+    for(const [l,r]of [[.518,.728],[.814,.977]]){
+      curtain(c,f,l*w,r*w,.679,3.062,3,1,.046,trim,'#47595e');
+    }
+    block(b,f,.216,w*.412,3.284,4.731,-.121,2.056,paint('#cb3724'));
+    for(const u of [.49,w*.396])block(b,f,u-.051,u+.051,-.103,3.39,1.722,1.829,zinc);
+    curtain(c,f,.524,3.791,.24,3.229,3,1,1.646,trim,'#535754');
+    block(b,f,w*.395,w*.411,.021,3.313,-.105,1.796,paint('#898884'));
     block(b,f,w*.417,w*.974,H-.943,H+.433,-.26,.143,paint(s.wall));
     block(b,f,w*.261,w*.725,H-.088,H+.834,-.368,.153,paint(s.wall));
-    letters(c,f,w*.577,4.684,.267,w*.352,1.242,s.label,'#342e2b','sans','#eee7d8',1);
+    letters(c,f,w*.627,4.369,.267,w*.326,1.16,s.label,'#342e2b','sans','#eee7d8',1);
     for(const [i,k]of ['#ae3d2c','#dba437','#569348'].entries()){
-      const t=w*.886-i*.647;
+      const t=w*.927-i*.647;
       for(const [rd,col,d] of [[.678,trim,.236],[.619,shadow,.253],[.465,paint(k),.271]]){
-        const P=j=>f.point(t+rd*Math.cos(j*Math.PI/10),4.736+rd*Math.sin(j*Math.PI/10),d+i*.067);
-        for(let j=0;j<20;j++)b.face(f.point(t,4.736,d+i*.067),P(j),P(j+1),col);
+        const P=j=>f.point(t+rd*Math.cos(j*Math.PI/10),4.389+rd*Math.sin(j*Math.PI/10),d+i*.067);
+        for(let j=0;j<20;j++)b.face(f.point(t,4.389,d+i*.067),P(j),P(j+1),col);
       }
     }
-  }else if(front||magnit){
-    const start=front?.652:w*.088,end=front?w-.652:w*.81;
-    for(const [l,h]of (front?[[start,u-1.5],[u+1.531,end]]:[[start,end]])){
+  }else if(magnit){
+    // № 15А. Невысокий ряд световых окон тянется вдоль торгового зала.
+    const l=front?8.527:7.919,r=front?33.725:w-4.364;
+    curtain(c,f,l,r,2.079,3.193,Math.round((r-l)/1.286),1,.079,trim,'#506964',j);
+    for(let x=l+.198;x<r-.295;x+=2.568)plane(b,f,x-.19,x+1.023,2.592,2.657,.234,trim);
+    if(front){
+      curtain(c,f,.213,u-1.903,.576,3.58,3,2,.054,trim,'#597168');
+      curtain(c,f,u+1.921,8.477,.737,3.58,2,2,.054,trim,'#597168');
+      curtain(c,f,35.74,37.056,2.079,3.193,2,1,.071,trim,'#506964');
+    }else curtain(c,f,r+.053,w-.236,.522,3.54,4,2,.062,trim,'#597168');
+  }else if(front){
+    const start=.652,end=w-.652;
+    for(const [l,h]of [[start,u-1.5],[u+1.531,end]]){
       if(h-l<1.175)continue;
       const n=Math.max(1,Math.round((h-l)/(five?4.8:4.103))),dx=(h-l)/n;
       for(let k=0;k<n;k++){
-        const x=l+dx*(k+.5),width=dx*(magnit?.846:five?.581:.767);
+        const x=l+dx*(k+.5),width=dx*(five?.581:.767);
         curtain(c,f,x-width/2,x+width/2,.862,hi,Math.max(1,Math.round(width/.917)),2,.058,trim,'#485c5c',j+k);
-        if(magnit)plane(b,f,x-width/2,x+width/2,.964,1.453,.143,col);
       }
     }
   }
   if(front){
     if(long)entry(c,f,u,deck,1.377,2.158,'#756252',.224,true);
+    else if(disc)doorway(c,f,u,deck,2.211,'#a8aaa6',false,1.664);
     else{
-      const color=disc?'#616464':magnit?'#c9c6bd':'#576457';
+      const color=magnit?'#c9c6bd':'#576457';
       const loH=deck+2.616;
       block(b,f,u-1.864,u+1.864,.087,loH,-.154,.542,paint(color));
       doorway(c,f,u,deck,2.211,color,false,.584,magnit);
@@ -972,10 +1117,10 @@ function market(c,f,j,s){
         marketLogo(c,f,t+3.087,H+.393,.301,1.476,'Пятёрочка');
         letters(c,f,t-.762,H+.403,.273,6.176,1.125,s.label,'#c8352b','sans','#fff7e4');
       }else if(magnit){
-        marketLogo(c,f,t+3.557,H-.544,.259,.981,'Магнит');
-        letters(c,f,t-.579,H-.544,.263,6.772,.949,s.label,'#fffaee');
-        marketLogo(c,f,w*.839,H-.539,.268,.804,'Магнит');
-        letters(c,f,w*.711,H-.537,.268,9.168,.786,'МАГНИТ КОСМЕТИК','#fff9ee');
+        marketLogo(c,f,w*.703,H-.558,.259,.851,'Магнит');
+        letters(c,f,w*.626,H-.558,.264,5.124,.82,s.label,'#fffaee');
+        letters(c,f,w*.546,H-.566,.26,1.012,.844,'24','#fff9ee');
+        letters(c,f,w*.946,H-.558,.268,2.917,.877,'24   →','#fff9ee');
       }
     }
   }
@@ -992,6 +1137,17 @@ function centre(c,f,j,s){
   siding(c,f,.523,H-.187,.793,tone(s.wall,.72),false,.017);
   block(b,f,-.038,w+.038,.088,slate?1.37:apple?1.344:.677,-.164,.12,apple?col:metal);
   block(b,f,-.099,w+.099,H-(apple?.821:.359),H+.16,-.14,.15,slate||apple?col:zinc);
+  if(s.style==='europe'&&j===s.returnSide){
+    // По южной стене ТЦ «Европа» тёмное остекление собрано в высокие
+    // вертикальные группы с общим импостом на уровне второго этажа.
+    for(const ratio of [.104,.291,.478,.665,.852]){
+      const x=w*ratio;
+      curtain(c,f,x-1.176,x+1.176,1.476,H-1.09,3,3,.06,trim,'#384243',j);
+      plane(b,f,x-1.178,x+1.178,4.084,4.219,.196,trim);
+    }
+    for(const x of [.174,w-.163])drain(c,f,x,.162,H,metal,.246);
+    return;
+  }
   if(!(front || (j===s.returnSide && slate))){
     if(w>7.6){
       const door=w>14&&j===(s.front+2)%4;
@@ -1012,7 +1168,7 @@ function centre(c,f,j,s){
   block(b,f,l-.093,r+.092,.314,H-.132,-.03,d,slate?col:apple?metal:paint(s.wall));
   const n=Math.max(2,Math.round((r-l)/(slate?1.842:apple?1.904:1.352)));
   const lower=slate?1.395:.397,upper=apple?H-.242:slate?H-1.053:H-1.981;
-  curtain(c,f,l,r,lower,upper,n,4,d+.029,slate?col:apple?zinc:metal,slate?'#506964':apple?'#485d54':'#4d555c',j);
+  curtain(c,f,l,r,lower,upper,n,4,d+.029,slate?col:apple?zinc:paint('#acaca7'),slate?'#506964':apple?'#485d54':'#3f474c',j);
   if(apple){
     const y=H+.532;
     for(let x=t+.195;x<w-t-.071;x+=2.331)block(b,f,x,x+.094,H-.193,y+.298,.159,.449,metal);
@@ -1041,12 +1197,20 @@ function centre(c,f,j,s){
     for(let x=l+1.047;x<r;x+=3.566)block(b,f,x-.066,x+.067,upper-.216,upper+.038,d+.083,d+.349,shadow);
   }else{
     const ruby='#a62c36',pink='#af285d';
+    for(const y of [2.539,4.096,5.739]){
+      plane(b,f,l,r,y,y+.041,d+.163,paint('#b2b6b4'));
+    }
+    for(let i=1;i<n;i++){
+      const x=l+(r-l)*i/n;
+      plane(b,f,x-.022,x+.022,lower,upper,d+.164,paint('#b6b8b7'));
+    }
     letters(c,f,w*.535,H-.718,.215,9.517,1.236,'Е В Р О П А',ruby,'round','#641b1e');
     letters(c,f,w*.535,H-1.555,.218,7.766,.502,'Т О Р Г О В Ы Й   Ц Е Н Т Р',ruby);
     marketLogo(c,f,5.013,H-.878,.216,1.144,'Магнит',pink);
     letters(c,f,2.878,H-.591,.217,2.941,.498,'МАГНИТ',pink,'sans','#6f2541');
     letters(c,f,2.529,H-1.179,.217,3.651,.458,'КОСМЕТИК',pink,'sans','#6f2541');
     for(const h of [2.967,3.741])block(b,f,.17,w-.184,h,h+.048,d+.103,d+.18,metal);
+    letters(c,f,w-2.211,3.33,.277,2.941,.61,'OZON','#e2e6ec','round','#30355a');
     letters(c,f,17.984,3.331,.272,3.193,.461,'Красное','#ba3230','slant');
     letters(c,f,15.584,3.321,.272,1.846,.476,'& Белое','#fff8ec','slant');
     letters(c,f,4.148,3.348,.267,2.403,.395,'ДЫМНО','#f1bc45','sans');
@@ -1056,6 +1220,10 @@ function centre(c,f,j,s){
     doorway(c,f,u,y,2.324,slate?'#485551':'#727167',false,d+.169,true);
     const width=slate?5.467:apple?6.478:8.278;
     steps(c,f,u,y,width,d,1.835,true);
+    if(s.style==='europe'){
+      sideRamp(c,f,u+width/2,w-.452,y,.419,1.834);
+      apron(c,f,w-2.878,5.771,2.585);
+    }
     if(slate){
       sideRamp(c,f,u-width*.5,.487,y,.688,2.121);
       block(b,f,u-2.078,u+2.077,y+2.382,y+2.481,d,2.306,zinc);

@@ -1,8 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { woodland } from './woodland.mjs';
+import { woodland, localPlanting } from './woodland.mjs';
 import { forestExtension } from './forest_extend.mjs';
 import { extendCorner } from './nw_extend.mjs';
+import { extendWest } from './west_extend.mjs';
 import { extendTerrain } from './ne_extend.mjs';
+import { quarrySurface } from './quarry_surface.mjs';
 import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 
@@ -41,13 +43,20 @@ try {
   const {prepareCity}=await import(moduleURL);
   const corner=extendCorner(city,JSON.parse(await read(`${SRC}/nw_land.json`)),JSON.parse(await read(`${SRC}/nw_site.json`)));
   const edges=forestExtension(JSON.parse(await read(`${SRC}/forest_land.json`)),JSON.parse(await read(`${SRC}/forest_places.json`)));
+  const restoreQuarryColors=quarrySurface(city.terrain,JSON.parse(await read(`${SRC}/quarry_relief.json`)));
   prepareCity(city,{corner,edges});
   for(const grove of JSON.parse(await read(`${SRC}/forest_cells.json`)))city.treeCells.push(grove);
   woodland(city,JSON.parse(await read(`${SRC}/woodland_land.json`)),
     JSON.parse(await read(`${SRC}/woodland_cells.json`)),JSON.parse(await read(`${SRC}/woodland_places.json`)));
+  restoreQuarryColors();
   const rim=JSON.parse(await read(`${SRC}/woodland_rim.json`));
   for(const row of rim.cells)city.treeCells.push(row);
   city.woodline=rim.edges;
+  const surveyed=JSON.parse(await read(`${SRC}/west_planting.json`));
+  localPlanting(city,[surveyed]);
+  localPlanting(city,await Promise.all(['arkhipovka','stantsionnaya','cemeteries','komm_entries','komm_shops',
+    'suspension','french','city_allotments','quarry','kosmo','west_ant','west_kryazh'].map(async name=>JSON.parse(await read(`${SRC}/${name}_trees.json`)))));
+  await extendWest(city,async name=>JSON.parse(await read(`${SRC}/west_${name}.json`)));
 } catch(error) {
   // Node would otherwise print the entire embedded model in every stack frame.
   console.error(String(error.stack || error).replace(/data:text\/javascript;base64,[\w+/=]+/g,'world.js'));

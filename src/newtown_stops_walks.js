@@ -10,7 +10,7 @@ const stair=paint('#aba293'),tread=paint('#c2b9a7');
 const level=.197,low=11.61,high=14.43;
 const ramp=t=>Math.min(1,Math.max(0,t));
 
-export function komBank([,x,z,h]){
+export function komBank([,x,z,h],rise=.898){
   const {nx,nz}=roadFrame(x,z,h);
   const u=x-16*nx,v=z-16*nz;
   return {bounds:[u-17,v-17,u+17,v+17],spacing:1,
@@ -22,7 +22,7 @@ export function komBank([,x,z,h]){
       const end=Math.min(24,24.2-.313*q);
       const weight=side*ramp((d-low)/(high-low))*ramp((end-d)/(end-16.72));
       if(weight<=0)return;
-      return {distance:0,weight,y:y+(.898-.005*q)*weight};
+      return {distance:0,weight,y:y+(rise-.005*q)*weight};
     }};
 }
 
@@ -35,7 +35,7 @@ function sideLight(c,f,u){
   beam(b,p(-.327,3.71),p(-.723,3.88),.113,.028,light);
 }
 
-function flight(c,f,u,half,topWalk){
+function flight(c,f,u,half,topWalk,apron=false){
   const b=c.b,lower=ground(c,f,u,-low)+level;
   const upper=ground(c,f,u,-high)+level+.019;
   const n=Math.max(1,Math.round((upper-lower)/.15));
@@ -46,7 +46,9 @@ function flight(c,f,u,half,topWalk){
     block(b,a,-half,half,y-.49,y-.019,d,d+run,stair);
     block(b,a,-half-.013,half+.013,y-.055,y,d-.016,d+run+.011,tread);
   }
-  c.collision.flight(a,-half,half,run,run,0,drop,n);
+  // For the boulevard, the last walkable strip is the raised pavement.
+  // Keep its level separate from the first riser.
+  c.collision.flight(a,-half,half,run,run,0,drop,n+(apron?1:0));
   for(const s of [-1,1]){
     const x=s*(half-.098);
     for(let i=0;i<=3;i++){
@@ -59,6 +61,15 @@ function flight(c,f,u,half,topWalk){
   }
   const start=high-.018;
   paving(c,f,u-half,u+half,-topWalk,-start,slab,level,true,.59);
+}
+
+// Two parallel flights from the zebra to Аллея Молодёжи, past the
+// red stop. The lower apron terminates on the sidewalk clear of the road.
+export function alleyApproach(c,f){
+  for(const u of [-3.47,2.41])flight(c,f,u,1.175,18.53,true);
+  paving(c,f,-4.65,3.59,-low,-3.63,slab,
+    (_,d)=>.096+.101*ramp((-d-3.63)/3.18),true,.79);
+  sideLight(c,f,5.52);
 }
 
 // Юности. Near the garages the panel faces the stop with a blank back.

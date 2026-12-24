@@ -10,6 +10,7 @@
 #include <wincodec.h>
 #include <shellapi.h>
 #include <chrono>
+#include <cstddef>
 #include <atomic>
 #include <thread>
 #include <functional>
@@ -149,10 +150,56 @@ struct Batch{
   struct LightSlot{u32 base,finish;};
   vector<LightSlot> lights;
   Box box;
+  UINT stride=sizeof(Vertex);
+  vector<int> bases;
+  vector<u32> detail;
+  int base(const Part& p)const{return bases.empty()?0:bases[&p-parts.data()];}
+  static constexpr UINT plainStride=offsetof(Vertex,uv);
+  static bool plain(const vector<Vertex>& v){
+    return std::all_of(v.begin(),v.end(),[](const Vertex& x){return x.uv==0;});
+  }
+
+  // If every TEXCOORD is zero, compact just the upload copy. No other
+  // attribute is converted, including the material bits in the normal.
+  void packVertices(vector<Vertex>& vertices){
+    if(!plain(vertices))return;
+    auto* dst=reinterpret_cast<u8*>(vertices.data());
+    for(size_t i=1;i<vertices.size();i++)memmove(dst+i*plainStride,&vertices[i],plainStride);
+    stride=plainStride;
+  }
+
+  // Rebase each part (including both land LODs) without moving triangles.
+  // Interior lighting uses the original part, first index and primitive ID.
+  // Keep the entire batch R32 if even one range needs it.
+  bool packIndices(const vector<u32>& indices,size_t vertexCount,vector<u16>& packed){
+    vector<int> offsets(parts.size());
+    size_t first=0;
+    for(size_t i=0;i<parts.size();i++){
+      const auto& p=parts[i];
+      const size_t end=i+1<parts.size()?parts[i+1].first:indices.size();
+      const size_t count=p.flags&LAND?size_t(p.counts[0])+p.counts[1]:*std::max_element(p.counts,p.counts+8);
+      if(p.first!=first||end<=first||end>indices.size()||count>end-first)return false;
+      u32 lo=indices[first],hi=lo;
+      for(size_t k=first+1;k<end;k++){lo=min(lo,indices[k]);hi=max(hi,indices[k]);}
+      if(hi>=vertexCount||hi-lo>=65535)return false;
+      offsets[i]=int(lo);
+      first=end;
+    }
+    if(first!=indices.size())return false;
+    packed.resize(indices.size());
+    for(size_t i=0;i<parts.size();i++){
+      const size_t end=i+1<parts.size()?parts[i+1].first:indices.size();
+      for(size_t k=parts[i].first;k<end;k++)packed[k]=u16(indices[k]-offsets[i]);
+    }
+    bases=std::move(offsets);
+    return true;
+  }
 };
+#include "terrain_pages.hpp"
 struct TreeMesh {Buf data;int n=0;};
 struct City{
   vector<Batch> buffers;
+  TerrainPages land;
   Box hallMirror;
   vector<Image> textures;
   vector<Grove> groups;
@@ -203,8 +250,8 @@ struct GPU{
     return slot>=FIRST_DOOR ? nearDoors && slot-FIRST_DOOR<motion.doors.size() : slot && animating;
   }
   float shadowTime=-1;
-  Layout sceneLayout,treeLayout;
-  Buf uniforms,material;
+  Layout sceneLayout,plainLayout,treeLayout;
+  Buf uniforms,material,zeroUV;
   Raster twoSide,bias;
   TreeMesh crowns[3],streetTree[8];
   Image leafMasks;
@@ -336,6 +383,13 @@ struct GPU{
       auto b=compile(name,"vs_5_0");auto p=b->GetBufferPointer();auto n=b->GetBufferSize();
       check(dev->CreateVertexShader(p,n,nullptr,dest.out()),name);
       if(layout)check(dev->CreateInputLayout(elements,4,p,n,layout->out()),"Shader input");
+      if(layout==&sceneLayout){
+        D3D11_INPUT_ELEMENT_DESC plain[]={attrs[0],attrs[1],attrs[2],attrs[3]};
+        plain[3].InputSlot=1;plain[3].AlignedByteOffset=0;
+        check(dev->CreateInputLayout(plain,4,p,n,plainLayout.out()),"Plain model input");
+        const u32 zero=0;
+        zeroUV=makeBuffer(D3D11_BIND_VERTEX_BUFFER,sizeof(zero),&zero);
+      }
     };
     auto ps=[&](const char* name,PS& dest){
       auto b=compile(name,"ps_5_0");check(dev->CreatePixelShader(b->GetBufferPointer(),b->GetBufferSize(),nullptr,dest.out()),name);
@@ -527,23 +581,35 @@ struct GPU{
     auto& t=crowns[lod];t.n=int(vertices.size());
     t.data=makeBuffer(D3D11_BIND_VERTEX_BUFFER,vertices.size()*sizeof(Point),vertices.data());
   }
+  size_t upload(Batch& b,const void* vertices,size_t nv,const void* indices,size_t ni){
+    const size_t vb=nv*b.stride,ib=ni*(b.bases.empty()?sizeof(u32):sizeof(u16));
+    b.vertex=makeBuffer(D3D11_BIND_VERTEX_BUFFER,vb,vertices);
+    b.index=makeBuffer(D3D11_BIND_INDEX_BUFFER,ib,indices);
+    return vb+ib;
+  }
   void loadChunks(City& city,const char* path){
     File file(path);
+    const bool land=strcmp(path,"land.bin")==0;
+    if(land)city.land.open(file.f);
     vector<Vertex> vertices;
     vector<u32> indices;
+    vector<u16> packed;
     Chunk chunk;
     size_t before=city.bytes,first=city.buffers.size();
     while(file.next(chunk)){
       ensure(chunk.magic==VERSION&&chunk.vertices&&chunk.indices,"Incorrect scene data");
       Batch b;file.read(b.parts,chunk.parts);
+      const auto offset=land?_ftelli64(file.f):-1;
       file.read(vertices,chunk.vertices);file.read(indices,chunk.indices);
       for(auto& p:b.parts){
         b.box.add(p.box.lo);b.box.add(p.box.hi);
         if(p.flags&REFLECTOR_DRAW)city.hallMirror=p.box;
       }
-      b.vertex=makeBuffer(D3D11_BIND_VERTEX_BUFFER,vertices.size()*sizeof(Vertex),vertices.data());
-      b.index=makeBuffer(D3D11_BIND_INDEX_BUFFER,indices.size()*4,indices.data());
-      city.bytes+=vertices.size()*sizeof(Vertex)+indices.size()*4;
+      if(offset>=0)city.land.split(b,vertices,indices,size_t(offset));
+      b.packVertices(vertices);
+      const bool narrow=b.packIndices(indices,vertices.size(),packed);
+      const void* data=narrow?static_cast<const void*>(packed.data()):indices.data();
+      city.bytes+=upload(b,vertices.data(),vertices.size(),data,indices.size());
       city.buffers.push_back(std::move(b));
     }
     report("%s: %zu MB",path,(city.bytes-before)>>20);
@@ -681,21 +747,30 @@ struct GPU{
   }
   struct DrawItem{const Batch* batch;const Part* part;u32 start,count;float sq;};
   vector<DrawItem> glass;
+  void bindBatch(const Batch& b,const Batch*& bound){
+    if(bound==&b)return;
+    const bool plain=b.stride!=sizeof(Vertex);
+    if(!bound||bound->stride!=b.stride)ctx->IASetInputLayout(plain?plainLayout.get():sceneLayout.get());
+    // Zero stride repeats a single (0,0) half-float pair for every vertex.
+    ID3D11Buffer* buffers[]={b.vertex.get(),zeroUV.get()};
+    const UINT strides[]={b.stride,0},offsets[]={0,0};
+    ctx->IASetVertexBuffers(0,plain?2:1,buffers,strides,offsets);
+    ctx->IASetIndexBuffer(b.index,b.bases.empty()?DXGI_FORMAT_R32_UINT:DXGI_FORMAT_R16_UINT,0);
+    bound=&b;
+  }
   // Draw the fixed opaque lining first, depth only. The expensive room
   // material and the exterior behind a wall then fail early depth tests.
   void houseDepth(const City& city,const Clip& clip){
-    ctx->IASetInputLayout(sceneLayout);
+    const Batch* bound=nullptr;
     ctx->VSSetShader(sceneVS,nullptr,0);
     ctx->OMSetRenderTargets(0,nullptr,depth);
     ctx->PSSetShader(nullptr,nullptr,0);
     for(const auto& b:city.buffers)if(!b.lights.empty()){
-      UINT stride=sizeof(Vertex),offset=0;
-      ctx->IASetVertexBuffers(0,1,b.vertex.addr(),&stride,&offset);
-      ctx->IASetIndexBuffer(b.index,DXGI_FORMAT_R32_UINT,0);
+      bindBatch(b,bound);
       for(size_t i=0;i<b.parts.size();i++){
         const auto& part=b.parts[i];
         if(!b.lights[i].base||(part.flags&(BLEND|0xffff0000u))||!clip.sees(part.box))continue;
-        ctx->DrawIndexed(part.counts[0],part.first,0);
+        ctx->DrawIndexed(part.counts[0],part.first,b.base(part));
         triangles+=part.counts[0]/3;calls++;
       }
     }
@@ -703,17 +778,11 @@ struct GPU{
     ctx->PSSetShader(scenePS,nullptr,0);
   }
   void drawModels(const City& city,const Clip& clip,const Options& opt,bool shade){
-    ctx->IASetInputLayout(sceneLayout);
     ctx->VSSetShader(shade?sceneDepth.get():sceneVS.get(),nullptr,0);
     const Batch* bound=nullptr;
     bool activeShader=false,roomShader=false;
     auto draw=[&](const DrawItem& it){
-      if(bound!=it.batch){
-        bound=it.batch;
-        UINT stride=sizeof(Vertex),offset=0;
-        ctx->IASetVertexBuffers(0,1,bound->vertex.addr(),&stride,&offset);
-        ctx->IASetIndexBuffer(bound->index,DXGI_FORMAT_R32_UINT,0);
-      }
+      bindBatch(*it.batch,bound);
       bool moving=moves(it.part->flags);
       if(activeShader!=moving){
         activeShader=moving;
@@ -728,7 +797,7 @@ struct GPU{
         ctx->PSSetShader(roomShader?roomPS.get():scenePS.get(),nullptr,0);
       }
       if(!shade||moving)surface(city,it.part->flags,it.part->tex,light);
-      ctx->DrawIndexed(it.count,it.start,0);
+      ctx->DrawIndexed(it.count,it.start,bound->base(*it.part));
       triangles+=it.count/3;calls++;
     };
     const float factor=1.f/(opt.details*opt.details);
@@ -743,7 +812,12 @@ struct GPU{
         u32 start=p.first,n=p.counts[0];
         if(flags&LAND){
           if(shade||sq>opt.range*opt.range)continue;
-          if(p.counts[1]&&dist>1370*1370){start+=n;n=p.counts[1];}
+          if(dist<=1370*1370){
+            if(const auto* page=city.land.fine(b,p)){
+              const auto& fine=page->parts.front();
+              draw({page,&fine,fine.first,fine.counts[0],sq});continue;
+            }
+          }else if(p.counts[1]){start+=n;n=p.counts[1];}
         }else{
           if(shade&&((flags&(BLEND|WATER))||((flags>>16)&255)))continue;
           if(sq>opt.range*opt.range)continue;
@@ -901,14 +975,14 @@ struct GPU{
     if(glass.empty())return;
     ctx->OMSetBlendState(mixing,nullptr,0xffffffff);
     ctx->OMSetDepthStencilState(translucent,0);
-    ctx->IASetInputLayout(sceneLayout);ctx->VSSetShader(sceneVS,nullptr,0);
+    ctx->VSSetShader(sceneVS,nullptr,0);
     ctx->PSSetShader(scenePS,nullptr,0);
     const auto order=[](u32 f){return f&PLOT_LACE?1:f&PLOT_GLASS?2:0;};
     std::sort(glass.begin(),glass.end(),[&](auto& a,auto& b){
       const int x=order(a.part->flags),y=order(b.part->flags);
       return x==y?a.sq>b.sq:x<y;
     });
-    UINT stride=sizeof(Vertex),offset=0;
+    const Batch* bound=nullptr;
     bool activeShader=false;
     for(auto& it:glass){
       const bool moving=moves(it.part->flags);
@@ -916,10 +990,9 @@ struct GPU{
         ctx->VSSetShader(moving?movingVS.get():sceneVS.get(),nullptr,0);
         activeShader=moving;
       }
-      ctx->IASetVertexBuffers(0,1,it.batch->vertex.addr(),&stride,&offset);
-      ctx->IASetIndexBuffer(it.batch->index,DXGI_FORMAT_R32_UINT,0);
+      bindBatch(*it.batch,bound);
       surface(city,it.part->flags,it.part->tex);
-      ctx->DrawIndexed(it.count,it.start,0);triangles+=it.count/3;calls++;
+      ctx->DrawIndexed(it.count,it.start,bound->base(*it.part));triangles+=it.count/3;calls++;
     }
     glass.clear();
   }
@@ -1007,7 +1080,10 @@ struct GPU{
     ID3D11ShaderResourceView* empty[3]={};
     ctx->PSSetShaderResources(6,3,empty);
   }
-  void draw(const City& city,const Camera& cam,Options opt,float ground,float time,const Terrain* terrain=nullptr){
+  void draw(City& city,const Camera& cam,Options opt,float ground,float time,const Terrain* terrain=nullptr){
+    if(!opt.room)city.land.update(cam.eye,opt.details,city.bytes,[&](Batch& b,const void* v,size_t nv,const void* i,size_t ni){
+      return upload(b,v,nv,i,ni);
+    });
     V forward=cam.ahead(),right=cam.side(),up=right.cross(forward);
     float f=1/tanf(cam.fov*.5f*deg);
     v.eye={cam.eye,time};v.side={right,f*h/w};v.up={up,f};v.view={forward,.07f};

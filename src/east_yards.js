@@ -4,9 +4,11 @@ import { hallDetails } from './plant_halls.js';
 import { furniture, playground } from './municipal.js';
 import { addVehicle } from './vehicles.js';
 import { worksMaterial } from './works.js';
-import layout from './east_yards.json';
+import eastLayout from './east_yards.json';
+import {tchaikStreet, tchaikYards} from './tchaik_street.js';
 import lowrise from './newtown_lowrise.json';
 
+const layout=tchaikYards(eastLayout);
 const tint=hex=>new THREE.Color(hex);
 const curb=tint('#bbb9aa'),shade=tint('#858478');
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -118,6 +120,7 @@ export function eastYards(ground,scene,Triangles){
       }
     });
   }
+  tchaikStreet({surface,at,details,pavement});
   const mesh=surface.mesh(worksMaterial);
   mesh.name='Чайковского и Лысьвенская · тротуары, дворы и парковка';
   scene.add(mesh);
